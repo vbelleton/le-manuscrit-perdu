@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 2.5.1 (25 décembre 2026)
+- Double saut : une partie commencée avant l'arrivée de ce pouvoir pouvait ne jamais l'avoir. Il est rendu à toute partie qui a déjà dépassé la grotte, et fonctionne alors dans tous les niveaux, premier compris.
+
 ## 2.5.0 (25 décembre 2026)
 - Personnages au rendu dessiné à plat dans les scènes, en attendant les scènes peintes ; ailes des anges refaites en plumes.
 - « Qui part en voyage ? » : garçon ou fille au départ. Le personnage choisi apparaît, avec sa propre voix, dans toutes les scènes.

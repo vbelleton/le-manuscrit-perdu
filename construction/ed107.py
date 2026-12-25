@@ -1,0 +1,2 @@
+# 2.5.1 : le double saut, une fois gagné, reste acquis partout, même avec une partie enregistrée par une ancienne version
+r("const doubleAcquis=()=>{try{return!!essai||!!localStorage.double}catch{return false}};","const doubleAcquis=()=>{try{if(essai||localStorage.double)return true;const v=JSON.parse(localStorage.lieuxvus||'[]');if(['mer','ciel','bethesda','pains','fosse','vallee','jericho','temple'].some(k=>v.includes(k))){localStorage.double=1;return true}}catch{}return false};")
