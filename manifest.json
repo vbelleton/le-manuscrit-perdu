@@ -1,0 +1,19 @@
+{
+ "name": "Le manuscrit perdu",
+ "short_name": "Manuscrit perdu",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#211a3a",
+ "theme_color": "#211a3a",
+ "lang": "fr",
+ "icons": [
+  {
+   "src": "icone.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

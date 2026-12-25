@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 2.1.0 (25 décembre 2026)
+- Personnages redessinés : grands yeux, mains et pieds généreux, longues mèches en volutes, tuniques, voiles et barbes souples, trait de contour. Chaque camarade, chaque parent et chaque personnage biblique a sa silhouette ; cheveux et voiles suivent le mouvement, les yeux clignent.
+- Plein écran : bouton en haut de l'écran, dans le menu et dans Pause, ou touche F. Sur iPhone, le jeu explique comment l'ajouter à l'écran d'accueil, où il s'ouvre sans barre.
+- Parties : trois parties séparées, à choisir, commencer ou effacer depuis l'accueil et Pause. Le fichier de sauvegarde contient maintenant toute la progression.
+- Essais avec des joueurs : note et difficulté après chaque niveau, page « Donner mon avis », journal anonyme gardé sur l'appareil, envoi par message ou par QR code.
+- « Partager » : un QR code ouvre le jeu.
+
 ## 2.0.0 (25 décembre 2026)
 - Tous les niveaux sont repeints : collines de Judée en terrasses, désert rouge, mer en furie, montagne au soir, oasis de Jéricho, pierre dessinée à la main à Jérusalem, Béthesda, Babylone et au Temple. Nuées en spirale, vigne sur les murs, herbe qui déborde, rayons de lumière, personnages cernés d'un trait.
 - Dix-huit phrases réenregistrées d'après les notes de l'admin : plus vivantes, fins de phrase plus justes.
