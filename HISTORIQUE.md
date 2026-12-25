@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 2.2.0 (25 décembre 2026)
+- Trois scènes dont on est le témoin : deux anges qui veillent (l'amour), les camarades qui se réconcilient (le pardon), Ruth et Noémi (la fidélité). Chacune se termine par une question et un verset choisi selon la réponse. On les revoit depuis Pause.
+- Dans le bus, un défi de six questions. Les explications deviennent plus simples sur ce que le joueur découvre, les épreuves un peu plus relevées sur ce qu'il connaît, et le jeu se corrige en route. Le défi peut être refait à la fin pour mesurer ce que l'on a appris.
+- Jésus est redessiné : longue tunique, manteau drapé, cheveux ondulés.
+- Scènes filmées : l'ancienne image s'éteint avant la nouvelle, et chaque personnage a sa propre case ; plus de personnages superposés.
+- Instruments et constellations du rêve toujours entiers dans l'image.
+- « Mon avis en QR code » dès l'accueil. Les avis scannés se rassemblent sur l'appareil de la personne qui les recueille.
+- Le professeur a une voix d'homme ; 56 répliques enregistrées.
+
 ## 2.1.0 (25 décembre 2026)
 - Personnages redessinés : grands yeux, mains et pieds généreux, longues mèches en volutes, tuniques, voiles et barbes souples, trait de contour. Chaque camarade, chaque parent et chaque personnage biblique a sa silhouette ; cheveux et voiles suivent le mouvement, les yeux clignent.
 - Plein écran : bouton en haut de l'écran, dans le menu et dans Pause, ou touche F. Sur iPhone, le jeu explique comment l'ajouter à l'écran d'accueil, où il s'ouvre sans barre.

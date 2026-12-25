@@ -1,0 +1,11 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},p=await b.newPage({viewport:{width:1000,height:600}});p.setDefaultTimeout(40000);p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,400)));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
+await p.addInitScript(()=>{localStorage.instruments='[0,1,2,3,4,5,6,7,8,9]';localStorage.savoir='{"avant":{},"n":{}}'});
+await p.goto('file:///tmp/w/jeu/vite.html');await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');
+// chaque instrument touche-t-il un bord ?
+console.log(await p.evaluate(`__jeu("INSTR.map(I=>{const v=instru.image(I),x=v.getContext('2d').getImageData(0,0,v.width,v.height),d=x.data,w=v.width;let b=0,a=[w,w,0,0];for(let i=3;i<d.length;i+=4)if(d[i]>20){const q=(i>>2)%w,y=(i>>2)/w|0;a=[Math.min(a[0],q),Math.min(a[1],y),Math.max(a[2],q),Math.max(a[3],y)]}return I.k+' '+a.join(',')+(a[0]<2||a[1]<2||a[2]>w-3||a[3]>w-3?' COUPE':'')}).join('  ')")`));
+await p.evaluate(`__jeu("document.getElementById('titre').hidden=true;instru.ouvre(()=>{})")`);await p.waitForTimeout(3500);await p.screenshot({path:'vi_t.jpg',type:'jpeg'});
+await p.evaluate(`__jeu("fermer(()=>instru.trouve(2,()=>{}))")`);await p.waitForTimeout(3500);await p.screenshot({path:'vi_1.jpg',type:'jpeg'});
+await p.evaluate(`__jeu("fermer(()=>intro(()=>{}))")`);await p.waitForTimeout(1500);await p.click('#introv');await p.waitForTimeout(300);await p.screenshot({path:'vi_a.jpg',type:'jpeg'});await p.click('#introv');await p.waitForTimeout(200);await p.screenshot({path:'vi_b.jpg',type:'jpeg'});await p.waitForTimeout(1200);await p.screenshot({path:'vi_c.jpg',type:'jpeg'});await p.click('#introp');
+await p.waitForTimeout(900);await p.evaluate(`__jeu("reve.vus=[1,2,3,4,5,6,7];reve.montre(8,()=>{})")`);await p.waitForTimeout(5000);await p.screenshot({path:'vi_d.jpg',type:'jpeg'});await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})
