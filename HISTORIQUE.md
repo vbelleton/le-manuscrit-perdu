@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 1.0.1 (25 décembre 2026)
+- La caméra monte pour montrer en entier les textes placés au-dessus du héros.
+
 ## 1.0.0 (25 décembre 2026)
 Première version numérotée.
 - Huit niveaux : Jérusalem, le désert, la grotte, la mer, la montagne, Béthesda, le palais bleu, la vallée.
