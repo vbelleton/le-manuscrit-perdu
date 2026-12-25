@@ -1,0 +1,15 @@
+# Historique des versions
+
+## 1.0.0 (25 décembre 2026)
+Première version numérotée.
+- Huit niveaux : Jérusalem, le désert, la grotte, la mer, la montagne, Béthesda, le palais bleu, la vallée.
+- Deux niveaux où l'on découvre quel personnage on incarne.
+- Personnages à acheter avec les étoiles ; chaque étoile ne compte qu'une fois.
+- Intro en cinq images à chaque nouvelle partie.
+- Lexique avec une fiche détaillée par mot.
+- Nouvelles voix, une par personnage.
+- Le héros range chaque étoile dans son sac.
+- Ambiance un peu plus sombre, nuages traversables par en dessous.
+- « Niveaux » dans le menu Pause ; « Recommencer » ramène à l'accueil.
+- Garder sa partie dans un fichier pour la continuer sur un autre ordinateur.
+- Échap et Espace ferment les fenêtres.

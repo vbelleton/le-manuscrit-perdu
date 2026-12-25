@@ -1,0 +1,3 @@
+require('./pilote')('desert',+process.argv[2]||0,async g=>{const l=async(...a)=>console.log(JSON.stringify(a));
+for(let i=0;i<14;i++){const r=await g.va(process.argv[2]==='4'?4990:4560);await l(r,await g.js("morts"),await g.js('[partie.relais,partie.coeur]'));if(r.stop==='pan'){await g.ferme();continue}if(!r.stop)break}
+if(process.argv[2]==='4'){await g.attends(30);await g.saute();await l(await g.js('partie.source'),await g.js('[partie.h.x|0,partie.h.y|0]'));for(const x of[5300]){await l(await g.va(x))}await g.attends(90);await l('geyser',await g.js('[partie.h.x|0,partie.h.y|0]'));await l(await g.va(6890));await g.dodo(1500);await l(await g.js('partie.scene.key'))}})

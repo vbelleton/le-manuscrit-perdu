@@ -1,0 +1,6 @@
+const R=+process.argv[2]||0;require('./pilote')('mer',R,async g=>{const l=(...a)=>console.log(JSON.stringify(a)),et=()=>g.js('[partie.relais,partie.coeur,partie.h.x|0,partie.h.y|0,partie.calme,partie.ouvert,partie.referme|0,morts]');
+const va=async(x,o)=>{for(let i=0;i<4;i++){const r=await g.va(x,2600,{chute:130,...o});l('va',x,r,await et());if(r.stop==='pan'){await g.ferme();continue}if(!r.stop)break}};
+if(R===2){await va(3600);for(const x of[3780,3520]){await g.sous(x);l(await et())}await g.attends(60);await va(3830);await va(4480);return}if(R<2){l('lis',await g.lis());await va(2380);await va(3500);await g.sous(3780);await g.sous(3520);l(await et());await va(3870);await va(4480)}
+else{await va(4550);await g.sous(4670);await g.sous(4550);await g.attends(200);l(await et());await va(6640);await va(7010);await g.attends(60);await g.dodo(900);l(await g.js('[partie.fini,document.querySelector("#carte h2")?.textContent]'));
+ // puzzle, bilan, suite
+ for(const[a,b]of[[0,1],[1,2],[3,5],[4,5]]){}await g.js('partie.bilan(2)');await g.dodo(2500);await g.p.screenshot({path:'/tmp/w/w5.jpg',fullPage:false});await g.p.click('#carte .go');await g.dodo(2600);l(await g.js('[partie.scene.key,JSON.parse(localStorage.manuscrit1).sc]'))}})

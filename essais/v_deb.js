@@ -1,0 +1,7 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},p=await b.newPage({viewport:{width:900,height:560}});p.setDefaultTimeout(25000);p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,400)));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
+await p.addInitScript(()=>{localStorage.intro=1;localStorage.tresor=400;localStorage.perso='david'});await p.goto('file:///tmp/w/jeu/index.html');await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');await p.click('#persos');await p.waitForTimeout(1700);await p.screenshot({path:'d0.jpg'});console.log(await p.evaluate('[...document.querySelectorAll(".troupe button")].map(b=>b.textContent+(b.disabled?" (fermé)":""))'));await p.click('#carte .go');await p.waitForTimeout(800);
+await p.click('#jouer');await p.waitForTimeout(700);console.log('intro visible',await p.isVisible('#intro'));await p.click('#introp');await p.waitForTimeout(900);
+console.log(await p.evaluate(()=>{const e=partie.et.find(e=>!e.pris);partie.range_(e);const a=+localStorage.etoiles;e.pris=0;partie.range_(e);return[a,+localStorage.etoiles]}));
+await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})

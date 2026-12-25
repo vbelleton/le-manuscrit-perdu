@@ -1,0 +1,4 @@
+// amplitude des barques pendant puis après la tempête, à 60 puis 120 images par seconde
+require('./pilote8')('mer',0,async g=>{await g.js(`window.t2=0;window.pp=hz=>{const d=1000/hz;t2=t2||jeu.loop.time+1e5;t2+=d;jeu.headlessStep(t2,d)};0`);
+const m=hz=>g.js(`(()=>{for(let i=0;i<60;i++)pp(${hz});const b=partie.barques[1],y=[];for(let i=0;i<${hz}*6;i++){pp(${hz});y.push(b.y)}let v=0,c=0;for(let i=2;i<y.length;i++){const a=y[i]-y[i-1],e=y[i-1]-y[i-2];v=Math.max(v,Math.abs(a));if(a*e<0&&Math.abs(a)>.15)c++}return[(Math.max(...y)-Math.min(...y)).toFixed(1)+' px de haut',v.toFixed(2)+' px/image',c+' à-coups','amp '+partie.amp.toFixed(1)].join(', ')})()`);
+for(const hz of[60,120,144])console.log('tempête',hz,await m(hz));await g.js('partie.apaise();for(let i=0;i<500;i++)pp(60);0');for(const hz of[60,120,144])console.log('calme',hz,await m(hz))});

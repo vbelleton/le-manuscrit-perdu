@@ -1,0 +1,1 @@
+require('./pilote')('desert',5,async g=>{const l=(...a)=>console.log(JSON.stringify(a));l(await g.va(6420));l('lis',await g.lis());await g.attends(60);l(await g.va(6880));await g.dodo(1500);l(await g.js('partie.scene.key'))})
