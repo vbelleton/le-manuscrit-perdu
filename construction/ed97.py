@@ -1,4 +1,4 @@
-# 2.4.0 : les retours de Victor sur la 2.3.0 (jeu, bugs, commandes tactiles)
+# 2.4.0 : les retours sur la 2.3.0 (jeu, bugs, commandes tactiles)
 # ---- un mot se choisit en deux coups : le premier le désigne sans rien révéler, le second le valide
 r("""this.tweens.add({targets:[b,t],y:'-=7',duration:90,ease:'Sine.out',yoyo:true});if(b.fait)return;
     if(m===ordre[g.n]){""","""this.tweens.add({targets:[b,t],y:'-=7',duration:90,ease:'Sine.out',yoyo:true});if(b.fait)return;
@@ -65,7 +65,7 @@ r("Math.sign(but-g.x)*58:0)","Math.sign(but-g.x)*84:0)")
 s=s.replace("k<1300","k<1150") if s.count("k<1300")==2 else 1/0
 r("if(k>1900&&g.tour!==(g.c/3600|0)){g.tour=g.c/3600|0;const l=this.lances.create(g.x-60,968,'lance')","if(k>1650&&g.tour!==(g.c/3000|0)){g.tour=g.c/3000|0;const l=this.lances.create(g.x-60,g.tour%3===2?880:968,'lance')")
 r("l.body.setVelocityX(-330);","l.body.setVelocityX(-470);")
-# ---- les quatre choix de Victor
+# ---- les quatre choix validés
 r("'Lire la Bible remplit ta sphère bleue. Elle montre la place que tu fais à l’Esprit Saint.'","'Lire la Bible remplit ta sphère de lumière.'")
 s=s.replace("'Mon avis en QR code'","'Donner mon avis'")
 r("  ['jerusalem','ami','À Jérusalem, le roi Salomon a construit…',['le Temple','un port','une pyramide'],0,'Le Temple. On va marcher juste à côté !'],\n","")
