@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 1.3.0 (25 décembre 2026)
+- Nouvelle introduction jouée et parlée : la classe, la famille, la nuit, le rêve.
+- Un morceau du rêve revient après chaque niveau ; « Mon rêve » dans Pause.
+- Chaque message attend que le joueur soit devant l'objet dont il parle.
+- Jamais deux voix en même temps, et moins de phrases à la suite.
+- Page cachée des moteurs de recherche.
+
 ## 1.2.2 (25 décembre 2026)
 - « Touches de la manette » : chaque commande peut être mise sur le bouton de son choix.
 - Croix mieux reconnue ; conseil affiché quand Chrome sur Mac ne transmet pas gauche et droite.
