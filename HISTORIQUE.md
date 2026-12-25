@@ -1,5 +1,15 @@
 # Historique des versions
 
+## 2.5.0 (25 décembre 2026)
+- Personnages au rendu dessiné à plat dans les scènes, en attendant les scènes peintes ; ailes des anges refaites en plumes.
+- « Qui part en voyage ? » : garçon ou fille au départ. Le personnage choisi apparaît, avec sa propre voix, dans toutes les scènes.
+- Scènes : le nom de celui qui parle est affiché, un narrateur situe le lieu, et un personnage qui pose une question au joueur se tourne vers lui puis lui répond.
+- Scène de famille moins en gros plan ; décors cernés comme les personnages.
+- Sur la colline, celui du rêve reste une silhouette de lumière qui se précise à mesure que le rêve revient.
+- Dessins des objets évoqués : fronde, rouleau, jarre, barque, piscine, char et d'autres, dans les jarres et le lexique.
+- Parchemins brisés redessinés avec les personnages actuels.
+- Plus aucune spirale sur les vêtements, dans les scènes ni dans les paysages.
+
 ## 2.4.1 (25 décembre 2026)
 - La musique ne se coupe plus : elle est préparée une seconde à l'avance, se réveille si le navigateur l'endort, et baisse moins sous les voix et pendant les fanfares.
 
