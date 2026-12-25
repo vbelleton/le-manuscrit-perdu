@@ -1,0 +1,64 @@
+# ---- 1.8.0, retours de 14 h 44 : une seule règle pour la sphère, sandales, lions qui rugissent, éboulis de Jéricho, suite indiquée
+def entre(a,b,new):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:60]);i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
+# --- la sphère : utilisable dès le trait (un tiers), elle ne se vide que près d'un danger, un second appui l'arrête, elle se repose seule
+r("plus(x){if(this.on||this.v>=1||!(x>0))return;","plus(x){if(this.v>=1||!(x>0))return;")
+r("if(this.v>=1){this.plein=1;$('esprit').classList.add('plein');","if(this.v>=1){this.plein=1;if(!this.on)$('esprit').classList.add('plein');")
+r("moins(x){if(this.on||this.v>=1)return;this.v=Math.max(0,this.v-x)}","moins(x){if(this.on)return;this.v=Math.max(0,this.v-x);$('esprit').classList.remove('plein')}")
+entre(" arrete(){this.on=0;$('esprit')"," // appelé à chaque image du jeu : le temps s'arrête","""\
+ // ce qui menace le héros, assez près pour que la lumière serve
+ danger(s){const h=s?.h;if(!h)return false;const q=(o,r=340)=>o&&o.active!==false&&!o.mort&&Math.abs(o.x-h.x)<r&&Math.abs(o.y-h.y)<230,L=x=>Array.isArray(x)?x:x?.getChildren?.()||[];
+  return!!tenebres.pres(s,340)||L(s.serp).some(o=>q(o))||L(s.lions).some(o=>!o.e&&q(o))||s.g?.e===1&&q(s.g,640)||['ombres','pieces','fleches','lances'].some(k=>L(s[k]).some(o=>o.visible!==false&&q(o,420)))||s.referme>0&&Math.abs(h.x-s.referme)<420},
+ arrete(seule){this.on=0;$('esprit').classList.remove('souffle');$('esprit').classList.toggle('plein',this.v>=1);if(this.a){this.a.destroy();this.a=null}son(523,.35,'sine',.08,.7);if(seule){let d=0;try{d=localStorage.repos;localStorage.repos=1}catch{}if(!d)dit('Plus aucun danger : ta lumière se repose, et ta sphère garde ce qui reste.',4600)}},
+ lance(){if(!window.partie?.h||partie.busy)return;if(this.on)return this.arrete();const nuit=tenebres.pres(partie,460);
+  if(this.v<tenebres.COUT-.001){son(150,.3,'sine',.12,.6);const t=performance.now();if(nuit)tenebres.guide();else if(t>(this.dv||0)){this.dv=t+9000;dit('Ta sphère n’a pas encore atteint le trait. Lire la Bible la remplit.',4200)}return}
+  this.on=1;this.t=0;this.calme=0;$('esprit').classList.remove('plein');$('esprit').classList.add('souffle');[196,294,392,587,880].forEach((f,i)=>son(f,1.500,'triangle',.09,1.500,i*.07));partie.eclat(partie.h.x,partie.h.y,0x7fd4ff,50);if(nuit)tenebres.vague(partie);
+  if(!this.dit){this.dit=1;dit('« Ce n’est pas un esprit de timidité que Dieu nous a donné, mais un esprit de force, d’amour et de sagesse. » (2 Timothée 1.7)',6500)}},
+ fin(){this.on=0;this.v=0;$('esprit').classList.remove('souffle','plein');if(this.a){this.a.destroy();this.a=null}son(587,.9,'sine',.07,.5)},
+""")
+r("maj(s,dt){if(!this.on)return;this.t-=dt;this.v=Math.max(0,this.t/(REGL.duree*1000));const h=s.h;","maj(s,dt){if(!this.on)return;this.t+=dt;if(this.danger(s)){this.calme=0;this.v=Math.max(0,this.v-dt/(REGL.duree*1000))}else if((this.calme+=dt)>5000)return this.arrete(1);const h=s.h;")
+r("setAlpha(this.t<1800&&(this.t/160|0)%2?.35:.85)","setAlpha(this.v<.2&&(this.t/160|0)%2?.35:.85)")
+r("if(this.t<=0)this.fin()}","if(this.v<=0)this.fin()}")
+r("c.strokeStyle=this.on||this.v>=1?'#d8f3ff':'#7fa8e0';","{const y=56+R-tenebres.COUT*2*R,x=Math.sqrt(R*R-(y-56)**2);c.strokeStyle='#0a1040aa';c.lineWidth=5;c.beginPath();c.moveTo(56-x,y);c.lineTo(56+x,y);c.stroke();c.strokeStyle='#ffe9a0';c.lineWidth=2.500;c.setLineDash([7,5]);c.stroke();c.setLineDash([])}c.strokeStyle=this.on||this.v>=tenebres.COUT-.001?'#d8f3ff':'#7fa8e0';")
+r("const p=!souffle.on&&(souffle.v>=1||souffle.reprise&&souffle.v>=.2||souffle.v>=tenebres.COUT&&!!window.partie?.h&&!!tenebres.pres(partie));$('esprit').classList.toggle('pret',p&&souffle.v<1);","const p=!souffle.on&&souffle.v>=tenebres.COUT-.001&&!!window.partie?.h&&(souffle.v>=1||souffle.danger(partie));$('esprit').classList.toggle('pret',p&&souffle.v<1);")
+# chaque rideau de ténèbres coûte un tiers, sphère pleine ou non
+r("chasse(s,o){o.v=0;o.m=900;","chasse(s,o){o.v=0;o.m=900;souffle.v=Math.max(0,souffle.v-this.COUT);")
+r("m=1-souffle.v;souffle.on=0;","m=1-souffle.v;if(souffle.on)souffle.arrete();")
+s=s.replace("souffle.v>=this.COUT","souffle.v>=this.COUT-.001").replace("souffle.v<this.COUT","souffle.v<this.COUT-.001")
+r("un verset complété, un psaume écouté. Quand les ténèbres te barrent la route, '+v+' les chasse. Ailleurs, pleine, elle te donne un grand élan : appuie encore pour l’arrêter et garder le reste.'","un verset complété, un psaume écouté. Dès qu’elle atteint le trait doré, '+v+' libère sa lumière : elle chasse les ténèbres, te protège et te donne de l’élan. Elle ne se vide que près d’un danger. Appuie encore pour l’arrêter.'")
+# --- Jésus et les personnages de la Bible marchent en sandales
+r("function bonhomme(q){","function bonhomme(q){\n  const nus=(q.voile||q.barbe||q.bandeau||q.couronne||q.bonnet||q.turban)&&!q.chausse;")
+r("m(cap(.068,.2),bas,n,0,-.14,0);m(bou,blanc,n,0,-.33,.045,.082,.066,.135);m(bou,M(q.e),n,0,-.365,.045,.086,.03,.14);","m(cap(.068,.2),nus?peau:bas,n,0,-.14,0);if(nus){const cu=M('#7a4a2a',{roughness:.85});m(bou,peau,n,0,-.335,.04,.07,.05,.125);for(const i of[-1,0,1])m(bou,peau,n,i*.038,-.348,.155,.024,.022,.03);m(bou,cu,n,0,-.375,.05,.09,.022,.15);for(const[z,k]of[[.09,.95],[-.01,1.1]]){const l=m(new T.TorusGeometry(.066,.013,8,20,3.600),cu,n,0,-.345,z,k,k,1);l.rotation.z=-.23}const la=m(new T.TorusGeometry(.069,.013,8,22),cu,n,0,-.25,0);la.rotation.x=1.571}else{m(bou,blanc,n,0,-.33,.045,.082,.066,.135);m(bou,M(q.e),n,0,-.365,.045,.086,.03,.14)}")
+# --- les lions : un vrai rugissement quand on approche, puis un coup de patte qui repousse sans blesser
+r("class Base extends Phaser.Scene{","""function rugit(){if(muet)return;try{if(!ac)return;const t=ac.currentTime,D=1.35,g=ac.createGain(),f=ac.createBiquadFilter(),w=ac.createWaveShaper(),tr=ac.createGain(),lf=ac.createOscillator(),lg=ac.createGain(),v=voix.on?.13:.26;w.curve=Float32Array.from({length:257},(_,i)=>Math.tanh((i/128-1)*2.6));f.type='lowpass';f.Q.value=2.5;f.frequency.setValueAtTime(420,t);f.frequency.exponentialRampToValueAtTime(1500,t+.32);f.frequency.exponentialRampToValueAtTime(380,t+D);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.16);g.gain.setValueAtTime(v,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+D);lf.frequency.setValueAtTime(34,t);lf.frequency.linearRampToValueAtTime(19,t+D);lg.gain.value=.42;tr.gain.value=.58;lf.connect(lg).connect(tr.gain);tr.connect(w).connect(f).connect(g).connect(ac.destination);
+ for(const[k,a]of[[1,.5],[1.013,.4],[2.02,.22]]){const o=ac.createOscillator(),q=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(92*k,t);o.frequency.exponentialRampToValueAtTime(172*k,t+.34);o.frequency.exponentialRampToValueAtTime(74*k,t+D);q.gain.value=a;o.connect(q).connect(tr);o.start(t);o.stop(t+D)}
+ const n=ac.sampleRate*D|0,b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const s=ac.createBufferSource(),p=ac.createBiquadFilter(),q=ac.createGain();s.buffer=b;p.type='bandpass';p.frequency.value=560;p.Q.value=.8;q.gain.value=.6;s.connect(p).connect(q).connect(tr);s.start(t);lf.start(t);lf.stop(t+D)}catch{}}
+class Base extends Phaser.Scene{""")
+r("o.body.setVelocityX(o.s*(pr?112:72));if(pr&&this.time.now>(o.cri||0)){o.cri=this.time.now+4200;son(95,.8,'sawtooth',.06,.6);son(63,.9,'sawtooth',.05,.7)}}}","""const T_=this.time.now,D=this.h.x-o.x,A=Math.abs(D),vers=Math.sign(D)||1;if(o.arret>T_){o.body.setVelocityX(0);o.s=vers;
+    if(o.pat&&!o.touche&&T_-o.pat>300){o.touche=1;const b=this.h.body;if(A<112&&Math.abs(this.h.y-o.y)<70&&(b.blocked.down||b.touching.down)&&!souffle.on&&T_>this.invu){this.ko=T_+190;b.setVelocity(vers*250,-150);son(210,.16,'triangle',.12,.5);this.eclat(this.h.x-vers*14,this.h.y+4,0xe8c890,7)}}continue}
+   if(pr&&A<104&&T_>(o.patt||0)&&this.h.y>o.y-40){o.patt=T_+2400;o.pat=T_;o.touche=0;o.arret=T_+560;o.s=vers;o.body.setVelocityX(0);son(420,.22,'sawtooth',.035,.35,.12);continue}
+   o.body.setVelocityX(o.s*(pr?112:72));if(A<330&&Math.abs(this.h.y-o.y)<150&&T_>(o.cri||0)&&T_>(this.cri_||0)){o.cri=T_+6500;this.cri_=T_+2600;o.rug=T_;o.arret=T_+950;o.s=vers;o.body.setVelocityX(0);rugit();if(A<230)this.cameras.main.shake(420,.004)}}}""")
+r("ms(te,ico[1],no,26,-2,0,4,3.500,5);const y=[];","ms(te,ico[1],no,26,-2,0,4,3.500,5);const bo=new T.Group();bo.position.set(20,-11,0);te.add(bo);ms(bo,ico[1],mat('#5a1420'),0,0,0,7,7,7);for(const z of[-1,1])ms(bo,ge('cr',()=>new T.ConeGeometry(1.500,5,8)),mat('#fffaf0'),5,4,z*4).rotation.z=3.142;ms(bo,ico[1],cl,1,-7,0,8,3,7);bo.visible=false;const y=[];")
+r("return{g,co,te,y,pa,qu}};","return{g,co,te,y,pa,qu,bo}};")
+r("m.te.position.y=50-d*8;","m.te.position.y=50-d*8;{const u=o.rug?(t-o.rug)/950:9,k=u<1?Math.sin(Math.min(1,u*1.250)*Math.PI)**.6*(1-d):0,v=o.pat?(t-o.pat)/560:9,c=v<1?1-d:0;m.bo.visible=k>.05;m.bo.scale.setScalar(.35+k*.75);m.te.rotation.z+=k*.38+(k>.3?Math.sin(t*.09)*.03:0);m.te.position.x=36+k*5;m.co.rotation.z=c*Math.sin(v*Math.PI)*.16;if(c){const a=v<.4?v/.4*2.1:2.1-Math.min(1,(v-.4)/.25)*1.500;m.pa[0].rotation.z=v>.85?a*(1-v)/.15:a}}")
+# --- Jéricho : on sait où l'on en est, les blocs tombés sont solides, et la suite est montrée
+r("'Écoute l’appel des cors,\\npuis refais-le.')}","this.etape())}\n etape(){const E=this.ech,n=E?.n||0,R='Réussi : '+n+' sur 3';if(!E)return'Écoute l’appel des cors,\\npuis refais-le.';if(E.n>2)return R+'\\nLa muraille…';return E.joue?(n?R+'. La muraille tremble !\\nÉcoute le nouvel appel…':'Écoute l’appel…\\nRéussi : 0 sur 3'):(n?R+'\\n':'')+'À toi : '+E.s.map((_,i)=>i<E.i?'●':'○').join(' ')}")
+r("appel(){const E=this.ech;E.i=0;E.joue=1;","appel(){const E=this.ech;E.i=0;E.joue=1;this.compte();")
+r("()=>{E.joue=0;E.t=this.time.now})}","()=>{E.joue=0;E.t=this.time.now;this.compte()})}")
+r("this.sonne(b);if(b.i===E.s[E.i]){if(++E.i===E.s.length){E.n++;this.gain(b.x,b.y-46,50);","this.sonne(b);if(b.i===E.s[E.i]){++E.i;this.compte();if(E.i===E.s.length){E.n++;this.compte();{const n=this.add.text(5290,600,E.n<3?'Réussi ! Encore '+(3-E.n):'Réussi !',{fontFamily:'Lalezar, sans-serif',fontSize:'54px',color:'#ffe9a0',stroke:'#2a2047',strokeThickness:9,resolution:2}).setOrigin(.5).setDepth(24).setScale(.4);this.tweens.add({targets:n,scale:1,duration:260,ease:'Back.out'});this.tweens.add({targets:n,alpha:0,y:560,delay:1700,duration:500,onComplete:()=>n.destroy()});S.ok();for(const o of this.mur){this.tweens.add({targets:o,angle:(o.c?1:-1)*E.n*(o.r%2?1.6:.7),delay:320,duration:200});if(o.r%2)this.eclat(o.x,o.y-30,0xe8c890,5)}}")
+r("else{S.non();E.err=1;jeuPts.err++;","else{S.non();E.err=1;jeuPts.err++;E.i=0;E.joue=1;this.tc.setText('Presque !\\nÉcoute encore l’appel…');")
+entre(" croule(vite){","\n update(t,dt){const h=this.h;if(this.busy)return;this.vie(t,dt);this.fauves(dt);\n  if(!this.ouvert","""\
+ // trois blocs, puis deux, puis un : un tas solide que l'on escalade
+ croule(vite){this.tombee=1;this.bm.destroy();const T_=[[5603,964,-3],[5665,964,2],[5727,964,-2],[5634,893,4],[5696,893,-4],[5665,822,6]],h=this.h;
+  const pose=()=>{this.zone(this.murs,5574,930,182,72);this.zone(this.murs,5605,859,120,72);this.zone(this.murs,5636,788,58,72);if(h.x>5545&&h.x<5790&&h.y>790){h.body.reset(h.x<5665?5545:5785,h.y)}};
+  this.mur.forEach((o,i)=>{const c=T_[i];if(vite){if(c)o.setPosition(c[0],c[1]).setAngle(c[2]);else o.setVisible(false);return}
+   this.tweens.add({targets:o,x:c?c[0]:o.x+(o.c?70:-50),y:c?c[1]:985,angle:c?c[2]:(o.c?1:-1)*(60+o.r*20),delay:c?i*60:(7-o.r)*60,duration:560+o.r*50,ease:'Quad.in',onComplete:()=>{this.eclat(o.x,o.y+30,0xe8c890,10);if(!c)this.tweens.add({targets:o,alpha:0,duration:420,onComplete:()=>o.setVisible(false)})}})});
+  if(vite){pose();return this.compte()}if(h.x>5530)this.tweens.add({targets:h.body.position,x:5505,duration:260});pose();this.compte();
+  this.cameras.main.shake(1600,.014);for(let i=0;i<5;i++)son(48-i*3,.9,'sawtooth',.13,.6,i*.22);bravo('La muraille s’écroula.');
+  // une flèche montre que le chemin continue par-dessus les pierres
+  const g=this.add.graphics().setDepth(24);g.fillStyle(0x2a2047,.9).fillRoundedRect(-52,-30,104,60,30).fillStyle(0xffd34d,1).fillRect(-28,-8,32,16).fillTriangle(2,-21,32,0,2,21);g.setPosition(5665,690);this.tweens.add({targets:g,x:5690,duration:520,yoyo:true,repeat:-1,ease:'Sine.inOut'});this.fl_=g;dit('Le passage est ouvert. Grimpe par-dessus les pierres !',5200)}""")
+r("this.tc.setText(this.tombee?'':","if(this.fl_&&this.h.x>5830){this.fl_.destroy();this.fl_=0}this.tc.setText(this.tombee?this.fl_===0?'':'Réussi : 3 sur 3\\nLa muraille est tombée.':")
+r("if(!this.ech&&this.cors===7&&h.x>5070","if(this.fl_&&h.x>5830)this.compte();if(!this.ech&&this.cors===7&&h.x>5070")
+r("Object.assign(this,{lions:[],cors:0,","Object.assign(this,{fl_:null,lions:[],cors:0,")

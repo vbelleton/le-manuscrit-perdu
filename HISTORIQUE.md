@@ -1,5 +1,19 @@
 # Historique des versions
 
+## 1.8.0 (25 décembre 2026)
+- Le rêve : trois réponses possibles à Jésus, et chacune prépare le niveau suivant. Le visage devient plus net à chaque morceau retrouvé.
+- Une courte scène présente le combat spirituel. Les ténèbres barrent la route sans blesser ; une Bible ouverte remplit la sphère juste avant.
+- La sphère : utilisable dès le trait doré, elle ne se vide que près d'un danger, et un second appui l'arrête.
+- Le manuscrit passe à neuf cases, un morceau par niveau à partir de la grotte.
+- Écran de fin après le Temple ; le bilan compte chaque niveau séparément et dit où l'on en est.
+- Une étoile vaut une étoile ; personnages plus chers ; séries d'étoiles et d'ennemis.
+- Double saut plus ample, moins de tremblements, courte protection après une pause.
+- Cinq panneaux en langues anciennes de plus. Les jarres sont toutes lues.
+- Lions qui rugissent et donnent un coup de patte ; à Jéricho, réussite annoncée et éboulis solides ; sandales pour les personnages de la Bible.
+- Téléphone : accueil, commandes, rêve, bilan et consignes adaptés, plein écran, vibration.
+- Manette : le puzzle montre la case choisie, seules les touches présentes sont nommées.
+- 57 phrases ralenties ou remises au même volume, et 19 reprises.
+
 ## 1.7.0 (25 décembre 2026)
 - Lire la Bible remplit la sphère de l'Esprit Saint : un verset complété, un psaume écouté ou relu. Des volutes bleues rejoignent la sphère et le gain s'affiche.
 - Les ténèbres : une fumée noire dans neuf niveaux. Un tiers de la sphère suffit à les chasser (touche V).
