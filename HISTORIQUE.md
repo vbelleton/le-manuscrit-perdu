@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 2.4.1 (25 décembre 2026)
+- La musique ne se coupe plus : elle est préparée une seconde à l'avance, se réveille si le navigateur l'endort, et baisse moins sous les voix et pendant les fanfares.
+
 ## 2.4.0 (25 décembre 2026)
 - Blocs de mots : un premier coup choisit, un second valide. Un mot frappé par accident ne compte plus et la bonne réponse n'est plus dévoilée.
 - Un pouvoir obtenu ne se perd plus : le double saut reste disponible dans tous les niveaux.
