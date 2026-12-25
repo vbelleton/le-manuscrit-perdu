@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.2.1 (25 décembre 2026)
+- Environ mille modèles de manettes reconnus automatiquement, dont celle de la Mega Drive Mini.
+- « Régler la manette » pour les modèles inconnus.
+- En jeu, « bas » lève aussi le bouclier.
+
 ## 1.2.0 (25 décembre 2026)
 - Le jeu se joue à la manette, dans les niveaux, l'intro et les fenêtres. La manette vibre quand le héros est touché.
 

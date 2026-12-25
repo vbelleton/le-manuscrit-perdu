@@ -11,3 +11,4 @@ Jeu d'aventure web en 3D autour des Psaumes, pour les adolescents.
 - Moteurs : [Phaser](https://phaser.io) et [Three.js](https://threejs.org), licence MIT.
 - Texte biblique : Louis Segond 1910, domaine public.
 - Voix de synthèse : Supertonic 3, de Supertone.
+- Table des manettes : version condensée de [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB), licence zlib, © Sam Lantinga.
