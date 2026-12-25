@@ -1,0 +1,9 @@
+// films des gestes : node v_gestes.js david,ruth
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},p=await b.newPage({viewport:{width:520,height:400},deviceScaleFactor:2});p.setDefaultTimeout(30000);p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,400)));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
+const L=process.argv[2].split(',');await p.addInitScript(q=>{localStorage.sansintro=1;localStorage.decouverts=JSON.stringify(['david','daniel','ruth','moise','anne','salomon','asaph']);localStorage.heros=q},L[0]);
+for(const k of L){if(k!==L[0]){await p.addInitScript(q=>{localStorage.heros=q},k)}await p.goto('file:///tmp/w/jeu/index.html');await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');await p.click('#jouer');await p.waitForTimeout(500);
+await p.evaluate(()=>{const s=partie;s.h.body.reset(1440,950);const j=s.game;j.loop.stop();window.T0=performance.now();window.av=n=>{for(let i=0;i<n;i++){T0+=16.7;j.step(T0,16.7)}};av(50)});
+for(let i=0;i<6;i++){const r=await p.evaluate(i=>{const s=partie;if(!i){s.et.forEach(q=>q.pris=1);const e=s.et.find(e=>e.visible&&!e.cache);e.pris=0;e.setPosition(s.h.x+24,s.h.y-22);s.range_(e)}av(i?11:9);const v=s.cameras.main;return[(s.h.x-v.worldView.x)*v.zoom,56+(s.h.y-v.worldView.y)*v.zoom,v.zoom]},i);const c=document=>0;await p.screenshot({path:`h_${k}${i}.jpg`,clip:{x:Math.max(0,r[0]-45),y:Math.max(0,r[1]-82),width:92,height:122}})}}
+await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})

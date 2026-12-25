@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 1.2.0 (25 décembre 2026)
+- Le jeu se joue à la manette, dans les niveaux, l'intro et les fenêtres. La manette vibre quand le héros est touché.
+
 ## 1.1.0 (25 décembre 2026)
 - Chaque personnage a son propre geste, et ses propres notes, pour ramasser les étoiles.
 
