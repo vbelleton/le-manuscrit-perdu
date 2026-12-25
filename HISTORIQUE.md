@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 1.9.0 (25 décembre 2026)
+- La vallée est repeinte : décors dessinés en plusieurs plans, tiges en spirale, herbe qui déborde, rayons de lumière, personnages cernés d'un trait. Les autres niveaux ne changent pas encore.
+
 ## 1.8.0 (25 décembre 2026)
 - Le rêve : trois réponses possibles à Jésus, et chacune prépare le niveau suivant. Le visage devient plus net à chaque morceau retrouvé.
 - Une courte scène présente le combat spirituel. Les ténèbres barrent la route sans blesser ; une Bible ouverte remplit la sphère juste avant.
