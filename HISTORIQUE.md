@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.6.0 (26 décembre 2026)
+- Personnages en 3D peinte dans le jeu : le héros et l'héroïne (sac à dos et foulard qui flotte), la camarade rousse, le camarade au pull bleu, le professeur, le garçon au pull jaune et la fille aux couettes. Chacun vient d'un dessin peint à la main.
+- Course et saut refaits : les pieds portent le corps, les genoux se plient, le personnage s'étire puis se ramasse.
+- Pierres et terre peintes, dessus des plateformes plus clair pour mieux voir où poser le pied, ombre sous les pieds.
+
 ## 2.5.2 (25 décembre 2026)
 - Le don du double saut se comprend d'un coup d'œil : une biche passe, saute, resaute en l'air et attend en haut. La trace dorée de ses deux bonds reste affichée jusqu'à ce que le joueur réussisse.
 

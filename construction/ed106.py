@@ -20,13 +20,13 @@ r("b.g.scale.set(1+tas*.14,1-tas*.16,1+tas*.14);","""{const but=sol?0:Math.max(-
 r("(sol&&vit<20&&!sc.garde?.62:1.080)","(sol&&vit<20&&!sc.garde?.55:b.peint?.86:1.080)")
 r("g.scale.setScalar(39);","g.scale.setScalar(b.peint?TAILLE_:39);")
 r("function course(k,","const TAILLE_=46;function course(k,")
-r("bag:vide,rab:vide,","bag:vide,rab:vide,haut:2.12,")
+r("bag,rab,hanche:0","bag,rab,haut:2.12,hanche:0")
 # ombre de contact : posée sur ce qui se trouve sous les pieds, plus petite et plus claire quand on s'élève
 r("const sa=t-(sc.salto??-9e3),","""{const o=g.userData.om||(g.userData.om=A3.contact(g)),pied=h.body.bottom;let y=1e9;for(const L of[[...(sc.physics.world.staticBodies.entries.length?sc.physics.world.staticBodies.entries:sc.physics.world.staticBodies)],[...sc.physics.world.bodies]])for(const e of L)if(e.enable&&e!==h.body&&e.checkCollision.up&&(e.immovable||e.physicsType===1)&&e.right>h.x-9&&e.left<h.x+9&&e.top>=pied-7&&e.top<y&&e.width>30)y=e.top;
    const d=y-pied;o.visible=d<330&&(h.alphaV??1)>.5;if(o.visible){const k=1-Math.max(0,d)/330;o.position.set(h.x,-y+1.6,2);o.scale.set(28+16*k,1,16+7*k);o.material.opacity=.3+.55*k*k}}
    const sa=t-(sc.salto??-9e3),""")
-r("return{bonhomme,ombre,aspic,brebis,photo,photos,entier}}","""const contact=g=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),q=x.createRadialGradient(32,32,3,32,32,32);q.addColorStop(0,'rgba(38,12,40,.95)');q.addColorStop(.55,'rgba(38,12,40,.62)');q.addColorStop(1,'rgba(38,12,40,0)');x.fillStyle=q;x.fillRect(0,0,64,64);const p=new T.PlaneGeometry(2,2);p.rotateX(-1.571);const m=new T.Mesh(p,new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,fog:false}));m.renderOrder=3;(g.parent||g).add(m);return m};
- return{bonhomme,ombre,aspic,brebis,photo,photos,entier,contact}}""")
+r("return{bonhomme,ombre,aspic,brebis,biche,photo,photos,entier}}","""const contact=g=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),q=x.createRadialGradient(32,32,3,32,32,32);q.addColorStop(0,'rgba(38,12,40,.95)');q.addColorStop(.55,'rgba(38,12,40,.62)');q.addColorStop(1,'rgba(38,12,40,0)');x.fillStyle=q;x.fillRect(0,0,64,64);const p=new T.PlaneGeometry(2,2);p.rotateX(-1.571);const m=new T.Mesh(p,new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,fog:false}));m.renderOrder=3;(g.parent||g).add(m);return m};
+ return{bonhomme,ombre,aspic,brebis,biche,photo,photos,entier,contact}}""")
 # lisibilité : le dessus où l'on marche est clair, la face est plus sombre avec une arête nette, le fond s'efface dans la brume
 r(" function batit(s){vide();",""" const lisib=m=>{m.onBeforeCompile=o=>{o.uniforms.br={value:C(th.brume)};o.uniforms.cl={value:C(th.haut?.[0]||'#fff0cc')};
   o.vertexShader=o.vertexShader.replace('#include <common>','#include <common>\\nvarying vec3 mN,mP;').replace('#include <begin_vertex>','#include <begin_vertex>\\nmN=normal;mP=(modelMatrix*vec4(position,1.)).xyz;');
