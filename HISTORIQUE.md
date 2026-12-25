@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 2.5.2 (25 décembre 2026)
+- Le don du double saut se comprend d'un coup d'œil : une biche passe, saute, resaute en l'air et attend en haut. La trace dorée de ses deux bonds reste affichée jusqu'à ce que le joueur réussisse.
+
 ## 2.5.1 (25 décembre 2026)
 - Double saut : une partie commencée avant l'arrivée de ce pouvoir pouvait ne jamais l'avoir. Il est rendu à toute partie qui a déjà dépassé la grotte, et fonctionne alors dans tous les niveaux, premier compris.
 
