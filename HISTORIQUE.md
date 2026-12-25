@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.4.0 (25 décembre 2026)
+- Le pain remplace les cœurs (Jean 4.34).
+- La sphère bleue de l'Esprit se remplit avec les réussites, en neuf paliers (Galates 5.22-23). Pleine, elle donne neuf secondes d'élan : plus vite, plus haut, sans être blessé, et les étoiles viennent d'elles-mêmes.
+
 ## 1.3.0 (25 décembre 2026)
 - Nouvelle introduction jouée et parlée : la classe, la famille, la nuit, le rêve.
 - Un morceau du rêve revient après chaque niveau ; « Mon rêve » dans Pause.
