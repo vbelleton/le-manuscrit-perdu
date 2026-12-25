@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 1.1.0 (25 décembre 2026)
+- Chaque personnage a son propre geste, et ses propres notes, pour ramasser les étoiles.
+
 ## 1.0.1 (25 décembre 2026)
 - La caméra monte pour montrer en entier les textes placés au-dessus du héros.
 
