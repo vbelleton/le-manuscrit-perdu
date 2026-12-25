@@ -5,6 +5,9 @@
 - Nouveau niveau : Jéricho (le Jourdain, les sept cors, la muraille).
 - Nouveau niveau : le Temple de Jérusalem (les portes, les marchands, les quinze marches, l'orchestre du psaume 150).
 - Deux nouveaux morceaux du rêve.
+- À l'arrivée de la classe, Jérusalem apparaît : une scène dans l'introduction, puis deux vues sur la vieille ville depuis la rue.
+- Personnages : chacun a sa silhouette, et un aperçu en grand avant de choisir.
+- « Mes psaumes » : les psaumes trouvés et ceux qui restent. Quand ils sont tous là, 30 étoiles et le livre entier des 150 psaumes.
 
 ## 1.4.1 (25 décembre 2026)
 - La fin des niveaux 1 à 8 bloquait depuis la 1.3.0 : réparé.

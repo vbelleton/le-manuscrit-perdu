@@ -1,0 +1,1 @@
+require('./pilote')('jericho',1,async g=>{await g.sous(1290);await g.sous(1160);for(let i=0;i<6;i++){console.log(await g.js('[partie.ouvert,partie.sec,partie.time.now|0,partie.tweens.timeScale,partie.tweens.paused,partie.busy]'));await g.attends(60)}})
