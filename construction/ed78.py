@@ -29,7 +29,7 @@ import glob
 i=s.index('id="clips"');i=s.index('>',i)+1;j=s.index('</script>',i);C=json.loads(s[i:j])
 for f in sorted(glob.glob('/tmp/w/tts/prises/*.json')):
     q=json.load(open(f));P=q['p']
-    if q['neuf']:C[q['k']]=P[q.get('choix','a')]['b']
+    if q['neuf']:C[q['k']]=P[q['choix'] if q.get('choix') in P else 'q' if 'q' in P else 'a']['b']
 s=s[:i]+json.dumps(C,ensure_ascii=False)+s[j:]
 for k in [k for k in C if k.startswith('il y a environ trois mille') or k.startswith('0|allume cette lampe')]:print('retirée',k[:40])
 r("</style></head>",'</style><meta name="robots" content="noindex,nofollow,noarchive"></head>')

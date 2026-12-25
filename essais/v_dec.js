@@ -1,0 +1,7 @@
+// une image de chaque décor de cinématique : node v_dec.js sortie.jpg nom[:f] …
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');const[out,...N]=process.argv.slice(2);
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},p=await b.newPage({viewport:{width:1280,height:720}});p.setDefaultTimeout(40000);p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,600)));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));await p.addInitScript(q=>{localStorage.sansintro=1;if(q)localStorage.heros=q},process.env.QUI||'');
+await p.goto('file:///tmp/w/'+(process.env.J||'jeu')+'/vite.html');await p.waitForFunction('window.partie?.m');
+const d=await p.evaluate(N=>{const n=N.length>1?2:1,c=document.createElement('canvas');c.width=960*n;c.height=540*Math.ceil(N.length/n);const x=c.getContext('2d');N.forEach((s,i)=>{const[k,f,a]=s.split(':'),D=__jeu('decor')(k,f?{f:+f,f0:+f}:{});for(let t=0;t<4200;t+=140)D.image(1000+t,a||'');x.drawImage(D.cv,960*(i%n),540*(i/n|0),960,540)});return c.toDataURL('image/jpeg',.88)},N);
+require('fs').writeFileSync(out,Buffer.from(d.split(',')[1],'base64'));await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,600));process.exit(1)})

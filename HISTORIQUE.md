@@ -1,5 +1,16 @@
 # Historique des versions
 
+## 2.4.0 (25 décembre 2026)
+- Blocs de mots : un premier coup choisit, un second valide. Un mot frappé par accident ne compte plus et la bonne réponse n'est plus dévoilée.
+- Un pouvoir obtenu ne se perd plus : le double saut reste disponible dans tous les niveaux.
+- Une inscription doit être résolue avant de continuer.
+- Commandes tactiles refaites : boutons plus grands, doigt qui glisse d'une direction à l'autre, moitié droite de l'écran pour sauter.
+- Goliath est plus dangereux ; dans la fosse, les lions restent nécessaires malgré le double saut.
+- Cinq étoiles enchaînées rendent un pain ou remplissent la sphère ; les étoiles ne désignent plus la bonne dalle.
+- Corrigé : faces de plateformes qui flottaient, caisses traversées, ralenti au retour dans la fenêtre, ordre des mots de Daniel 6.
+- Voix : la camarade et la femme à la banderole ont une voix féminine ; les commentaires du défi du bus sont lus. Le défi passe à trois questions.
+- Les grandes félicitations peuvent être passées avec Saut.
+
 ## 2.3.0 (25 décembre 2026)
 - Nouveau niveau, « La colline », entre Béthesda et le palais bleu : la multiplication des pains, ouverte par le psaume 78 (« Dieu pourrait-il dresser une table dans le désert ? »). On aide un enfant à retrouver cinq pains et deux poissons, on rencontre Jésus, on partage le pain à dix groupes assis dans l'herbe, puis on ramasse douze paniers.
 - Le rêve gagne un morceau : « Je suis le pain de vie », avec trois réponses possibles.
