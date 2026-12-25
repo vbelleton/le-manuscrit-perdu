@@ -1,0 +1,6 @@
+const R=+process.argv[2]||0;require('./pilote')('temple',R,async g=>{const l=(...a)=>console.log(JSON.stringify(a)),et=()=>g.js('[partie.relais,partie.coeur,partie.h.x|0,partie.h.y|0,partie.marche,morts]');
+const va=async(x,o)=>{for(let i=0;i<5;i++){const r=await g.va(x,1500,{chute:170,...o});if(r.stop==='pan'){await g.ferme();continue}l('va',x,r,await et());if(!r.stop)break;if(r.stop==='temps')throw Error('bloqué '+x)}};
+if(R<2){await va(1100);await g.sous(1440);await g.sous(1180);await g.attends(80);l('porte1',await g.js('partie.d1.o'));await va(1800)}
+if(R<3){for(const x of[2300,2800,3300])await va(x);await g.sous(3510);await g.sous(3400);await g.attends(90);l('porte2',await g.js('[partie.d2.o,partie.purge,partie.pieces.countActive()]'),await et());await va(3780);const n=await g.va(4720,600);l('marches',n,await et());await va(4800)}
+if(R<5){for(const x of[5210,5090,5330])await g.sous(x);l('trois',await g.js('partie.orch'),await et());await va(5470);await va(5575);await g.attends(20);l(await et(),await g.js('__jeu("instru.vus")'));await va(5790);for(const x of[6160,5900,6030])await g.sous(x);await g.attends(80);l('finale',await g.js('[partie.orch,partie.d3.o]'),await et())}
+await va(6900);await va(7520);await g.attends(40);await g.dodo(700);l(await g.js('[partie.fini,document.querySelector("#carte h2")?.textContent]'))})

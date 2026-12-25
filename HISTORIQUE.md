@@ -1,5 +1,15 @@
 # Historique des versions
 
+## 1.5.0 (25 décembre 2026)
+- Dix instruments de musique cachés, un par niveau : chacun joue son air et fait entendre un psaume entier, dont le texte s'éclaire verset par verset. « Mes instruments » dans Pause, avec « Tous ensemble ».
+- Nouveau niveau : Jéricho (le Jourdain, les sept cors, la muraille).
+- Nouveau niveau : le Temple de Jérusalem (les portes, les marchands, les quinze marches, l'orchestre du psaume 150).
+- Deux nouveaux morceaux du rêve.
+
+## 1.4.1 (25 décembre 2026)
+- La fin des niveaux 1 à 8 bloquait depuis la 1.3.0 : réparé.
+- Manette dans Chrome : « Activer gauche et droite » lit la croix directement.
+
 ## 1.4.0 (25 décembre 2026)
 - Le pain remplace les cœurs (Jean 4.34).
 - La sphère bleue de l'Esprit se remplit avec les réussites, en neuf paliers (Galates 5.22-23). Pleine, elle donne neuf secondes d'élan : plus vite, plus haut, sans être blessé, et les étoiles viennent d'elles-mêmes.

@@ -1,0 +1,2 @@
+// la fin de chaque niveau ouvre bien son bilan, puis le rêve et le niveau suivant
+const L=process.argv.slice(2);(async()=>{for(const k of L)await require('./pilote')(k,0,async g=>{const r=await g.js(`(()=>{try{partie.bilan(partie.n);return[document.querySelector('#carte h2').textContent,document.querySelectorAll('#carte .recap li').length]}catch(e){return e.message}})()`);await g.dodo(900);console.log(k,JSON.stringify(r))})})()

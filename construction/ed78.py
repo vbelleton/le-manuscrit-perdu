@@ -19,7 +19,7 @@ r(" tait(){this.n++;"," // jamais deux enregistrements en même temps : l'ancien
 r("if(vite)this.coupe();if(leger&&this.q.length>1)return;","if(vite)this.coupe();\n  // pendant le jeu, on n'empile pas les phrases : une seule peut attendre, et pas plus de cinq secondes\n  const file=!suivi&&!vite&&!prio&&$('pan').hidden&&$('intro').hidden;if(file&&this.on&&(leger||this.q.length))return;")
 r("exp:leger?performance.now()+6000:Infinity","exp:file&&this.on?performance.now()+5000:leger?performance.now()+6000:Infinity")
 # ---- les scènes jouées remplacent l'ancienne introduction ; un morceau du rêve revient après chaque niveau
-i=s.index("/* ---- l'introduction : cinq images peintes");j=s.index("let bravoT;",i);s=s[:i]+rd('reve.js')+s[j:]
+i=s.index("/* ---- l'introduction : cinq images peintes");j=s.index("// fin de niveau : roulement",i);s=s[:i]+rd('reve.js')+s[j:]
 r("fermer(()=>{const p=$('passage');p.classList.add('on');son(200,1.200,'sine',.12,4);setTimeout(()=>{this.registry.set('direct',1);this.scene.start(B.suite||'jerusalem');setTimeout(()=>p.classList.remove('on'),600)},900)})}","fermer(()=>reve.montre(N,()=>{const p=$('passage');p.classList.add('on');son(200,1.200,'sine',.12,4);setTimeout(()=>{this.registry.set('direct',1);this.scene.start(B.suite||'jerusalem');setTimeout(()=>p.classList.remove('on'),600)},900)}))}")
 r("const nv=el('button','Niveaux');","if(A3){const rv=el('button','Mon rêve');rv.onclick=()=>fermer(()=>reve.ouvre(()=>partie.va()));d.append(rv)}const nv=el('button','Niveaux');")
 r("uniques:[...tresor.uniques],partie:","uniques:[...tresor.uniques],reve:reve.vus,partie:")

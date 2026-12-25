@@ -1,3 +1,4 @@
+r("if(manette.on){const u=el('button','Touches de la manette');","if(manette.manque()){const g=manette.branche(()=>g.textContent='Gauche et droite : activé');d.append(g)}if(manette.on){const u=el('button','Touches de la manette');")
 # ---- le pain remplace les cœurs : « Ma nourriture est de faire la volonté de celui qui m'a envoyé » (Jean 4.34)
 PAIN='M2.500 14.500C2.500 9.500 6.500 6 12 6s9.500 3.500 9.500 8.500c0 2.600-1.600 4-4 4h-11c-2.400 0-4-1.400-4-4z'
 i=s.index("(_,i)=>i).map(i=>`<svg viewBox");j=s.index("</svg>`)",i)+7
@@ -28,4 +29,4 @@ r("x:['b3','b8'],b:['b0'],e:['b4','b8']","x:['b3'],b:['b0'],e:['b4','b8']")
 r("b:L(...[4,5,6,7].map(i=>/^b/.test(c[i])?c[i]:null))","b:L(...[4,6].map(i=>/^b/.test(c[i])?c[i]:null)),e:L(...[5,7].map(i=>/^b/.test(c[i])?c[i]:null))")
 r("['b','Bouclier'],","['b','Bouclier'],['e','Sphère bleue pleine'],")
 r("if(neuf('st'))$('pause').click();","if(neuf('e'))souffle.lance();if(neuf('st'))$('pause').click();")
-r(" M.active=()=>!!actif;"," M.nomme=k=>nomme((plan[k]||PLANS.std[k])[0]||'b5');M.active=()=>!!actif;")
+r("M.active=()=>!!actif;","M.nomme=k=>nomme((plan[k]||PLANS.std[k])[0]||'b5');M.active=()=>!!actif;")
