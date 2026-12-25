@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 2.3.0 (25 décembre 2026)
+- Nouveau niveau, « La colline », entre Béthesda et le palais bleu : la multiplication des pains, ouverte par le psaume 78 (« Dieu pourrait-il dresser une table dans le désert ? »). On aide un enfant à retrouver cinq pains et deux poissons, on rencontre Jésus, on partage le pain à dix groupes assis dans l'herbe, puis on ramasse douze paniers.
+- Le rêve gagne un morceau : « Je suis le pain de vie », avec trois réponses possibles.
+- Un nouvel air, trois mots au lexique, une mosaïque de Tabgha racontée par la jarre.
+- Voix réenregistrées avec Qwen3-TTS (Apache 2.0) : un timbre par personnage, plus d'intonation. Chaque phrase est réécoutée automatiquement et refaite si un mot se perd.
+- Quatre agents testeurs ont joué une fois ; défauts corrigés : bulles qui cachaient une réponse, réponse surlignée d'avance, compteur de l'introduction qui reculait, titre du niveau sur l'inscription, second verset de la grotte affiché trop tôt, textes superposés sous la sphère, « Recommencer » sans confirmation, ponctuation seule à la ligne.
+- Textes corrigés : l'hébreu est la langue de tous les psaumes ; le psaume 103.3 est cité en entier.
+
 ## 2.2.0 (25 décembre 2026)
 - Trois scènes dont on est le témoin : deux anges qui veillent (l'amour), les camarades qui se réconcilient (le pardon), Ruth et Noémi (la fidélité). Chacune se termine par une question et un verset choisi selon la réponse. On les revoit depuis Pause.
 - Dans le bus, un défi de six questions. Les explications deviennent plus simples sur ce que le joueur découvre, les épreuves un peu plus relevées sur ce qu'il connaît, et le jeu se corrige en route. Le défi peut être refait à la fin pour mesurer ce que l'on a appris.
