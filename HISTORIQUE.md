@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 1.2.2 (25 décembre 2026)
+- « Touches de la manette » : chaque commande peut être mise sur le bouton de son choix.
+- Croix mieux reconnue ; conseil affiché quand Chrome sur Mac ne transmet pas gauche et droite.
+
 ## 1.2.1 (25 décembre 2026)
 - Environ mille modèles de manettes reconnus automatiquement, dont celle de la Mega Drive Mini.
 - « Régler la manette » pour les modèles inconnus.
