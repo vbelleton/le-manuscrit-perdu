@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 1.6.0 (25 décembre 2026)
+- Noms des personnages et des niveaux cachés tant qu'on ne les a pas gagnés ou visités ; accès de test avec `#atelier` à la fin de l'adresse.
+- Ambiance musicale au choix (Voyage, Électro, Arcade, Lo-fi, Épique), avec un air différent à chaque niveau.
+- Sons du lieu : cloches et pigeons à Jérusalem, vagues, gouttes, troupeau, vent.
+- Un silence entre deux paroles, et des niveaux plus espacés.
+- Le film de tout le rêve, une fois ses morceaux retrouvés.
+- Textes du décor écrits sur une bande de papyrus ; définitions sur un morceau de papyrus déchiré.
+
 ## 1.5.0 (25 décembre 2026)
 - Dix instruments de musique cachés, un par niveau : chacun joue son air et fait entendre un psaume entier, dont le texte s'éclaire verset par verset. « Mes instruments » dans Pause, avec « Tous ensemble ».
 - Nouveau niveau : Jéricho (le Jourdain, les sept cors, la muraille).

@@ -1,0 +1,7 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},p=await b.newPage({viewport:{width:1000,height:620}});p.setDefaultTimeout(6000);p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,400)));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
+await p.addInitScript(()=>{localStorage.lieuxvus='["jerusalem","mer"]'});
+await p.goto('file:///tmp/w/jeu/vite.html');await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');await p.evaluate("partie.game.loop.stop()");
+const ph=n=>p.screenshot({path:'/tmp/w/n_'+n+'.jpg'});
+await p.evaluate("document.getElementById('titre').hidden=true;__jeu('reve.vus=[1,2,3,4,5,6,7,8];reve.film(()=>window.FINI=1)')");await p.waitForTimeout(1500);await ph('f0');for(const k of[8,17]){for(let i=0;i<(k===8?8:9);i++){await p.click('#introv');await p.waitForTimeout(120)}await p.waitForTimeout(1500);await ph('f'+k)}console.log(await p.textContent('#intron'));for(let i=0;i<8&&!await p.evaluate('window.FINI');i++){await p.click('#introv');await p.waitForTimeout(150)}console.log('fini',await p.evaluate('window.FINI'));await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})
