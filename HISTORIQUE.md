@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.0.0 (25 décembre 2026)
+- Tous les niveaux sont repeints : collines de Judée en terrasses, désert rouge, mer en furie, montagne au soir, oasis de Jéricho, pierre dessinée à la main à Jérusalem, Béthesda, Babylone et au Temple. Nuées en spirale, vigne sur les murs, herbe qui déborde, rayons de lumière, personnages cernés d'un trait.
+- Dix-huit phrases réenregistrées d'après les notes de l'admin : plus vivantes, fins de phrase plus justes.
+- Babylone : une question ne passe plus sur le panneau voisin.
+
 ## 1.9.0 (25 décembre 2026)
 - La vallée est repeinte : décors dessinés en plusieurs plans, tiges en spirale, herbe qui déborde, rayons de lumière, personnages cernés d'un trait. Les autres niveaux ne changent pas encore.
 
