@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.7.0 (25 décembre 2026)
+- Lire la Bible remplit la sphère de l'Esprit Saint : un verset complété, un psaume écouté ou relu. Des volutes bleues rejoignent la sphère et le gain s'affiche.
+- Les ténèbres : une fumée noire dans neuf niveaux. Un tiers de la sphère suffit à les chasser (touche V).
+- Page « Tes ressources » : bouton « ? » en haut de l'écran, et dans Pause.
+
 ## 1.6.0 (25 décembre 2026)
 - Noms des personnages et des niveaux cachés tant qu'on ne les a pas gagnés ou visités ; accès de test avec `#atelier` à la fin de l'adresse.
 - Ambiance musicale au choix (Voyage, Électro, Arcade, Lo-fi, Épique), avec un air différent à chaque niveau.
