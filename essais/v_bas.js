@@ -1,0 +1,7 @@
+// point le plus bas du modèle le long de la course, bassin fixe
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},p=await b.newPage();p.setDefaultTimeout(40000);
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
+await p.goto('file:///tmp/w/jeu/vite.html');await p.waitForFunction("window.partie?.m&&__jeu('!!A3')");
+console.log(JSON.stringify(await p.evaluate(async Y=>{const cr=__jeu('course'),A=__jeu('A3'),m=A.bonhomme(__jeu('TENUE'),1);await m.pret?.();await new Promise(r=>setTimeout(r,1500));m.g.rotation.y=1.57;const bas=o=>{const v=document.createElement('canvas');v.width=400;v.height=600;m.pose({q:-1.2,...o});A.photo(m.g,71,107,5.6,v.getContext('2d'));const d=v.getContext('2d').getImageData(0,0,400,600).data;let y=599;for(;y>0;y--){let n=0;for(let x=0;x<400;x++)if(d[(y*400+x)*4+3]>120)n++;if(n>3)break}return y};
+const repos=bas({j1:.05,p1:.05,j2:-.05,p2:.05,y:0}),o={repos,y0:bas({...cr(0),y:0}),y4:bas({...cr(0),y:4}),t:[],a:[]};for(let i=0;i<20;i++){const c=cr(i/40);o.t.push(bas({...c,y:Y?c.y:0}));o.a.push(+c.y.toFixed(1))}return o},+process.argv[2])));await b.close()})()

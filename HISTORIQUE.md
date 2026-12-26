@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 2.9.2 (26 décembre 2026)
+
+- Les scènes peintes attendent leurs dessins : la version en 3D ne remplace plus une scène quand le réseau est lent. Un dessin manqué est redemandé.
+- Dans la maison, en classe et dans la cour, on se tourne vers la personne à qui l'on parle.
+- Le rêve : Jésus ne tremble plus et ne sautille plus ; ses poses se fondent l'une dans l'autre.
+- Une vraie course : grandes foulées, un temps en l'air, pieds qui suivent le sol.
+
 ## 2.9.1 (26 décembre 2026)
 - L'héroïne n'apparaît plus toute noire au moment de choisir qui part en voyage.
 - Sur un téléphone couché, les cinématiques montrent les personnages en entier.
