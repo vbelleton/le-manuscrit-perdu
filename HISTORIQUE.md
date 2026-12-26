@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.8.0 (26 décembre 2026)
+- David, Daniel, Ruth, Moïse, Anne, Salomon et Asaph ont leur nouveau modèle 3D peint à la main, comme le héros et l'héroïne.
+- Les voiles et la cape de Salomon flottent pendant la course, et les longues robes suivent les jambes.
+- Chacun garde son objet : la harpe, le rouleau, la gerbe de blé, le bâton, les cymbales.
+
 ## 2.7.0 (26 décembre 2026)
 - Toutes les cinématiques sont peintes : la classe, la maison, la chambre, le rêve, le car, Jérusalem, la cour, les anges, Ruth et Noémi, les pains et le combat contre les ténèbres.
 - Chaque personnage a plusieurs poses entièrement redessinées, avec du volume et une lumière qui vient du décor. L'image n'est jamais étirée.
