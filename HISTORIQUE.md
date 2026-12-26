@@ -1,5 +1,15 @@
 # Historique des versions
 
+## 2.11.0 (26 décembre 2026)
+
+- Tailles : tous les élèves sont à la même échelle que le héros, le professeur les dépasse d'une tête, les malades aussi.
+- Course en groupe : chacun garde sa place, avec un écart minimal, deux files dans la profondeur, et un saut par-dessus les caisses.
+- Cinématiques : les cinquante dessins sont recalés sur les mêmes appuis ; plus de petits sauts ni de pas glissés, une pose fond dans la suivante.
+- Personnages en jeu : visages bombés, bouches et sourcils qui changent selon l'action, mains et doigts qui se referment en courant et s'ouvrent en sautant.
+- Bras : au repos ils pendent le long du corps ; après une course ou un saut ils retombent avec un léger rebond.
+- Pieds : au repos les deux semelles restent à plat ; en course et à la réception elles touchent le sol au bon moment, avec une ombre sous chaque pied.
+- Décors : une seule matière peinte pour tout le niveau (touches de pinceau, ombres colorées, contours), sans reflet de plastique.
+
 ## 2.10.1 (26 décembre 2026)
 
 - Vingt nouvelles poses peintes pour le héros, l'héroïne, les parents, le professeur, le camarade, Jésus, Ruth, Noémi, les anges et l'enfant : les personnages changent d'attitude au fil des répliques, avec les lèvres calées sur les voix.

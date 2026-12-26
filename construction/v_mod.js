@@ -1,0 +1,9 @@
+// planche de modèles : node v_mod.js out.jpg "heros,eleve" "[{pose},…]" "angle,…" [cadre: y0,h]
+const {chromium}=require('/opt/node22/lib/node_modules/playwright'),fs=require('fs');
+(async()=>{const[,,out,noms,poses,angs,cad='0,107']=process.argv;const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},p=await b.newPage();p.setDefaultTimeout(60000);p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
+await p.goto('file:///tmp/w/jeu/'+(process.env.P||'vite.html'));await p.waitForFunction("window.partie?.m&&__jeu('!!A3')");
+const u=await p.evaluate(async([N,P,A,[y0,hh]])=>{const A3=__jeu('A3'),W=280,H=Math.round(W*1.35),K=[],T3=__jeu('TENUE');const c=document.createElement('canvas');c.width=W*P.length*A.length;c.height=H*N.length;const x=c.getContext('2d');x.fillStyle='#d9c4a0';x.fillRect(0,0,c.width,c.height);
+const ms=N.map(n=>A3.bonhomme(n==='heros'?T3:n==='heroine'?__jeu('TENUE_F'):{peint:n},1));await new Promise(r=>setTimeout(r,2500));const f=__jeu('typeof course==="function"?course:0');
+N.forEach((n,i)=>{let j=0;for(const po of P)for(const a of A){const m=ms[i];m.g.rotation.y=a;const o=po.course!==undefined?f(po.course):{q:-1.2,...po};for(let k=0;k<3;k++)m.pose({...o,net:1});const v=document.createElement('canvas'),z=107/hh;v.width=W*z;v.height=H*z;A3.photo(m.g,79.3,107,W*z/79.3,v.getContext('2d'));x.drawImage(v,(W*z-W)/2,y0/107*H*z,W,H,j*W,i*H,W,H);j++}});return c.toDataURL('image/jpeg',.92)},[noms.split(','),JSON.parse(poses),angs.split(',').map(Number),cad.split(',').map(Number)]);
+fs.writeFileSync(out,Buffer.from(u.split(',')[1],'base64'));await b.close()})()
