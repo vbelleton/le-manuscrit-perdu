@@ -31,7 +31,7 @@ const FORMES='XABCDEFGH',decorPeint=(nom,o={})=>{const W=1280,H=720,L=LIEUXP[nom
     if(!g.sans){const F=r.k;S.save();S.imageSmoothingQuality='high';S.globalAlpha=.42;S.setTransform(1,0,(g.x<(L.lum?.x??640)?1:-1)*.62,-.2,g.x-px,g.y-h*.008);S.drawImage(r.s,0,-h*.985,w,h);S.restore();const G=S.createRadialGradient(0,0,0,0,0,1);G.addColorStop(0,(L.noir||'#1a0a22')+'f0');G.addColorStop(.45,(L.noir||'#1a0a22')+'a0');G.addColorStop(1,(L.noir||'#1a0a22')+'00');S.save();S.translate(g.x,g.y-h*.02);S.scale(h*.21,h*.04);S.fillStyle=G;S.fillRect(-1,-1,2,2);S.restore()}
     {const fl=g.flou?L.flou(u,o)*14:0,A=(g.al??1)*(g.flou?1-Math.min(.35,fl*.03):1),pein=(r,k)=>{const w=r.w*e,h=r.h*e,px=(r.k<0?r.P.w-r.P.pied:r.P.pied)/r.P.w*w;S.save();S.translate(g.x-px,g.y-h-saut);S.imageSmoothingQuality='high';for(const[c,q]of g.flou?voile(r,fl):[[r.c,1]]){S.globalAlpha=A*q*k;S.drawImage(c,-r.m*e,-r.m*e,r.c.width*e,r.c.height*e)}S.restore()};
      // dans le rêve et chez les anges, une pose fond dans la suivante
-     const f=g.sans||g.flou?Math.min(1,(t-g.t)/650):1,k=f*f*(3-2*f);if(k<1&&g.av)pein(g.av,Math.min(1,2-2*k));pein(r,k<1&&g.av?Math.min(1,2*k):1);if(fl>3||k<.6)f_=1}
+     const f=g.sans||g.flou?Math.min(1,(t-g.t)/170):1,k=f*f*(3-2*f);if(k<1&&g.av)pein(g.av,Math.min(1,2-2*k));pein(r,k<1&&g.av?Math.min(1,2*k):1);if(fl>3||k<.6)f_=1}
     S.save();S.translate(x,y-saut);S.globalAlpha=g.al??1;S.imageSmoothingQuality='high';if(g.g){S.translate(w,0);S.scale(-1,1)}S.scale(e,e);if(t>g.clin+130)g.clin=t+2300+(g.i*977+t)%2600;if(!f_)visage(S,r,g,q,parle===g.cle?peints.bouche(voix.e):'X',t>g.clin&&u>300);S.restore()}
    for(const[n,x,y,l,h]of L.devant||[])S.drawImage(I(n),x,y,l,h);L.apres?.(S,u,o);
    // la caméra avance un peu vers celui qui parle, sans à-coup
