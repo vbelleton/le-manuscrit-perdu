@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.10.1 (26 décembre 2026)
+
+- Vingt nouvelles poses peintes pour le héros, l'héroïne, les parents, le professeur, le camarade, Jésus, Ruth, Noémi, les anges et l'enfant : les personnages changent d'attitude au fil des répliques, avec les lèvres calées sur les voix.
+
 ## 2.10.0 (26 décembre 2026)
 
 - Contrôle automatique des voix : chaque phrase est notée (mots compris, propreté du son, mélodie, débit, silences, timbre). Les moins bonnes sont refaites et une nouvelle prise n'est gardée que si elle est nettement meilleure : 29 voix remplacées.
