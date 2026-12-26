@@ -1,0 +1,10 @@
+# 2.10.0 : textes corrigés après la relecture complète (juge_textes.js)
+r("Une prière chantée. Il y en a cent cinquante dans la Bible.","Une prière chantée. La Bible contient cent cinquante psaumes.")
+r("elle_()?t.replace('tout petit','toute petite'):t","elle_()?t.replace('tout petit','toute petite').replace('tout seul','toute seule'):t")
+r("cinema(COMBAT,()=>s.va())","cinema(COMBAT.map(e=>({...e,t:e.q==='heros'?genre_(e.t):e.t})),()=>s.va())")
+r("Voix de synthèse : Supertonic 3, de Supertone.","Voix de synthèse : Qwen3-TTS (licence Apache 2.0). Dessins : FLUX.2 klein 4B (licence Apache 2.0).")
+r("Va sur un éclat avec la croix, valide, puis va sur un autre et valide : ils s’échangent.","Avec la croix, choisis un éclat et valide. Choisis-en un autre et valide : ils s’échangent.")
+r("Pour les autres étoiles : trompe-toi moins souvent dans les versets et ramasse plus d’étoiles.","Pour gagner les autres étoiles : fais moins d’erreurs dans les versets et ramasse plus d’étoiles en chemin.")
+r("Le moteur du jeu n'a pas pu","Le moteur du jeu n’a pas pu")
+for _a,_b in (("parle d'un abri","parle d’un abri"),("Jamais tu n'atteindras","Jamais tu n’atteindras")):
+    if _a in s:s=s.replace(_a,_b)

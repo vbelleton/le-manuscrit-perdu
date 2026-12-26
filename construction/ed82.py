@@ -52,7 +52,7 @@ i=s.index(".def{position:sticky");j=s.index(".def b{",i);s=s[:i]+""".def{positio
 i=s.index('id="clips"');i=s.index('>',i)+1;j=s.index('</script>',i);C=json.loads(s[i:j]);import glob
 for f in sorted(glob.glob('/tmp/w/tts/prises/*.json')):
     q=json.load(open(f));c=q.get('choix','a');c=c if c in q['p'] else 'a'
-    if q.get('choix') in('r','q'):C[q['k']]=q['p'][q['choix']]['b'];continue
+    if q.get('choix') in('r','q','j'):C[q['k']]=q['p'][q['choix']]['b'];continue
     if (q['k'] not in C and q['neuf']) and c in q['p']:C[q['k']]=q['p'][c]['b'];print('ajoutée',q['k'][:50])
 s=s[:i]+json.dumps(C,ensure_ascii=False)+s[j:]
 

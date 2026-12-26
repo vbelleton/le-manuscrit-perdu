@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 2.10.0 (26 décembre 2026)
+
+- Contrôle automatique des voix : chaque phrase est notée (mots compris, propreté du son, mélodie, débit, silences, timbre). Les moins bonnes sont refaites et une nouvelle prise n'est gardée que si elle est nettement meilleure : 29 voix remplacées.
+- Contrôle automatique des textes : orthographe, longueur, accords. Quelques phrases corrigées ; l'héroïne dit « toute seule ».
+- Téléphone en portrait : la scène remplit l'écran et la caméra cadre la personne qui parle. En paysage, les personnages sont plus grands.
+- Scènes peintes : on fait un pas vers la personne à qui l'on parle, le corps se penche, les poses s'enchaînent.
+- Dans le niveau : posture de repos plus souple, épaules et bassin qui se répondent, freinage avant le demi-tour, réception genoux pliés, ombres au sol plus nettes.
+
 ## 2.9.2 (26 décembre 2026)
 
 - Les scènes peintes attendent leurs dessins : la version en 3D ne remplace plus une scène quand le réseau est lent. Un dessin manqué est redemandé.
