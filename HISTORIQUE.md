@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.9.1 (26 décembre 2026)
+- L'héroïne n'apparaît plus toute noire au moment de choisir qui part en voyage.
+- Sur un téléphone couché, les cinématiques montrent les personnages en entier.
+
 ## 2.9.0 (26 décembre 2026)
 - Goliath a son armure d'écailles, son casque de bronze et son grand bouclier, peints à la main.
 - Les malades de Béthesda et l'ange ont aussi leur modèle 3D peint. Il ne reste plus d'ancien personnage dans le jeu.
