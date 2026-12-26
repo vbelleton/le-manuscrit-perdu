@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.9.0 (26 décembre 2026)
+- Goliath a son armure d'écailles, son casque de bronze et son grand bouclier, peints à la main.
+- Les malades de Béthesda et l'ange ont aussi leur modèle 3D peint. Il ne reste plus d'ancien personnage dans le jeu.
+
 ## 2.8.0 (26 décembre 2026)
 - David, Daniel, Ruth, Moïse, Anne, Salomon et Asaph ont leur nouveau modèle 3D peint à la main, comme le héros et l'héroïne.
 - Les voiles et la cape de Salomon flottent pendant la course, et les longues robes suivent les jambes.
