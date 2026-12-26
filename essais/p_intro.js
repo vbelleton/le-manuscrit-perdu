@@ -1,0 +1,10 @@
+// l'intro entière avec ses voix : chaque scène est-elle peinte, la bouche suit-elle la voix, rien ne casse
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--autoplay-policy=no-user-gesture-required']});const H={'access-control-allow-origin':'*'},p=await b.newPage({viewport:{width:960,height:540}});p.setDefaultTimeout(40000);let E=0;p.on('pageerror',e=>{E++;console.log('ERR',e.stack.slice(0,500))});
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
+await p.addInitScript(f=>{localStorage.moi=localStorage.heros=f==='fille'?'elle':'toi'},process.env.F||'garcon');
+await p.goto('file:///tmp/w/'+(process.env.J||'jeu5')+'/vite.html');await p.waitForFunction('window.partie?.m');
+const r=await p.evaluate(async([V])=>{const J=__jeu,L=J(V||'INTRO'),R=[];let cur=null,n=0;const O=J('peints').bouche.bind(J('peints'));J('peints').bouche=e=>{const f=O(e);const k=(e&&e.t||'').slice(0,40);let q=R.find(z=>z.t===k);if(!q)R.push(q={t:k,f:new Set(),n:0});q.f.add(f);q.n++;return f};
+ const dp=[];const l=[...new Set(L.map(x=>x.d))];const pr=()=>l.map(d=>d+':'+(J('peints').pret(d)?'peint':'3D'));const t0=performance.now();let fini=0;J('cinema')(L,()=>fini=1);await new Promise(f=>setTimeout(f,2500));const etat=pr();
+ let img=0;const tour=()=>{img++;fini||requestAnimationFrame(tour)};tour();while(!fini&&performance.now()-t0<100000){await new Promise(f=>setTimeout(f,300))}return{etat,fini,s:Math.round((performance.now()-t0)/1000),ips:Math.round(img/((performance.now()-t0)/1000)),R:R.map(q=>q.t+' | '+[...q.f].join('')+' '+q.n)}},[process.env.L||'']);
+console.log(JSON.stringify(r,null,1),'erreurs',E);await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,600));process.exit(1)})

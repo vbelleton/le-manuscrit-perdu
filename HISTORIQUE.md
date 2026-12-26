@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 2.7.0 (26 décembre 2026)
+- Toutes les cinématiques sont peintes : la classe, la maison, la chambre, le rêve, le car, Jérusalem, la cour, les anges, Ruth et Noémi, les pains et le combat contre les ténèbres.
+- Chaque personnage a plusieurs poses entièrement redessinées, avec du volume et une lumière qui vient du décor. L'image n'est jamais étirée.
+- Les lèvres suivent la voix, phrase par phrase, et les personnages clignent des yeux.
+- Le héros ou l'héroïne choisi au départ apparaît dans toutes les scènes.
+- Si une image ne se charge pas, l'ancienne scène en 3D prend le relais.
+
 ## 2.6.0 (26 décembre 2026)
 - Personnages en 3D peinte dans le jeu : le héros et l'héroïne (sac à dos et foulard qui flotte), la camarade rousse, le camarade au pull bleu, le professeur, le garçon au pull jaune et la fille aux couettes. Chacun vient d'un dessin peint à la main.
 - Course et saut refaits : les pieds portent le corps, les genoux se plient, le personnage s'étire puis se ramasse.
