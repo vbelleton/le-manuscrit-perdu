@@ -2,7 +2,7 @@
 const {chromium}=require('/opt/node22/lib/node_modules/playwright');const fs=require('fs');
 (async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,300)));
 await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:{'access-control-allow-origin':'*'}}));
-await p.addInitScript(()=>{localStorage.sansintro=1;Object.defineProperty(navigator,'platform',{get:()=>'MacIntel'});window.GP=null;navigator.getGamepads=()=>[GP]});
+await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1;Object.defineProperty(navigator,'platform',{get:()=>'MacIntel'});window.GP=null;navigator.getGamepads=()=>[GP]});
 await p.goto('file:///tmp/w/'+(process.env.J||'jeu')+'/vite.html');await p.waitForSelector('#jouer:enabled');await p.click('#jouer');await p.waitForTimeout(600);
 const E=fs.readFileSync('gcdb.txt','utf8').split('\n').filter(l=>/platform:Mac OS X/.test(l)&&l.slice(8,12)!=='0000').map(l=>{const q=l.split(','),g=q[0];return{n:q[1],v:g.slice(10,12)+g.slice(8,10),d:g.slice(18,20)+g.slice(16,18),m:Object.fromEntries(q.slice(2).filter(x=>x.includes(':')).map(x=>x.split(':')))}});
 const vus=new Set(),L=E.filter(e=>!vus.has(e.v+e.d)&&vus.add(e.v+e.d));

@@ -2,7 +2,7 @@
 const {chromium}=require('/opt/node22/lib/node_modules/playwright');
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1000,height:620}});p.setDefaultTimeout(15000);p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,400)));
 await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:{'access-control-allow-origin':'*'}}));
-await p.addInitScript(()=>{localStorage.sansintro=1;window.GP={index:0,id:'Mega Drive (Vendor: 0ca3 Product: 0024)',mapping:'',axes:[0,0],buttons:[...Array(10)].map(()=>({pressed:false,value:0}))};navigator.getGamepads=()=>[GP];
+await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1;window.GP={index:0,id:'Mega Drive (Vendor: 0ca3 Product: 0024)',mapping:'',axes:[0,0],buttons:[...Array(10)].map(()=>({pressed:false,value:0}))};navigator.getGamepads=()=>[GP];
  const it=(u,n,t,m,M)=>({usages:u,reportCount:n,reportSize:t,logicalMinimum:m,logicalMaximum:M,isRange:false,isConstant:false});
  window.DEV={opened:false,async open(){this.opened=true},collections:[{usagePage:1,usage:4,children:[],inputReports:[{reportId:0,items:[it([0x10030,0x10030,0x10030,0x10030,0x10031],5,8,0,255),it([],1,4,0,7),{isRange:true,usageMinimum:0x90001,usageMaximum:0x9000c,reportCount:12,reportSize:1,logicalMinimum:0,logicalMaximum:1}]}]}]};
  window.envoie=(x,y)=>DEV.oninputreport({reportId:0,data:new DataView(new Uint8Array([0,127,127,x,y,15,0]).buffer)});

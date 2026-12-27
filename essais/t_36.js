@@ -1,0 +1,3 @@
+require('./pilote')('desert',0,async g=>{console.log(JSON.stringify(await g.js(`(()=>{const L=[];const v=__jeu('voix'),R=[];const lit=v.lit.bind(v),co=v.coupe.bind(v);let c=0;v.coupe=function(){c++;return co()};
+__jeu('panneau')(d=>{d.append('x')});v.lit(['a'],{vite:1});R.push(v.pan);c=0;__jeu('fermer')();R.push(c,v.pan);
+const M=__jeu('souffle').menace(partie);R.push(!!M.nuit);const o=(partie.tnb||[])[0];if(o){partie.h.body.reset(o.x-300,o.y0);partie.h.x=o.x-300;R.push(!!__jeu('souffle').menace(partie).nuit);partie.h.x=o.x-455;R.push(!!__jeu('souffle').menace(partie).nuit,partie.cameras.main.width)}return R})()`)))})

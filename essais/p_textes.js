@@ -1,7 +1,7 @@
 // chaque texte du décor doit tenir en entier à l'écran quand le héros est dessous
 const {chromium}=require('/opt/node22/lib/node_modules/playwright');const [,,scs,page='vite',W=1280,HH=640,RE=0]=process.argv;
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:+W,height:+HH}});p.setDefaultTimeout(20000);p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,300)));
-await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:{'access-control-allow-origin':'*'}}));await p.addInitScript(()=>localStorage.sansintro=1);
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:{'access-control-allow-origin':'*'}}));await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1});
 await p.goto('file:///tmp/w/jeu/'+page+'.html');await p.waitForSelector('#jouer:enabled',{timeout:15000});await p.click('#jouer');
 for(const sc of scs.split(',')){await p.evaluate(([s,r])=>{if(+r)partie.registry.set('charge',{sc:s,r:+r,p:{},f:[],j:0,e:[],n:0,et:0,err:0,chasse:0,ca:0,fa:0,pc:0,ep:0,t0:Date.now()});if(partie.scene.key!==s||+r)partie.scene.start(s)},[sc,RE]);await p.waitForFunction(s=>partie.scene.key===s&&!partie.busy,sc);await p.waitForTimeout(400);
 const R=await p.evaluate(()=>{for(const [k,o] of Object.entries(partie))if(/^(d\d?|po|porte\d?)$/.test(k)&&o?.body)o.body.enable=false;const j=partie.game;j.loop.stop();let t=performance.now()+100;const pas=n=>{for(let i=0;i<n;i++){t+=16.7;j.step(t,16.7)}},s=partie,L=s.children.list.filter(o=>o.type==='Text'&&o.scrollFactorY===1&&o.text.length>8).map(o=>({o,x:o.x,y:o.y,t:o.text})),R=[];let n=0;

@@ -1,0 +1,28 @@
+# demande du 27/12, 22 h 49 : UN SEUL sceau, sur le parchemin de la question. Il cède quand on se tient au milieu :
+# la question et les mots se déroulent ensemble ; si l'on s'en va sans avoir trouvé, tout se referme
+r(" // un parchemin : b.dep = 0 roulé",r""" dessine_grand(){if(this.textures.exists('granderoule'))return;const B='#3a1a22';toile(this,'granderoule',700,96,c=>{const b=l=>{c.strokeStyle=B;c.lineWidth=l;c.lineJoin='round';c.stroke()};for(const x of[3,665]){const q=c.createLinearGradient(0,32,0,64);q.addColorStop(0,'#b5764a');q.addColorStop(1,'#5a3020');c.fillStyle=q;c.beginPath();c.roundRect(x,33,32,30,12);c.fill();b(4.4)}
+   const q=c.createLinearGradient(0,5,0,91);q.addColorStop(0,'#fff0c8');q.addColorStop(.4,'#efd49c');q.addColorStop(.75,'#d2a566');q.addColorStop(1,'#94643a');c.fillStyle=q;c.beginPath();c.roundRect(20,5,660,86,32);c.fill();b(5);
+   c.lineWidth=3;c.strokeStyle='#8a5a3088';for(const[y,d]of[[26,3],[68,5],[79,2]]){c.beginPath();c.moveTo(44,y);c.quadraticCurveTo(350,y+d*2,656,y-1);c.stroke()}c.strokeStyle='#5f3a22';c.lineWidth=3.6;c.beginPath();c.moveTo(24,55);for(let x=34;x<=676;x+=8)c.lineTo(x,55+2*Math.sin(x*.21)+1.4*Math.sin(x*.07));c.stroke();c.strokeStyle='#fffbe6bb';c.lineWidth=4;c.beginPath();c.moveTo(56,16);c.lineTo(640,15);c.stroke()})}
+ // la question roulée et son sceau ; rend null si aucune question n'est écrite au-dessus des mots
+ question(g){let q=null,D=1e9;for(const o of this.children.list){if(o.type!=='Text'||!o.visible||o.prise_||!/…|\?/.test(o.text)||o.text.length<16)continue;const d=Math.abs(o.x+(.5-o.originX)*o.width-g.x),v=g.y-o.y;if(d<230&&v>30&&v<430&&d+v<D){D=d+v;q=o}}
+  if(!q)return null;this.dessine_grand();q.prise_=1;const k=Math.max(.42,Math.min(.62,q.width/700)),x=q.x+(.5-q.originX)*q.width,y=q.y+(.5-q.originY)*q.height,I=(n,s)=>this.add.image(0,0,n).setScale(s),ro=I('granderoule',.5),rb=I('ruban',.62),sc=I('sceau0',.7);ro.scaleX=k;const co=this.add.container(x,y,[ro,rb,sc]).setDepth(q.depth+.2);
+  q.setScale(1,.001);const o={d:0};return{x,y,z:.7,sc,rb,co,t:q,vers:(d,l,e)=>{o.w?.remove();o.w=this.tweens.add({targets:o,d,duration:l,ease:e,onUpdate:()=>o.p(),onComplete:()=>{o.d=d;o.p()}});o.p=()=>{if(!q.active)return;q.scaleY=Math.max(.001,o.d);const n=Math.min(1,Math.max(0,o.d)*2.6);ro.setScale(k,.5*(1-.6*n)).setAlpha(1-n)}}}}
+ // un parchemin : b.dep = 0 roulé""")
+r("  // les sceaux se fendent en deux, les rubans tombent et tout se déroule ensemble\n","""  const mil=g.b.reduce((a,b)=>Math.abs(b.x-g.x)<Math.abs(a.x-g.x)?b:a);g.q=this.question(g);g.s=g.q||{x:mil.x,y:mil.y,z:.5,sc:mil.sc,rb:mil.rb,co:mil.co};g.bord=(Math.max(...g.b.map(b=>b.x))-Math.min(...g.b.map(b=>b.x)))/2+170;
+  for(const b of g.b)if(g.q||b!==mil){b.sc.setVisible(false);b.rb.setVisible(false)}
+  // le sceau se fend en deux, le ruban tombe ; la question et les mots se déroulent ensemble
+""")
+i=s.index("for(const b of g.b){const{x,y}=b;b.co.setPosition(x,y);b.sc.setVisible(false);");j=s.index("   enroule=b=>",i)
+s=s[:i]+"""g.loin=0;const{x,y,z,sc,rb,co}=g.s;co.setPosition(x,y);sc.setVisible(false);for(const a of[-1,1]){const e=this.add.image(x,y+2,a<0?'sceau3':'sceau4').setDepth(23.1).setScale(z);this.tweens.add({targets:e,x:x+a*34,angle:a*70,duration:560});this.tweens.add({targets:e,y:y+120,alpha:0,duration:560,ease:'Quad.in',onComplete:()=>e.destroy()})}
+    this.tweens.add({targets:rb,y:70,angle:34,alpha:0,duration:420,ease:'Quad.in',onComplete:()=>rb.setVisible(false)});this.eclat(x,y,0xffe2a6,18);g.q?.vers(1,620,'Back.out');for(const b of g.b)b.vers(1,560,'Back.out')},
+"""+s[j:]
+i=s.index("for(const b of g.b){b.vers(0,320,'Cubic.in');this.tweens.killTweensOf([b.rb,b.sc]);");j=s.index("},\n   maj=(_,dt)",i)
+s=s[:i]+"""g.loin=0;g.mq?.destroy();for(const b of g.b)b.vers(0,320,'Cubic.in');g.q?.vers(0,340,'Cubic.in');const{sc,rb,z}=g.s;this.tweens.killTweensOf([rb,sc]);sc.setTexture('sceau0').setVisible(true).setAlpha(0).setScale(z);rb.setVisible(true).setAngle(0).setY(0).setAlpha(0);this.tweens.add({targets:[sc,rb],alpha:1,delay:260,duration:200})"""+s[j:]
+r("return this.events.off('update',maj)}if(this.busy||!h.body)return;temps(dt);if(g.ouvert)return;","""return this.events.off('update',maj)}if(!g.vu_){g.vu_=1;if(g.q&&!/…|\\?/.test(g.q.t.text)){g.n=ordre.length;g.q.co.setVisible(false);g.q.t.setScale(1);for(const b of g.b){b.fait=1;b.co.setAlpha(.55)}return}}if(this.busy||!h.body)return;temps(dt);
+    // on s'en va sans avoir trouvé : tout se referme (les mots déjà trouvés restent acquis)
+    if(g.ouvert){g.loin=Math.abs(h.x-g.x)>g.bord||Math.abs(h.y-g.y)>330?(g.loin||0)+dt:0;if(g.loin>350)scelle();return}""")
+r("for(const b of g.b){b.sc.setTexture(g.p>.68?'sceau2':g.p>.32?'sceau1':'sceau0').setScale(.5+.07*g.p);b.co.x=b.x+(la?Math.sin(this.time.now*.05+b.x)*1.6*g.p:0)}","{const q=g.s;q.sc.setTexture(g.p>.68?'sceau2':g.p>.32?'sceau1':'sceau0').setScale(q.z*(1+.14*g.p));q.co.x=q.x+(la?Math.sin(this.time.now*.05)*1.8*g.p:0)}")
+r("dit('Ces parchemins sont scellés. Place-toi au milieu et reste un instant : la cire va céder.'","dit('Un sceau ferme la question. Place-toi au milieu et reste un instant : la cire va céder.'")
+# la glissade : une jambe tendue devant, l'autre repliée, le buste en arrière
+r("tas=0,air=false,eti=0,pla=1,bas_=0,","tas=0,air=false,eti=0,pla=1,gl_=0,bas_=0,")
+r("m=Math.min(1,bas_*1.05);for(const n in B)","m=Math.min(1,bas_*1.05);gl_+=((sc.glisse>sc.time.now&&sol?1:0)-gl_)*(1-Math.exp(-dt/45));if(gl_>.01){const l=-.42,A=b.jambes(.27,.36,.36,l),C=b.jambes(.3,.02,.02,l),G={j1:A.j1,p1:A.p1,j2:C.j2,p2:C.p2,e1:0,e2:0,l,t:.22,z:0,tw:0,tz:0,b1:-1.1,b2:.9,c1:.5,c2:.9,oa:.35,oj:.06};for(const n in G)B[n]=(B[n]||0)+(G[n]-(B[n]||0))*gl_}for(const n in B)")

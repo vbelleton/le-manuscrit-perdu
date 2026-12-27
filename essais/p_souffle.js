@@ -1,7 +1,7 @@
 // la sphère se remplit avec les réussites, se déclenche, protège, puis se vide ; le pain est ramassé
 const {chromium}=require('/opt/node22/lib/node_modules/playwright');
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},p=await b.newPage({viewport:{width:960,height:540}});p.setDefaultTimeout(30000);p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,400)));
-await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));await p.addInitScript(()=>localStorage.sansintro=1);
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1});
 await p.goto('file:///tmp/w/'+(process.env.J||'jeu')+'/vite.html');await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');await p.click('#jouer');await p.waitForTimeout(400);
 await p.evaluate(()=>{const j=partie.game;j.loop.stop();window.t=performance.now()+100;window.pas=n=>{for(let i=0;i<n;i++){t+=16.7;j.step(t,16.7)}};window.photo=()=>{pas(1);__jeu('D3').rendu(partie,t,16)}});
 const S=()=>p.evaluate("(()=>{const s=__jeu('souffle');return[+s.v.toFixed(2),s.on,partie.coeur]})()");

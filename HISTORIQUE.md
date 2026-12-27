@@ -1,5 +1,18 @@
 # Historique des versions
 
+## 2.18.0 (27 décembre 2026)
+
+- Mots : un seul sceau, sur le parchemin de la question. On se tient au milieu, il cède, la question et les mots se déroulent ensemble. Si l'on s'en va sans avoir trouvé, tout se referme. Les rouleaux fermés sont opaques et le mot juste n'est plus teinté en vert.
+- Un temps pour répondre (30 secondes en normal, 15 en difficile, aucun en facile), arrêté pendant les voix et les fenêtres. Trop tard : les parchemins se referment, sans rien perdre.
+- Se baisser (flèche du bas, S, croix vers le bas ou bouton) et glisser en pleine course, ce qui renverse les petits ennemis. Un bloc poussé écrase les serpents.
+- Prières en langues : voix plus jeune, plus en colère, plus rapide et bien plus courte, la même pour toutes les langues. Elles ne partent que face à des ténèbres visibles.
+- Les ténèbres parlent à leur première apparition.
+- La mer qui se referme : trompette d'alarme, point d'exclamation et musique qui presse.
+- Jérusalem : estrades et caisses mieux construites, tableau de fin plus net.
+- Écrans : versets plus lisibles, tableau des commandes dans Pause, petite leçon au premier départ, choix du personnage à chaque nouvelle partie, musique arrêtée dans Pause, bouton A pour valider et B pour revenir à la manette.
+- Une lecture s'arrête quand on ferme sa fenêtre. Un lieu rejoué repart vraiment de zéro. Les fenêtres attendent que le personnage ait touché le sol.
+- Cinématiques : paupière du garçon endormi refaite.
+
 ## 2.17.0 (27 décembre 2026)
 
 - Mots : plus de pierres, de vrais parchemins. Tous sont roulés et scellés au départ ; on se place au milieu et ils se déroulent tous en même temps, puis on frappe le mot choisi. Une erreur ne les referme plus, sauf en difficile.
