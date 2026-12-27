@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.13.2 (27 décembre 2026)
+
+- Première cinématique : le professeur n'hésite plus entre deux gestes, son mouvement est continu. La même correction vaut pour tous les personnages peints.
+- Chambre : le garçon endormi a retrouvé son deuxième œil fermé.
+
 ## 2.13.1 (27 décembre 2026)
 
 - Saut : Espace et la flèche du haut redonnent un saut complet quand on reste appuyé.
