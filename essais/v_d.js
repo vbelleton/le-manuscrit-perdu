@@ -1,0 +1,3 @@
+const fs=require('fs');let s=fs.readFileSync('/tmp/w/t_stele.js','utf8');
+s=s.replace("await p.waitForTimeout(5000);","await p.waitForTimeout(1500);console.log(JSON.stringify(await p.evaluate(async()=>{const D=__jeu('D3');let n=0,pr=0;const o=D.rendu;D.rendu=function(...a){n++;return o.apply(this,a)};jeu.events.on('postrender',()=>pr++);await new Promise(f=>setTimeout(f,2000));return{n,pr,hid:document.hidden,pan:document.querySelector('#pan').hidden,tr:jeu.config.transparent,L:jeu.events.listeners('postrender').map(f=>f.toString().slice(0,200)),step:jeu.step.toString().slice(0,300)}})));");
+fs.writeFileSync('/tmp/w/v_d2.js',s)
