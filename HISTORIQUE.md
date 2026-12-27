@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 2.16.1 (27 décembre 2026)
+
+- Sauvegarde : la partie est gardée dès l'entrée dans un lieu, à Jérusalem aussi, et au retour au menu. « Reprendre » ramène au bon niveau, avec les pains et la sphère.
+- Écran titre : le titre ne passe plus sous la roue dentée sur un téléphone tenu droit.
+- « Commencer » prévient quand une partie existe déjà : la reprendre, recommencer l'histoire, ou choisir une autre partie.
+
 ## 2.16.0 (27 décembre 2026)
 
 - Musique : elle ne s'arrête plus en route (après un concert, le menu principal ou un onglet quitté) et les passages calmes s'entendent mieux.
