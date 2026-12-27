@@ -19,8 +19,8 @@ r("</style>",""".voile{background:radial-gradient(120% 120% at 50% 30%,#372b5cd9
 .carte{background:linear-gradient(160deg,#f8ebc9,#f3e2b8 55%,#e9d3a0);color:#2a2047;border:3px solid #b9854c;box-shadow:0 14px 0 #0005,0 24px 60px #0009,inset 0 0 0 2px #fff4dc66}
 .carte h2{color:#372b5c}.carte button:focus-visible{outline-color:#a83417}
 .info{background:#ecd9a8;border-left:5px solid var(--turq);color:#2a2047}
-.choix button{background:linear-gradient(#efe0ba,#e0c892);border:2px solid #b98d4e;color:#3a2418}
-.choix button:hover{border-color:var(--corail)}
+.carte .choix button{background:linear-gradient(#efe0ba,#e0c892);border:2px solid #b98d4e;color:#3a2418}
+.carte .choix button:hover{border-color:var(--corail)}
 .troupe button,.psautier button,.une,.avis,.depart button,.reps button{background:linear-gradient(#f3e5c0,#e9d3a0);border:2px solid #c9a56a;color:#3a2418}
 .fiche{background:linear-gradient(160deg,#f8ebc9,#eedcae)}
 .fiche blockquote{background:#ecd9a8}
