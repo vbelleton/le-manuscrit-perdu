@@ -9,6 +9,7 @@ r('#ecran svg{display:block}','''#ecran svg,#ecran0 svg{display:block}
 body:has(#titre:not([hidden])) #ecran0,body:has(#intro:not([hidden])) #ecran0{display:grid}
 @media(max-width:900px){body:has(#pan:not([hidden])) #ecran0{display:none}}
 #ecran0[aria-pressed=true]{background:#35c9b5;color:#10302b}
+#reglb{display:none;position:fixed;top:max(12px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + 56px);z-index:9;width:48px;height:48px;padding:0;place-items:center;border-radius:12px;background:#2a2047cc;color:#fff4dc}#reglb svg{display:block}body:has(#titre:not([hidden])) #reglb{display:grid}
 .sansjs{position:fixed;inset:0;z-index:99;background:#211a3a;color:#fff4dc;display:grid;place-content:center;text-align:center;padding:28px;font:20px/1.45 Rubik,Arial,sans-serif}
 .sansjs b{font-size:36px}.sansjs p{max-width:24em;margin:14px auto 0}
 #pmanque{position:fixed;left:50%;bottom:44%;transform:translateX(-50%);width:min(90vw,20em);color:#2a2047;font:700 clamp(20px,4.4vw,30px)/1.25 Rubik,Arial,sans-serif;text-align:center;margin:0}
