@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.14.1 (27 décembre 2026)
+
+- Mer Rouge : quand l'eau se referme, le héros crie « Attention ! L'eau arrive derrière toi, cours ! », avec un signal sonore.
+
 ## 2.14.0 (27 décembre 2026)
 
 - Temple : l'ennemi le plus fort dit trois mensonges. On relit d'abord les paroles du lieu, puis on répond « Il est écrit », comme Jésus au désert. Une erreur donne un indice et ne fait rien perdre. La prière finit le combat.
