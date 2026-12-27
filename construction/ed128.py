@@ -1,32 +1,29 @@
-# idée de Jonathan : boss ultime après la porte finale du Temple.
-# L'adversaire déforme des versets appris dans les niveaux précédents (un mot changé) ;
-# le joueur cogne le bloc du vrai mot, comme Jésus au désert répondant « Il est écrit ».
-# Aucune voix nouvelle : texte et sons existants seulement (cohérence des 18 voix).
-r(" finale(){this.fini_=1;",''' bossUltime(){if(this.bossU)return;this.bossU={manche:0,vie:3,fini:0};
-  if(!this.textures.exists('adversaire'))toile(this,'adversaire',96,140,c=>{c.fillStyle='#1a0c30';c.beginPath();c.moveTo(48,4);c.quadraticCurveTo(92,34,84,140);c.lineTo(12,140);c.quadraticCurveTo(4,34,48,4);c.fill();c.fillStyle='#2c1850';c.beginPath();c.ellipse(48,44,24,30,0,0,7);c.fill();c.fillStyle='#c79bff';c.beginPath();c.ellipse(39,44,5,3,0,0,7);c.ellipse(57,44,5,3,0,0,7);c.fill();c.strokeStyle='#7a3bff';c.lineWidth=3;c.beginPath();c.moveTo(20,110);c.quadraticCurveTo(48,96,76,110);c.stroke()});
-  this.adv=this.add.image(7490,572,'adversaire').setDepth(8);this.tweens.add({targets:this.adv,y:556,duration:1100,yoyo:true,repeat:-1,ease:'Sine.inOut'});
-  this.advVie=this.add.text(7490,462,'♥♥♥',{...POLICE,fontSize:'32px',color:'#ff8f7a'}).setOrigin(.5).setDepth(22);
-  son(58,1.6,'sawtooth',.09,.7);dit('Une ombre garde le rouleau. « Je connais les paroles… je vais juste en changer un mot. » Souviens-toi de ce que tu as appris, et cogne le vrai mot !',8000);
-  this.time.delayedCall(1600,()=>this.mancheBoss())}
- mancheBoss(){const M=[
-   {faux:'L’Éternel est mon marchand : je ne manquerai de rien.',vrai:'berger',leurres:['marchand','roi'],ref:'Psaume 23.1',bon:'L’Éternel est mon berger : je ne manquerai de rien.'},
-   {faux:'Il ordonnera à ses soldats de te garder dans toutes tes voies.',vrai:'anges',leurres:['soldats','marchands'],ref:'Psaume 91.11',bon:'Il ordonnera à ses anges de te garder dans toutes tes voies.'},
-   {faux:'Je lève mes yeux vers les nuages… D’où me viendra le secours ?',vrai:'montagnes',leurres:['nuages','étoiles'],ref:'Psaume 121.1',bon:'Je lève mes yeux vers les montagnes… D’où me viendra le secours ?'}][this.bossU.manche];
+# demande de fusion 14 : le combat final, juste après les mensonges du Temple. L'adversaire redit un verset
+# appris dans un autre lieu en changeant un seul mot ; le joueur frappe le vrai mot, puis le verset juste est lu.
+r(" finale(){this.fini_=1;",''' // attend que la dernière parole soit finie avant la suite
+ apres(f){const e=()=>{if(window.partie!==this||!this.h?.body)return;ligne.vu||ligne.q.length||voix.on||voix.q.length||this.busy?this.time.delayedCall(200,e):f()};this.time.delayedCall(300,e)}
+ bossUltime(){if(this.bossU||tenebres.reste(this).length)return;const B=this.bossU={manche:0,vie:3,fini:0,x:7420,k:0,f:[],e:[]};
+  for(let i=0;i<26;i++)B.f.push(this.add.image(B.x,900,'fumee').setDepth(4).setAlpha(0));for(let i=0;i<3;i++)B.e.push(this.add.image(B.x,700,'regard').setDepth(5).setAlpha(0));
+  this.time.delayedCall(2500,()=>{B.la=1;son(58,1.6,'sawtooth',.09,.7);this.cameras.main.shake(500,.004)});
+  this.apres(()=>{dit('Je connais les paroles, moi aussi. Je vais juste en changer un mot.',4200,'menteur');this.mancheBoss()})}
+ // une silhouette de fumée : large en bas, une tête penchée vers le héros, un regard par mensonge restant
+ majBoss(t,dt){const B=this.bossU,c=this.cameras.main;if(!B)return;c.followOffset.x+=((B.la&&!B.fini?-Math.min(170,c.worldView.width*.17):0)-c.followOffset.x)*Math.min(1,dt/500);if(B.mort)return;B.k=Math.max(0,Math.min(1,B.k+(B.fini?-dt/1600:B.la?dt/1500:0)));if(B.fini&&!B.k){B.mort=1;for(const o of[...B.f,...B.e])o.destroy();return}
+  B.dx=(B.dx||0)+((B.choc>t?46:0)-(B.dx||0))*Math.min(1,dt/160);const X=B.x+B.dx,p=Math.sin(t*.0011)*10;
+  B.f.forEach((f,i)=>{const z=i/25,l=z>.72?34:92*(1-z)+26,a=t*.0008*(i%2?1:-1)+i*2.4;f.setPosition(X+Math.cos(a)*l*(2-B.k)-(z>.72?26:z*16),650-z*290+Math.sin(a*1.3)*10+p*z).setScale((z>.72?.8:1.15-z*.4)*(2-B.k)).setRotation(a).setAlpha(B.k*.86)});
+  B.e.forEach((e,i)=>e.setPosition(X-34-[0,-34,30][i],402+[0,74,118][i]+p).setScale([1.5,.8,.7][i]).setAlpha(i<B.vie?B.k*(Math.sin(t*.0011+i*2)>.985?.1:.95):0))}
+ mancheBoss(){const M=[{f:'marchand',vrai:'berger',autre:'roi',v:V.berger},{f:'soldats',vrai:'anges',autre:'prêtres',v:V.anges},{f:'nuages',vrai:'montagnes',autre:'étoiles',v:V.yeux}][this.bossU.manche];
   if(!M)return this.victoireBoss();
-  if(this.bossG)for(const b of this.bossG.b){b.disableBody(true,true);for(const o of b.ch)o.setVisible(false);for(const o of this.children.list)if(o.type==='Text'&&Math.abs(o.x-b.x)<2&&Math.abs(o.y-(b.y+3))<2)o.setVisible(false)}
-  dit('L’adversaire déforme la Parole : « '+M.faux+' » À toi : cogne le vrai mot !',7500);
-  const mots=menteur.melange([M.vrai,...M.leurres]);
-  this.bossG=this.blocs(mots.map((m,i)=>[m,7020+i*130,520]),[M.vrai],()=>0,()=>this.bossTouche(M),()=>this.bossRate(M))}
- bossTouche(M){this.bossU.vie--;this.bossU.manche++;this.advVie.setText('♥'.repeat(Math.max(0,this.bossU.vie))+'♡'.repeat(3-Math.max(0,this.bossU.vie)));
-  this.eclat(this.adv.x,this.adv.y-30,0xffe2a6,30);son(196,1.2,'sawtooth',.09,2);this.cameras.main.shake(220,.006);
-  this.tweens.add({targets:this.adv,x:'+=34',duration:260,ease:'Quad.out',yoyo:true});
-  dit('Il est écrit : « '+M.bon+' » ('+M.ref+')',6500);
-  this.time.delayedCall(2000,()=>this.bossU.vie>0?this.mancheBoss():this.victoireBoss())}
- bossRate(M){dit('« Ha ! Tu vois, même toi tu ne sais plus. » Non : souviens-toi, le vrai mot n’est pas celui de l’adversaire.',6000);this.blesse(7490)}
- victoireBoss(){if(this.bossU.fini)return;this.bossU.fini=1;jeuPts.plus(300);S.gros();
-  this.cameras.main.flash(800,255,250,230);for(let i=0;i<5;i++)this.time.delayedCall(i*320,()=>this.eclat(this.adv.x,this.adv.y-60+i*26,0xfff3b8,34));
-  this.tweens.add({targets:[this.adv,this.advVie],alpha:0,scale:1.6,duration:1600,onComplete:()=>{this.adv.setVisible(false);this.advVie.setVisible(false)}});
-  dit('« Non… Pas cette Parole ! » L’adversaire recule dans l’ombre. Ce que tu as appris t’a gardé : le rouleau est à toi.',8000);bravo('Tu as répondu par la Parole !')}
+  if(this.bossG)for(const b of this.bossG.b){b.disableBody(true,true);b.t_?.destroy();for(const o of b.ch)o.destroy()}
+  dit(M.v.t.replaceAll('\\n',' ').replace(M.vrai,M.f),4600,'menteur');if(!this.bossU.manche)this.apres(()=>{dit('Un mot a changé. Frappe le vrai mot.',3400);voix.lit(['Un mot a changé. Frappe le vrai mot.'])});
+  this.apres(()=>{const avant=new Set(this.children.list),X=[6965,7095,7225];this.bossG=this.blocs(menteur.melange([M.vrai,M.f,M.autre]).map((m,i)=>[m,X[i],520]),[M.vrai],()=>0,()=>this.bossTouche(M),()=>this.bossRate());
+   for(const o of this.children.list)if(!avant.has(o)&&o.type==='Text'){const b=this.bossG.b.find(b=>Math.abs(b.x-o.x)<2);if(b)b.t_=o}for(const b of this.bossG.b)this.eclat(b.x,b.y,0xc0afe6,10)})}
+ bossTouche(M){const B=this.bossU;B.vie--;B.manche++;B.choc=performance.now()+700;this.eclat(B.x-30,430,0xffe2a6,34);son(196,1.2,'sawtooth',.09,2);this.cameras.main.shake(220,.006);
+  dit('« Il est écrit ! »',1700,'heros');this.apres(()=>{dit('« '+M.v.t.replaceAll('\\n',' ')+' » ('+M.v.ref+')',5200);voix.lit([M.v]);this.apres(()=>this.mancheBoss())})}
+ bossRate(){dit('Même toi, tu ne sais plus.',2600,'menteur');this.blesse(7400)}
+ victoireBoss(){const B=this.bossU;if(B.fini)return;dit('Non… Pas cette Parole !',2600,'menteur');B.fini=1;jeuPts.plus(300);S.gros();
+  this.cameras.main.flash(800,255,250,230);for(let i=0;i<5;i++)this.time.delayedCall(i*320,()=>this.eclat(B.x,630-i*55,0xfff3b8,34));bravo('Tu as répondu par la Parole !')}
  finale(){this.fini_=1;''')
 r("if(h.x>6700&&!this.fini_)h.x=Math.min(h.x,6740);",
-  "if(h.x>6700&&!this.fini_)h.x=Math.min(h.x,6740);if(this.fini_&&h.x>6900)this.bossUltime();if(this.bossU&&!this.bossU.fini)h.x=Math.min(h.x,7400);")
+  "if(h.x>6700&&!this.fini_)h.x=Math.min(h.x,6740);if(this.fini_&&h.x>6900)this.bossUltime();if(this.bossU){if(!this.bossU.fini&&h.x>7290){h.x=7290;b.velocity.x=Math.min(0,b.velocity.x)}this.majBoss(performance.now(),dt)}")
+# en Facile, les premiers mots sont déjà en place : leurs instruments se joindront au premier vrai coup, pas dès l'entrée
+r("const joue=k=>{this.orch.push(k);instru.concert(this.orch)};","const joue=k=>{this.orch.push(k);if(!this.facile_)instru.concert(this.orch)};")

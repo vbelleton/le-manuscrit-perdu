@@ -16,8 +16,6 @@ body:has(#titre:not([hidden])) #ecran0,body:has(#intro:not([hidden])) #ecran0{di
 r("plein.bouton($('ecran'),1);","plein.bouton($('ecran'),1);plein.bouton($('ecran0'),1);")
 # --- réglages : plus de choix de musique, mêmes curseurs dans les deux sens de l'écran, définition de l'image
 r("const NIV=.6;try{if(AMBI[localStorage.musique2])musique.style=localStorage.musique2}catch{}","""const NIV=.6;
-/* ---- musique sympathique dès l'écran titre, au premier geste (les navigateurs bloquent le son automatique) */
-{const demarreMusiqueAccueil=()=>{if(!$('titre').hidden&&!muet){musique.lieu='ville';musique.joue()}};addEventListener('pointerdown',demarreMusiqueAccueil);addEventListener('keydown',demarreMusiqueAccueil)}
 /* ---- définition de l'image : plus fine, ou plus légère pour un appareil lent */
 const definition={k:(()=>{try{return localStorage.definition}catch{}})()||'auto',noms:{auto:'Automatique',haute:'Haute',moyenne:'Moyenne',basse:'Basse'},
  ratio(){const d=devicePixelRatio||1;return{haute:Math.max(1.5,Math.min(d,2.5)),moyenne:1,basse:.6}[this.k]||Math.min(d,1.75)},
@@ -62,7 +60,7 @@ s=s[:i]+""" blocs(l,ordre,ok,fin,faux){const h=this.h,g={n:0};
     for(const b of g.b){if(b.fait||b.libre)continue;const av=b.p;b.p=b===c&&!(b.attend>this.time.now)?Math.min(1,b.p+dt/(difficulte.k==='difficile'?1600:difficulte.k==='facile'?450:900)):Math.max(0,b.p-dt/500);if(b.p===av)continue;
      const k=b.p*8;for(const o of b.ch){if(k>o.rg)o.setTint(0xffc24a);else o.clearTint();if(b===c)o.x=o.x0+Math.sin(this.time.now*.05+o.rg)*1.6*b.p}if(Math.floor(k)>Math.floor(av*8)&&b===c)son(300+k*46,.07,'triangle',.05,1.1);
      if(b.p>=1){for(const q of g.b)if(q!==b&&!q.fait&&q.libre){q.clearTint();remet(q)}tombe(b);b.setTint(0xffd34d);this.eclat(b.x,b.y+20,0xffe2a6,14);for(const[f,q]of[[990,0],[1480,.06],[740,.12]])son(f,.2,'triangle',.07,.7,q)}}};
-  if(difficulte.k==='facile'&&ordre.length>1){g.n=ordre.length-1;for(const m of ordre.slice(0,-1)){const b=g.b.find(q=>q.m===m&&!q.fait);if(b){b.fait=1;b.setTint(0x9ff5e6);tombe(b)}}try{ok(g.n)}catch{}}
+  if(difficulte.k==='facile'&&ordre.length>1){g.n=ordre.length-1;this.facile_=1;for(const m of ordre.slice(0,-1)){const b=g.b.find(q=>q.m===m&&!q.fait);if(b){b.fait=1;b.setTint(0x9ff5e6);tombe(b)}}for(let i=1;i<=g.n;i++)ok(i);this.facile_=0}
   this.events.on('update',maj);this.events.once('shutdown',()=>this.events.off('update',maj));return g}"""+s[j:]
 r("'Ces pierres ont l’air de vouloir qu’on les cogne par-dessous.'","'Des chaînes retiennent ces pierres. Et si tu restais un instant dessous ?'")
 # --- la sphère : un appui, une utilisation ; elle se vide selon ce qu'il y a à chasser, puis s'arrête seule

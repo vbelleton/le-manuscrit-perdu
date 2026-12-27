@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 2.15.0 (27 décembre 2026)
+
+- Temple : après les mensonges, l'adversaire garde le rouleau. Il redit trois versets appris ailleurs en changeant un mot, et l'on frappe le vrai mot. Il a sa voix, et chaque bonne réponse lui ferme un regard.
+- Fenêtres : parchemin et violet partout, plus de blanc.
+- Réglages : difficulté des mots. Facile : un seul mot à trouver, chaînes rapides. Difficile : chaînes lentes, sans aide.
+- Haute qualité : la surface à dessiner est plafonnée sur les grands écrans, et les objets hors de l'écran ne sont plus dessinés.
+- Écran titre : boutons de nouveau lisibles.
+
 ## 2.14.1 (27 décembre 2026)
 
 - Mer Rouge : quand l'eau se referme, le héros crie « Attention ! L'eau arrive derrière toi, cours ! », avec un signal sonore.
