@@ -1,0 +1,79 @@
+name: Construction du jeu
+
+# Pull request : reconstruit le jeu et le propose en téléchargement, sans rien mettre en ligne.
+# Fusion dans main : reconstruit le jeu et le met en ligne sur GitHub Pages.
+#   Réglage nécessaire : Settings > Pages > Source > « GitHub Actions ».
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: construction-${{ github.ref }}
+  # Une mise en ligne commencée va jusqu'au bout ; un essai de pull request dépassé s'arrête.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Reconstruire le jeu depuis construction/
+        run: bash .github/scripts/construire.sh
+      - name: Vérifier les voix et les modèles 3D
+        run: python3 .github/scripts/verifier.py
+      - name: Comparer avec index.html, s'il a été envoyé
+        run: |
+          if git diff --quiet HEAD^ HEAD -- index.html; then
+            echo "index.html n'a pas été envoyé : rien à comparer."
+          elif cmp dist/index.html index.html; then
+            echo "Le index.html envoyé est identique à la reconstruction."
+          else
+            echo "::error::Le index.html envoyé diffère de la reconstruction : il manque des sources dans construction/."
+            exit 1
+          fi
+      - name: Proposer le jeu construit en téléchargement
+        uses: actions/upload-artifact@v7
+        with:
+          name: manuscrit-perdu-${{ github.sha }}
+          path: dist
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Préparer GitHub Pages
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deployer:
+    if: github.event_name == 'push'
+    needs: construire
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Mettre en ligne sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

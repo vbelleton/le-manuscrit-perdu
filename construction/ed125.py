@@ -9,3 +9,5 @@ r("Math.max(o.lu===1?1/6:0,this.cout(o)-souffle.v)","Math.max(o.lu===1?REGL.vers
 r("Object.assign(souffle,{lus:new Set(),","Object.assign(souffle,{lus:new Set(),\n entre(q){if(!q)this.lus.clear();this.charge(q?.sph||0)},")
 r("class Base extends Phaser.Scene{\n touches(){","class Base extends Phaser.Scene{\n touches(){souffle.entre(this.registry.get('charge'));")
 r("g=JSON.stringify({...o,n,et,","g=JSON.stringify({...o,sph:+souffle.v.toFixed(3),n,et,")
+# demande de fusion 13 : alerte sonore quand l'eau arrive (niveau 4, la mer se referme)
+r("if(sec&&h.x>5330&&!this.referme)this.referme=5040;","if(sec&&h.x>5330&&!this.referme){this.referme=5040;dit('Attention ! L’eau arrive derrière toi, cours !',3600,'heros');son(880,.25,'square',.08,.7);son(880,.25,'square',.08,.7,.3)}")

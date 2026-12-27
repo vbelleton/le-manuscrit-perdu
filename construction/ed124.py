@@ -21,9 +21,11 @@ r("const NIV=.6;try{if(AMBI[localStorage.musique2])musique.style=localStorage.mu
 /* ---- définition de l'image : plus fine, ou plus légère pour un appareil lent */
 const definition={k:(()=>{try{return localStorage.definition}catch{}})()||'auto',noms:{auto:'Automatique',haute:'Haute',moyenne:'Moyenne',basse:'Basse'},
  ratio(){const d=devicePixelRatio||1;return{haute:Math.max(1.5,Math.min(d,2.5)),moyenne:1,basse:.6}[this.k]||Math.min(d,1.75)},
- choix(){const d=el('div',null,'choix styles');d.append(el('span','Résolution'));for(const k in this.noms){const b=el('button',this.noms[k]);b.type='button';b.dataset.def=k;b.setAttribute('aria-pressed',k===this.k);b.onclick=()=>{this.k=k;try{localStorage.definition=k}catch{}document.querySelectorAll('[data-def]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.def===k));b.blur()};d.append(b)}return d}};""")
+ choix(){const d=el('div',null,'choix styles');d.append(el('span','Résolution'));for(const k in this.noms){const b=el('button',this.noms[k]);b.type='button';b.dataset.def=k;b.setAttribute('aria-pressed',k===this.k);b.onclick=()=>{this.k=k;try{localStorage.definition=k}catch{}document.querySelectorAll('[data-def]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.def===k));b.blur()};d.append(b)}return d}};
+const difficulte={k:(()=>{try{return localStorage.difficulte}catch{}})()||'normal',noms:{facile:'Facile',normal:'Normal',difficile:'Difficile'},
+ choix(){const d=el('div',null,'choix styles');d.append(el('span','Difficulté des mots'));for(const k in this.noms){const b=el('button',this.noms[k]);b.type='button';b.dataset.diff=k;b.setAttribute('aria-pressed',k===this.k);b.onclick=()=>{this.k=k;try{localStorage.difficulte=k}catch{}document.querySelectorAll('[data-diff]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.diff===k));b.blur()};d.append(b)}return d}};""")
 r("d.append(musique.choix(),g);","d.append(g);")
-r("$('styles').append(reglages());","{const R_=reglages();R_.append(definition.choix());$('styles').append(R_)}")
+r("$('styles').append(reglages());","{const R_=reglages();R_.append(definition.choix(),difficulte.choix());$('styles').append(R_)}")
 r(".vol{grid-template-columns:auto minmax(0,170px) auto minmax(0,170px);margin:0}",".vol{margin:0}")
 r("ratio=Math.min(devicePixelRatio||1,1.750),lent=0","defk=definition.k,ratio=definition.ratio(),lent=0")
 r("if(L!==larg||H!==haut){larg=L;","if(defk!==definition.k){defk=definition.k;ratio=definition.ratio();lent=0;larg=0}if(L!==larg||H!==haut){larg=L;")
@@ -32,7 +34,7 @@ r("if(lent>90&&ratio>1){","if(lent>90&&ratio>1&&defk==='auto'){")
 r("""const r=el('button','Recommencer');r.onclick=()=>!r.sur?(r.sur=1,r.textContent='Quitter ce niveau ? Appuie encore'):fermer(()=>{voix.coupe();ligne.vide();musique.arrete();$('titre').hidden=false;jeu.registry.set('direct',0);partie.scene.start('jerusalem');reprise_();$('jouer').focus()});const d=el('div',null,'choix');d.append(b);""",
 """const mn=el('button','Menu principal');mn.id='menup';mn.onclick=()=>fermer(()=>{voix.coupe();ligne.vide();musique.arrete();souffle.charge(souffle.v);$('titre').hidden=false;$('titre').classList.remove('regl');jeu.registry.set('direct',0);partie.scene.start('jerusalem');reprise_();($('suite').hidden?$('jouer'):$('suite')).focus()});
  const r=el('button','Recommencer ce niveau');r.onclick=()=>!r.sur?(r.sur=1,r.textContent='Tout reprendre au début ? Appuie encore'):fermer(()=>{voix.coupe();ligne.vide();jeuPts.raz();jeu.registry.set('direct',1);partie.scene.start(partie.scene.key)});const d=el('div',null,'choix');d.append(b,mn);""")
-r("d.append(plein.bouton(el('button')))}c.append(d,reglages())","d.append(plein.bouton(el('button')))}const R_=reglages();if(D3)R_.append(definition.choix());c.append(d,R_)")
+r("d.append(plein.bouton(el('button')))}c.append(d,reglages())","d.append(plein.bouton(el('button')))}const R_=reglages();if(D3)R_.append(definition.choix(),difficulte.choix());c.append(d,R_)")
 # --- salles des langues : plus d'air entre les mots
 r("const b=this.blocs(E.choix.map((c,i)=>[c,E.x+(i-1)*122,g-146])","const b=this.blocs(E.choix.map((c,i)=>[c,E.x+(i-1)*(E.pas||144),g-146])")
 r(".setScale(E.droite===1?.76:1,1).setDepth(3);const HF",".setScale(E.large||1.1,1).setDepth(3);const HF")
@@ -49,7 +51,7 @@ s=s[:i]+""" blocs(l,ordre,ok,fin,faux){const h=this.h,g={n:0};
    this.physics.add.collider(h,b,()=>{if(!(h.body.touching.up&&b.body.touching.down)||b.attend>this.time.now||g.n>=ordre.length)return;b.attend=this.time.now+500;b.y=y;t.y=y+3;
     if(!b.fait&&!b.libre){ // encore enchaîné : les maillons tintent, rien n'est validé
      for(const[f,q]of[[1760,0],[2350,.05],[1320,.11]])son(f,.14,'square',.018,.8,q);for(const o of b.ch)this.tweens.add({targets:o,x:o.x0+(o.rg%2?3:-3),duration:45,yoyo:true,repeat:3,onComplete:()=>b.libre||o.setX(o.x0)});let d=0;try{d=+localStorage.chaines||0;localStorage.chaines=d+1}catch{}
-     if(d<6){g.mq?.destroy();const e=g.mq=this.add.text(x,y+62,'Reste dessous',{...POLICE,fontSize:'16px',color:'#ffe2a6',stroke:'#2a2047',strokeThickness:5}).setOrigin(.5).setDepth(24);this.time.delayedCall(2200,()=>e.destroy())}if(!d)dit('Ce mot est enchaîné. Reste un instant dessous : ses chaînes vont céder.',5200);return}
+     if(d<6&&difficulte.k!=='difficile'){g.mq?.destroy();const e=g.mq=this.add.text(x,y+62,'Reste dessous',{...POLICE,fontSize:'16px',color:'#ffe2a6',stroke:'#2a2047',strokeThickness:5}).setOrigin(.5).setDepth(24);this.time.delayedCall(2200,()=>e.destroy())}if(!d)dit('Ce mot est enchaîné. Reste un instant dessous : ses chaînes vont céder.',5200);return}
     this.tweens.add({targets:[b,t],y:'-=7',duration:90,ease:'Sine.out',yoyo:true,onComplete:()=>{b.y=y;t.y=y+3}});if(b.fait)return;g.mq?.destroy();
     if(m===ordre[g.n]){g.n++;b.fait=1;b.setTint(0x9ff5e6);this.eclat(x,y-20,0xffe2a6,12);son(440+g.n*90,.4);this.gain(x,y-46,25);ok(g.n);if(g.n===ordre.length){for(const q of g.b)if(!q.fait&&!q.libre)tombe(q);S.gros();jeuPts.plus(100);this.epreuve(g.err,x,y-60);this.soigne();fin()}}
     else{S.non();g.err=1;jeuPts.err++;b.setTint(0xff8f7a);this.tweens.add({targets:[b,t],x:'+=5',duration:45,yoyo:true,repeat:3});b.attend=this.time.now+900;b.libre=0;this.time.delayedCall(700,()=>{if(b.fait)return;b.clearTint();remet(b)});faux?.()}});return b});
@@ -57,9 +59,10 @@ s=s[:i]+""" blocs(l,ordre,ok,fin,faux){const h=this.h,g={n:0};
   const tombe=b=>{b.p=0;b.libre=1;for(const o of b.ch){this.tweens.killTweensOf(o);o.clearTint();this.tweens.add({targets:o,x:o.x0+(o.x0-b.x)*.35+(o.rg%3-1)*9,y:o.y0+64+o.rg*5,angle:(o.rg%2?1:-1)*(70+o.rg*16),alpha:0,duration:430+o.rg*22,ease:'Quad.in'})}},
    remet=b=>{b.libre=0;b.p=0;for(const o of b.ch){this.tweens.killTweensOf(o);o.setPosition(o.x0,o.y0-16).setAngle(0).clearTint();this.tweens.add({targets:o,y:o.y0,alpha:1,duration:220,ease:'Back.out'})}son(620,.12,'square',.02,.7)},
    maj=(_,dt)=>{if(g.n>=ordre.length)return this.events.off('update',maj);if(this.busy||!h.body)return;const sol=h.body.blocked.down||h.body.touching.down;let c=null;if(sol)for(const b of g.b){const d=Math.abs(h.x-b.x);if(!b.fait&&h.y>b.y+40&&h.y-b.y<240&&d<52&&(!c||d<Math.abs(h.x-c.x)))c=b}
-    for(const b of g.b){if(b.fait||b.libre)continue;const av=b.p;b.p=b===c&&!(b.attend>this.time.now)?Math.min(1,b.p+dt/900):Math.max(0,b.p-dt/500);if(b.p===av)continue;
+    for(const b of g.b){if(b.fait||b.libre)continue;const av=b.p;b.p=b===c&&!(b.attend>this.time.now)?Math.min(1,b.p+dt/(difficulte.k==='difficile'?1600:difficulte.k==='facile'?450:900)):Math.max(0,b.p-dt/500);if(b.p===av)continue;
      const k=b.p*8;for(const o of b.ch){if(k>o.rg)o.setTint(0xffc24a);else o.clearTint();if(b===c)o.x=o.x0+Math.sin(this.time.now*.05+o.rg)*1.6*b.p}if(Math.floor(k)>Math.floor(av*8)&&b===c)son(300+k*46,.07,'triangle',.05,1.1);
      if(b.p>=1){for(const q of g.b)if(q!==b&&!q.fait&&q.libre){q.clearTint();remet(q)}tombe(b);b.setTint(0xffd34d);this.eclat(b.x,b.y+20,0xffe2a6,14);for(const[f,q]of[[990,0],[1480,.06],[740,.12]])son(f,.2,'triangle',.07,.7,q)}}};
+  if(difficulte.k==='facile'&&ordre.length>1){g.n=ordre.length-1;for(const m of ordre.slice(0,-1)){const b=g.b.find(q=>q.m===m&&!q.fait);if(b){b.fait=1;b.setTint(0x9ff5e6);tombe(b)}}try{ok(g.n)}catch{}}
   this.events.on('update',maj);this.events.once('shutdown',()=>this.events.off('update',maj));return g}"""+s[j:]
 r("'Ces pierres ont l’air de vouloir qu’on les cogne par-dessous.'","'Des chaînes retiennent ces pierres. Et si tu restais un instant dessous ?'")
 # --- la sphère : un appui, une utilisation ; elle se vide selon ce qu'il y a à chasser, puis s'arrête seule
