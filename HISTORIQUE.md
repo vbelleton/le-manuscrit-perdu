@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 2.16.0 (27 décembre 2026)
+
+- Musique : elle ne s'arrête plus en route (après un concert, le menu principal ou un onglet quitté) et les passages calmes s'entendent mieux.
+- Décors : les plantes, clôtures et racines ne traversent plus les portes, les plateformes, les marches ni les inscriptions.
+- Mots : des parchemins roulés et scellés à la cire remplacent les chaînes. On reste dessous, le sceau se brise, le parchemin se déroule, puis on frappe.
+- Double saut : le personnage se met un peu en boule.
+- Jérusalem : un bouton « Parler » près des camarades immobiles, avec leur voix habituelle. « Il fait trop chaud » est de nouveau dit par le bon camarade.
+
 ## 2.15.0 (27 décembre 2026)
 
 - Temple : après les mensonges, l'adversaire garde le rouleau. Il redit trois versets appris ailleurs en changeant un mot, et l'on frappe le vrai mot. Il a sa voix, et chaque bonne réponse lui ferme un regard.
