@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.19.2 (28 décembre 2026)
+
+- Le grand rouleau est toujours au milieu des mots, le sceau au centre, et ne couvre plus l'inscription à traduire (demande 60).
+
 ## 2.19.1 (28 décembre 2026)
 
 - S'il manque des étoiles, le jeu demande avant de quitter un niveau. « Non, je cherche encore » ramène dans le niveau, avec tout ce qui a été gagné (demande 58).
