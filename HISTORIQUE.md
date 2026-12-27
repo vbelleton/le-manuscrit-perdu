@@ -1,5 +1,28 @@
 # Historique des versions
 
+## 2.13.0 (27 décembre 2026)
+
+- Plein écran : le bouton est présent dès le menu et pendant l'introduction.
+- Mots à frapper : ils sont enchaînés. On reste un instant dessous pour briser les chaînes, puis on frappe une seule fois.
+- Sphère : un appui suffit. Elle dépense selon les dangers présents, se vide peu à peu, puis s'arrête seule. Chaque lieu a son nombre d'esprits mauvais, et le trait doré montre la lumière nécessaire.
+- Réglages : le choix des musiques est retiré, la résolution est ajoutée, les curseurs de voix et de musique sont identiques en portrait et en paysage.
+- Pause : « Menu principal » et « Recommencer ce niveau ».
+- Salles des langues : mots et cartes plus espacés ; les mots ne se croisent plus en changeant de place.
+- Fin de niveau : une voix dit combien d'étoiles il manque.
+- Le personnage ne clignote plus : six lueurs bleu clair l'entourent quand il est protégé, et s'éteignent une à une.
+- Un message demande d'activer JavaScript s'il est coupé.
+
+## 2.12.0 (27 décembre 2026)
+
+- La camarade rousse : nouveau modèle, cheveux nettement plus légers, proportions accordées à celles des autres élèves ; ses sept poses peintes sont refaites avec la même coiffure.
+- Sous une plateforme basse, chaque personnage se baisse à sa façon au lieu de rapetisser.
+- Béthesda : les malades sont portés sur le dos jusqu'à la piscine.
+- Cinématiques : seize nouvelles poses peintes ; le réveil se passe dans la chambre, et le rêve est raconté dans le car.
+- Dans la fosse et la vallée, on arrive tel qu'on est, puis on devient le personnage du lieu jusqu'à la fin.
+- « Qui part en voyage ? » montre les vrais modèles animés.
+- Décors : buissons, herbes et bords de plateformes peints ; pains redessinés.
+- Saut : un appui très bref n'est plus perdu. Menu regroupé dans les réglages, introduction plus posée.
+
 ## 2.11.0 (26 décembre 2026)
 
 - Tailles : tous les élèves sont à la même échelle que le héros, le professeur les dépasse d'une tête, les malades aussi.

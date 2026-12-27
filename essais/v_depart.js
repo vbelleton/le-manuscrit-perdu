@@ -1,0 +1,5 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},p=await b.newPage({viewport:{width:900,height:560}});p.setDefaultTimeout(40000);p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,400)));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
+await p.goto('file:///tmp/w/jeu/vite.html');await p.waitForFunction('window.partie?.m');await p.waitForTimeout(800);await p.click('#jouer');await p.waitForTimeout(1500);await p.evaluate(()=>jeu.loop.stop());
+for(let i=0;i<3;i++){await p.waitForTimeout(1300);await p.screenshot({path:`/tmp/dep${i}.jpg`,type:'jpeg'})}
+await p.evaluate(()=>{const j=__jeu;j("fermer(()=>{$('titre').hidden=true;coeurs(3);coeurs(2)})")});await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/dep3.jpg',type:'jpeg'});await b.close()})()

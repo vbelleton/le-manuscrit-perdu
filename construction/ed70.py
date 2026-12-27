@@ -1,4 +1,5 @@
 import re
+import json
 s=open('/tmp/w/jeu9.html').read()
 def r(a,b,n=1):
     global s
@@ -51,6 +52,11 @@ exec(open('/tmp/w/ed115.py').read())
 exec(open('/tmp/w/ed117.py').read())
 exec(open('/tmp/w/ed118.py').read())
 exec(open('/tmp/w/ed119.py').read())
+exec(open('/tmp/w/ed120.py').read())
+exec(open("/tmp/w/ed121.py").read())
+exec(open("/tmp/w/ed122.py").read())
+exec(open("/tmp/w/ed123.py").read())
+exec(open("/tmp/w/ed124.py").read())
 exec(open('/tmp/w/ed88.py').read())
 open('/tmp/w/jeu/index.html','w').write(s)
 i=s.rindex('<script>')+8;open('/tmp/w/x.js','w').write(s[i:s.rindex('</script>')])

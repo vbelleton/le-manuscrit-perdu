@@ -8,7 +8,7 @@ def pose(a,x):  # x : colonne de l'ancre
     c=np.zeros((H+20,900),bool);h,w=a.shape;x0=450-int(round(x));c[H+20-h:H+20,x0:x0+w]=a;return c
 P=np.ones(H+20)[:,None];P[:int(20+H*.34)]=2.2;P[int(20+H*.86):]=3.5
 G={}
-for k in J:G.setdefault(re.sub(r'\d$','',k) if k not in('ange21','ange22','ange23') else 'ange2_',[]).append(k)
+for k in J:G.setdefault(re.sub(r'[\da-j]$','',k) if k not in('ange21','ange22','ange23') else 'ange2_',[]).append(k)
 for g,L in G.items():
     r=L[0];a0=sil(r);k0=H/J[r]['h'];A=pose(a0,J[r]['pied']*k0);J[r]['e']=1;out=[]
     ref=J[r];ey=lambda v:((v['yx'][0]+v['yx'][2]/2-v['pied'])/v['h']*v['e'],v['yx'][1]/v['h']) if v.get('yx') else None

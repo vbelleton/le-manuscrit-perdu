@@ -5,12 +5,12 @@ _r="  else{const s=Math.sin(t/560),m=Math.sin(t/2100)"
 a=s.index(_r);b_=s.index("\n",a)
 s=s[:a]+"""  else w=debout_(b,t);"""+s[b_:]
 r("// héros animé en temps réel","""// debout : les deux semelles à plat, le bassin immobile ; seuls le buste, les épaules, la tête et les doigts vivent
-const debout_=(b,t,n=0)=>{const s=Math.sin(t/620+n),m=Math.sin(t/2300+n*2),o=Math.sin(t/1700+1+n);return{...b.jambes?.(.985,.03,-.085,.02),y:0,v:0,re:s,b1:.05+s*.012,b2:-.02-s*.012,c1:.24+s*.015,c2:.3-s*.015,oa:-.19+s*.008,m1:.5+.14*m,m2:.62-.16*o,po:.04*m,l:.02,q:-1.25,ch:s*.04,t:-.02+s*.012+o*.02,tw:.05,z:.02,ty:.2*Math.max(-.7,Math.min(1,o*1.5)),tz:.02+m*.035,so:Math.max(0,Math.sin(t/3100+n)-.6)*1.6}},
+const debout_=(b,t,n=0)=>{const s=Math.sin(t/620+n),m=Math.sin(t/2300+n*2),o=Math.sin(t/1700+1+n);return{...b.jambes?.(.985,.03,-.085,.02),y:0,v:0,re:s,b1:.16+s*.02+m*.05,b2:-.05-s*.015+o*.03,c1:.52+s*.03+o*.08,c2:.26-s*.02+m*.05,oa:-.19+s*.008,m1:.5+.14*m,m2:.62-.16*o,po:.04*m,l:.02,q:-1.25,ch:s*.04,t:-.02+s*.012+o*.02,tw:.05,z:.02,ty:.2*Math.max(-.7,Math.min(1,o*1.5)),tz:.02+m*.035,so:Math.max(0,Math.sin(t/3100+n)-.6)*1.6}},
 // un membre qu'on relâche retombe, dépasse un peu, puis se pose : ressort amorti
  BRAS_={b1:1,b2:1,c1:1,c2:1,oa:1,tw:1},souple_=(c,V,w,dt,T_,lache,LENT={})=>{for(const n in c){if(lache&&BRAS_[n]){let r=Math.min(dt,60);while(r>0){const d=Math.min(8,r);r-=d;V[n]=(V[n]||0)+(((w[n]||0)-c[n])*.00016-(V[n]||0)*.0142)*d;c[n]+=V[n]*d}}else{const a=c[n];c[n]+=((w[n]||0)-a)*(1-Math.exp(-dt/(T_*(LENT[n]||1))));V[n]=dt>0?Math.max(-.012,Math.min(.012,(c[n]-a)/dt)):0}}},
  LENT_={b1:1.35,b2:1.35,c1:1.7,c2:1.7,ch:2,q:1.8,ty:3,tz:3,tw:1.4,z:1.6,oa:1.6,m1:2,m2:2,so:2.5,re:3,v:.6},CORPS_=()=>({ch:0,e1:0,e2:0,j1:0,p1:0,j2:0,p2:0,b1:0,b2:0,c1:.3,c2:.3,l:0,y:0,v:0,q:-1.2,t:0,tw:0,z:0,ty:0,tz:0,oa:-.19,oj:0,re:0,m1:.5,m2:.5,po:0,so:0}),
 // tailles relatives, une fois pour toutes : les élèves ont la même, le professeur les dépasse d'une tête
- STATURE_={0:1,1:.985,2:1.01,3:1.14,4:.97},
+ STATURE_={0:1,1:1,2:1.01,3:1.14,4:.97},
 // l'ombre de contact : une large sous le corps, une plus dense sous chaque semelle, qui s'efface quand le pied se lève
  semelles_=(g,b)=>{const L=[0,1].map(()=>A3.contact(g));for(const m of L){m.renderOrder=4;m.userData.om=1}return(X,Y,Z,yaw,S,haut=0)=>L.forEach((m,n)=>{const p=b.pieds?.[n];if(!p){m.visible=false;return}const h=p.h*S+haut,k=Math.max(0,1-h/34),cy=Math.cos(yaw),sy=Math.sin(yaw);m.visible=k>.02;m.position.set(X+(cy*p.x+sy*p.z)*S,Y,Z+(-sy*p.x+cy*p.z)*S);m.scale.set(S*(.2+.07*(1-k)),1,S*(.13+.05*(1-k)));m.material.opacity=.85*k*k})};
 // les camarades : mêmes gestes que le héros, foulée réglée sur le chemin parcouru, donc sans glisser

@@ -1,0 +1,50 @@
+{
+ "heros": {
+  "d": "a cheerful teenage boy with light tanned peach skin, thick messy tousled chestnut brown hair with a few tufts sticking up, teal green eyes, turquoise sweater with light turquoise cuffs, dark indigo blue shorts down to the knees, bare calves, white socks, coral orange sneakers with white toe caps",
+  "r": "heros1"
+ },
+ "heroine": {
+  "d": "a cheerful teenage girl with warm golden tan skin, long dark brown hair with a side-swept fringe and one long thick braid resting on her left shoulder tied with a yellow band, brown eyes with lashes, loose straight turquoise tunic with a completely flat plain front, like a wide long sweater, with a short skirt and a dark teal belt, dark indigo blue leggings down to the knees, bare calves, white socks, coral orange sneakers with white toe caps",
+  "r": "heroine1"
+ },
+ "jesus": {
+  "d": "Jesus as a calm, kind man of about thirty with middle eastern features, light brown skin, shoulder-length wavy dark brown hair, short dark brown beard, gentle brown eyes, long plain cream-white tunic down to the ankles, a terracotta red mantle draped over one shoulder, leather sandals, dignified and warm, adult proportions",
+  "r": "jesus1"
+ },
+ "mere": {
+  "d": "a warm mother of about forty with adult proportions, light tanned skin, dark brown wavy shoulder-length hair, brown eyes, long-sleeved terracotta red tunic with golden collar and golden belt, plum trousers, brick red shoes",
+  "r": "mere1"
+ },
+ "pere": {
+  "d": "a kind father of about forty with adult proportions, tanned skin, short dark brown hair, thick dark moustache, brown eyes, broad shoulders, plain blue long-sleeved shirt with a pale blue collar, dark navy trousers, brown shoes",
+  "r": "pere1"
+ },
+ "prof": {
+  "d": "a warm-hearted tall thin adult male teacher, light skin, chestnut brown hair with a tall swept-up quiff, round golden glasses, chestnut moustache and small goatee, green eyes, purple sweater with a yellow shirt collar, dark indigo trousers, brown leather shoes",
+  "r": "prof1"
+ },
+ "ami": {
+  "d": "a kind teenage boy with tanned skin, short dark brown hair with a tall swept-up quiff, blue eyes, bright blue sweater with a red collar, brown trousers, red-orange sneakers with white toe caps",
+  "r": "ami1"
+ },
+ "ruth": {
+  "d": "a young woman of ancient Israel, tanned skin, long dark brown hair partly covered by a warm ochre veil, brown eyes, long plain sky blue dress down to the ankles with a woven belt, leather sandals, adult proportions",
+  "r": "ruth1"
+ },
+ "noemi": {
+  "d": "an elderly woman of ancient Israel, tanned wrinkled skin, grey hair covered by a dark violet veil, kind tired brown eyes, long plain muted violet dress down to the ankles, leather sandals",
+  "r": "noemi1"
+ },
+ "ange": {
+  "d": "a young angel with fair skin and golden blond hair softly swept upwards, blue eyes, long plain white robe with a golden belt, two large folded white feathered wings with clearly painted layered feathers growing from the back, bare feet, soft glow",
+  "r": "ange1"
+ },
+ "ange2": {
+  "d": "a tall adult male angel with dark brown skin, long black hair, brown eyes, long plain pale blue robe with a pale golden belt, two large folded white feathered wings with clearly painted layered feathers growing from the back, bare feet, soft glow",
+  "r": "ange21"
+ },
+ "rousse": {
+  "d": "a cheerful teenage girl with long wavy bright red hair, green eyes, freckles, loose straight green tunic with a golden belt, dark indigo leggings, white sneakers",
+  "r": "rousse1"
+ }
+}

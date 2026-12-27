@@ -22,5 +22,5 @@ for a in sys.argv[1:]:
     for k in('bouche','devant'):
         if k in j:j[k]=[rot(p) for p in j[k]]
     j['yeux']=[rot(e)+e[2:4]+[round(e[4]-0*g,1)] for e in j['yeux']]
-    j['boite']=[round(bx),round(by),round(bt)];R[n]=j;print(n,'ressemblance %.2f échelle %.2f angle %d'%best[:3],j['boite'],j['bouche'])
+    j['boite']=[round(bx),round(by),round(bt)];j.pop('src',None);R[n]=j;print(n,'ressemblance %.2f échelle %.2f angle %d'%best[:3],j['boite'],j['bouche'])
 json.dump(R,open('reperes.json','w'),ensure_ascii=False)
