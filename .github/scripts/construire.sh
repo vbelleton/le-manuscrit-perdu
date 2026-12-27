@@ -33,6 +33,7 @@ cp "$W/jeu/index.html" dist/
 sed -i 's#<meta name="theme-color"#<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icone.png"><meta name="apple-mobile-web-app-title" content="Manuscrit perdu">&#' dist/index.html
 grep -q 'rel="manifest"' dist/index.html
 cp psaumes.json manifest.json icone.png VERSION HISTORIQUE.md .nojekyll dist/
+cp construction/sw.js dist/
 cp peints/*.webp dist/peints/
 cp ps/*.mp3 dist/ps/
 echo "Construit : version $(cat VERSION), $(wc -c < dist/index.html) octets"
