@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.17.0 (27 décembre 2026)
+
+- Mots : plus de pierres, de vrais parchemins. Tous sont roulés et scellés au départ ; on se place au milieu et ils se déroulent tous en même temps, puis on frappe le mot choisi. Une erreur ne les referme plus, sauf en difficile.
+- Jéricho : les trois sons à refaire (grave, moyen, aigu) sont aussi sur des parchemins.
+
 ## 2.16.1 (27 décembre 2026)
 
 - Sauvegarde : la partie est gardée dès l'entrée dans un lieu, à Jérusalem aussi, et au retour au menu. « Reprendre » ramène au bon niveau, avec les pains et la sphère.
