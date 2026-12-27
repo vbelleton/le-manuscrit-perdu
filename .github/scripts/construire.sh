@@ -20,7 +20,7 @@ find "$W" -type f \( -name '*.py' -o -name '*.sh' \) -exec sed -i \
 
 # Les scripts ignorent en silence un dossier de voix ou de modèles vide : on s'arrête avant.
 for d in tts/prises tts/st_out tts/ps modeles; do
-  n=$(find "$W/$d" -name '*.json' 2>/dev/null | wc -l)
+  n=$( (find "$W/$d" -name "*.json" 2>/dev/null || true) | wc -l)
   echo "$d : $n fichiers"
   [ "$n" -gt 0 ] || { echo "ERREUR : construction/$d est vide, le jeu perdrait ses voix ou ses personnages."; exit 1; }
 done
