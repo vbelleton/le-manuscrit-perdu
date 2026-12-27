@@ -1,0 +1,14 @@
+// le bouton « Parler » : près de chaque camarade immobile, une phrase à la fois, puis la suivante ; photo parle.jpg
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const W=+process.argv[2]||390,Hh=+process.argv[3]||760,b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},c=await b.newContext({viewport:{width:W,height:Hh},hasTouch:true,isMobile:true}),p=await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1;localStorage.combat=1});
+await p.goto('file:///tmp/w/jeu/vite.html');await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');await p.click('#jouer');await p.waitForTimeout(800);
+await p.evaluate(()=>{partie.scene.start('jerusalem')});await p.waitForFunction(()=>partie.scene.key==='jerusalem'&&partie.h&&!partie.busy);
+await p.evaluate(()=>{for(const e of partie.classe)e.x=e.but;partie.dits={j:1,c:1,m:1};partie.lp.on=true;__jeu('ligne.vide()')});await p.waitForTimeout(5500);await p.evaluate(()=>__jeu("ligne.vide();voix.coupe()"));
+for(const n of[1,2,3,4,0])for(let k=0;k<(n===1?4:n?1:1);k++){await p.evaluate(n=>{const e=partie.classe.find(e=>e.n===n);partie.h.setPosition(e.x+(n===0?0:20),960);partie.h.body.setVelocity(0,0)},n);
+ const t0=Date.now();let vu=0;while(Date.now()-t0<(n?14000:1500)){vu=await p.evaluate(()=>!document.getElementById('parle').hidden);if(vu)break;await p.waitForTimeout(150)}
+ if(!vu){console.log(n,'pas de bouton',await p.evaluate(()=>[partie.h.x|0,...partie.classe.map(e=>e.n+':'+(e.x|0)+'/'+e.va_.toFixed(3))].join(' ')));continue}
+ const qui=await p.evaluate(()=>__jeu('bavarde.e.n'));if(n===1&&!k){await p.evaluate(()=>new Promise(f=>{const g=()=>{jeu.events.off('postrender',g);__jeu('D3').rendu(partie,performance.now(),16);jeu.loop.sleep();f()};jeu.events.on('postrender',g)}));await p.screenshot({path:'/tmp/w/parle1.jpg',type:'jpeg'});await p.evaluate(()=>jeu.loop.wake())}
+ await p.tap('#parle');await p.waitForTimeout(700);console.log(n,'→',qui,await p.evaluate(()=>[partie.texte.visible&&partie.texte.text,partie.qui?.n,document.getElementById('parle').hidden,__jeu("voix.on")]));
+ if(n===1&&!k){await p.evaluate(()=>new Promise(f=>{const g=()=>{jeu.events.off('postrender',g);__jeu('D3').rendu(partie,performance.now(),16);jeu.loop.sleep();f()};jeu.events.on('postrender',g)}));await p.screenshot({path:'/tmp/w/parle2.jpg',type:'jpeg'});await p.evaluate(()=>jeu.loop.wake())}}
+await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})

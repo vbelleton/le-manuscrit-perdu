@@ -1,0 +1,1 @@
+require('./pilote')('desert',0,async g=>{console.log(JSON.stringify(await g.js(`(()=>{const o={};for(const k of ['ETJ','ETD','ETG','ETM','ETC','ETB','ETF','ETV','ETH','ETT','ETP']){const l=__jeu(k);o[k]=[l.length,l.filter(e=>e[2]).length]}o.prix=__jeu('TROUPE').map(p=>[p.k,p.prix??p.p]);return o})()`)))})

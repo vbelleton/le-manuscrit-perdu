@@ -1,0 +1,5 @@
+# demande 49 : Goliath tombe vraiment à plat ; on peut monter sur lui et crier, une seule fois
+r("g.rotation.z=-f0*1.500;g.position.set(o.x,-1000+f0*22,-12)","g.rotation.z=-f0*1.571;g.position.set(o.x,-1000+f0*18,-12-f0*30);if(f0){bo.position.lerp({x:-.2,y:-.46,z:-.1},f0);bo.rotation.y=-.6*(1-f0)}")
+r("bravo('Une seule pierre !');for(","bravo('Une seule pierre !');this.zone(this.murs,g.x+4,934,270,66);{const h=this.h;if(h.x>g.x-24&&h.x<g.x+300&&h.y>890)h.body.reset(h.x,880)}for(")
+r("musique.lieu=h.x<700||h.x>2250&&h.x<3050||this.g.e===2","{const g=this.g;if(g.e===2&&!g.cri&&h.x>g.x&&h.x<g.x+280&&h.y<930&&h.body.blocked.down&&!ligne.vu&&!voix.on){g.cri=1;dit('L’Éternel est ma force !',3600,'heros');son(660,.5,'triangle',.12,1.5);this.eclat(h.x,h.y-60,0xffe2a6,24)}}\n  musique.lieu=h.x<700||h.x>2250&&h.x<3050||this.g.e===2")
+r("chute_(){const g=this.g;g.e=2;g.body.enable=false;g.tb=this.time.now;","chute_(){const g=this.g;g.e=2;g.body.enable=false;g.tb=this.time.now;if(g.x>7480)this.tweens.add({targets:g,x:7480,duration:860});")

@@ -1,0 +1,8 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');const [,,quoi='intro',a='0',z='99']=process.argv;
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},p=await b.newPage({viewport:{width:1000,height:600}});p.setDefaultTimeout(40000);p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,400)));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
+await p.goto('file:///tmp/w/'+(process.env.J||'jeu')+'/vite.html');await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');await p.evaluate("partie.game.loop.stop();document.getElementById('titre').hidden=true");
+// chaque réplique est dessinée sur un seul instant choisi
+const S=quoi==='intro'?"INTRO":"[1,2,3,4,5,6].flatMap(n=>{const f=.35+n*.1,r=REVES[n];return[{d:'reve',f,q:'heros',a:'toi',t:r[0]},{d:'reve',f,a:'jesus',g:r[1],t:r[2]}]})";
+const n=1;await p.evaluate(()=>__jeu('peints').prepare(['reve']));const I=await p.evaluate(()=>{__jeu('cinema')([{d:'reve',f:.6,vus:[1,2],q:'jesus',a:'jesus',t:'Je suis la lumière du monde.',ms:60000}],()=>0);return 1});await p.waitForTimeout(4500);await p.screenshot({path:'/tmp/w/rv.jpg',type:'jpeg',quality:85});await p.setViewportSize({width:390,height:760});await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/w/rvp.jpg',type:'jpeg',quality:85});
+await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})

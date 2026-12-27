@@ -1,5 +1,25 @@
 # Historique des versions
 
+## 2.19.0 (27 décembre 2026)
+
+- Note de une à cinq étoiles à la fin de chaque niveau, avec ce qui fait gagner chacune (ticket 37). La meilleure note est gardée et affichée dans la liste des niveaux.
+- « Les langues de la Bible » : six cartes à lire ou à écouter, depuis le lexique (ticket 41).
+- Le bouclier, une fois obtenu, sert dans tous les niveaux (ticket 42).
+- Un rouleau dont un mot juste est déjà trouvé ne se referme plus (ticket 44).
+- Rêve : Jésus au milieu de l'image, et sa phrase reste affichée au moment de lui répondre (tickets 46 et 47, demande 43).
+- Vibrations du téléphone et de la manette, avec un réglage (ticket 48).
+- La sphère se remplit par les mots trouvés dans les énigmes, plus par la lecture. Devant les ténèbres, un rouleau scellé remplace le livre et pose une question : on n'est jamais bloqué (ticket 50).
+- Lions plus grands, au regard froncé, qui chargent après avoir rugi (ticket 51).
+- Cinématiques : un appui trop rapide ne fait plus sauter une réplique, et tout passer demande une confirmation (ticket 52).
+- Prières en langues moins accélérées et moins déformées (ticket 53).
+- Une bulle signale les personnages pas encore écoutés, et « Mes psaumes » brille quand un verset arrive (ticket 54).
+- Didacticiel au début de chaque nouvelle partie, à revoir depuis la pause à Jérusalem (ticket 55).
+- Temple : le psaume 84 et l'énigme qui suit sont au milieu du bâtiment (ticket 56).
+- Même petit son clair après chaque bonne action (ticket 57).
+- La colline : on peut parler aux groupes assis, avant et après le repas (demande 45).
+- Cinématiques : chaque personnage garde les mêmes couleurs, le même visage et les mêmes objets d'une image à l'autre ; le sac à dos de la chambre est celui du jeu.
+- La vallée : Goliath tombe à plat, on peut monter dessus et crier (demande 49).
+
 ## 2.18.0 (27 décembre 2026)
 
 - Mots : un seul sceau, sur le parchemin de la question. On se tient au milieu, il cède, la question et les mots se déroulent ensemble. Si l'on s'en va sans avoir trouvé, tout se referme. Les rouleaux fermés sont opaques et le mot juste n'est plus teinté en vert.

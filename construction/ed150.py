@@ -1,0 +1,5 @@
+# cinématiques : dans une même scène, un personnage garde les mêmes objets (chapeau et mains de la mère, carte du professeur, livre du père)
+r("gens:{mere:{x:255,y:668,h:478,a:'1c',p:'a3'}}","gens:{mere:{x:255,y:668,h:478,a:'4',p:'32'}}")
+r("pere:{x:360,y:694,h:440,a:'1c',p:'2a3'}","pere:{x:360,y:694,h:440,a:'1',p:'21'}")
+r("mere:{x:930,y:698,h:425,a:'1c',p:'3a24',g:1}","mere:{x:930,y:698,h:425,a:'4',p:'324',g:1}")
+s=__import__('re').sub(r"(prof:\{x:\d+,y:\d+,h:\d+,)a:'14',p:'(\w+)'",lambda m:m[1]+"a:'4',p:'"+m[2].replace('a','')+"'",s)
