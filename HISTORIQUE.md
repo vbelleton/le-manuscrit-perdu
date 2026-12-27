@@ -1,5 +1,19 @@
 # Historique des versions
 
+## 2.14.1 (27 décembre 2026)
+
+- Mer Rouge : quand l'eau se referme, le héros crie « Attention ! L'eau arrive derrière toi, cours ! », avec un signal sonore.
+
+## 2.14.0 (27 décembre 2026)
+
+- Temple : l'ennemi le plus fort dit trois mensonges. On relit d'abord les paroles du lieu, puis on répond « Il est écrit », comme Jésus au désert. Une erreur donne un indice et ne fait rien perdre. La prière finit le combat.
+- Sphère : quand on libère la lumière, le héros prie en langues, vite et avec une sainte colère, dans la langue du lieu (hébreu, araméen, grec ou latin). L'interprétation s'affiche.
+- Sphère : une même Bible ouverte ne la remplit plus plusieurs fois de suite.
+- Écran titre : une roue dentée ouvre les réglages, à côté du plein écran, et la musique commence au premier geste.
+- Désert : la pierre gravée n'est plus cachée par le mur ni par la porte.
+- Démarrage : une police qui ne se charge pas ne prive plus le jeu de son décor en relief.
+- Dépôt : les voix enregistrées et tous les fichiers nécessaires à la construction sont maintenant dans construction/.
+
 ## 2.13.3 (27 décembre 2026)
 
 - Sphère : elle est vide au début de chaque niveau, et seule la Bible la remplit. Un verset en donne un dixième, un psaume entier un quart. Les étoiles et les épreuves ne donnent plus de lumière.
