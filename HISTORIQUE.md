@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.13.3 (27 décembre 2026)
+
+- Sphère : elle est vide au début de chaque niveau, et seule la Bible la remplit. Un verset en donne un dixième, un psaume entier un quart. Les étoiles et les épreuves ne donnent plus de lumière.
+- Quand on reprend une partie, on retrouve la lumière que l'on avait à la dernière lampe.
+
 ## 2.13.2 (27 décembre 2026)
 
 - Première cinématique : le professeur n'hésite plus entre deux gestes, son mouvement est continu. La même correction vaut pour tous les personnages peints.
