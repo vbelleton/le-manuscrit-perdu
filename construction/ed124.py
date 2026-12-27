@@ -16,6 +16,8 @@ body:has(#titre:not([hidden])) #ecran0,body:has(#intro:not([hidden])) #ecran0{di
 r("plein.bouton($('ecran'),1);","plein.bouton($('ecran'),1);plein.bouton($('ecran0'),1);")
 # --- réglages : plus de choix de musique, mêmes curseurs dans les deux sens de l'écran, définition de l'image
 r("const NIV=.6;try{if(AMBI[localStorage.musique2])musique.style=localStorage.musique2}catch{}","""const NIV=.6;
+/* ---- musique sympathique dès l'écran titre, au premier geste (les navigateurs bloquent le son automatique) */
+{const demarreMusiqueAccueil=()=>{if(!$('titre').hidden&&!muet){musique.lieu='ville';musique.joue()}};addEventListener('pointerdown',demarreMusiqueAccueil);addEventListener('keydown',demarreMusiqueAccueil)}
 /* ---- définition de l'image : plus fine, ou plus légère pour un appareil lent */
 const definition={k:(()=>{try{return localStorage.definition}catch{}})()||'auto',noms:{auto:'Automatique',haute:'Haute',moyenne:'Moyenne',basse:'Basse'},
  ratio(){const d=devicePixelRatio||1;return{haute:Math.max(1.5,Math.min(d,2.5)),moyenne:1,basse:.6}[this.k]||Math.min(d,1.75)},
