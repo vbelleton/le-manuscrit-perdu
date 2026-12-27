@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.19.1 (28 décembre 2026)
+
+- S'il manque des étoiles, le jeu demande avant de quitter un niveau. « Non, je cherche encore » ramène dans le niveau, avec tout ce qui a été gagné (demande 58).
+- Désert : phrases et versets plus discrets, affichés moins longtemps (demande 59).
+
 ## 2.19.0 (27 décembre 2026)
 
 - Note de une à cinq étoiles à la fin de chaque niveau, avec ce qui fait gagner chacune (ticket 37). La meilleure note est gardée et affichée dans la liste des niveaux.

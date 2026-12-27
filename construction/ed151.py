@@ -1,21 +1,11 @@
-# fin de niveau : s'il manque une étoile, demander « Es-tu sûr de vouloir passer
-# au niveau supérieur ? » et attendre la validation (Oui / Non, je cherche encore)
-r(" manqueT_(){const n=(this.et||[]).filter(e=>!e.pris).length;return n>1?'Il te manque '+n+' étoiles.':MANQUE[n]}",
-  " manqueT_(){const n=(this.et||[]).filter(e=>!e.pris).length;return n>1?'Il te manque '+n+' étoiles.':MANQUE[n]}\n"
-  " manqueN_(){return (this.et||[]).filter(e=>!e.pris).length}\n"
-  " confirme_(suite,retour,carte){if(!this.manqueN_())return suite();if(this.confirmeEnCours)return;this.confirmeEnCours=1;const pose=c=>{const d=el('div',null,'confirme-etoile');d.setAttribute('role','alertdialog');d.setAttribute('aria-label','Confirmation : étoile manquante');const p=el('p',this.manqueT_()+' Es-tu sûr de vouloir passer au niveau supérieur ?');p.style.cssText='font-weight:700;font-size:20px';const ch=el('div',null,'choix'),oui=el('button','Oui, passer au niveau supérieur','go'),non=el('button','Non, je cherche encore');oui.onclick=()=>{voix.coupe();this.confirmeEnCours=0;if(carte){d.remove();suite()}else fermer(suite)};non.onclick=()=>{this.confirmeEnCours=0;if(carte){d.remove();retour?.()}else fermer(retour)};ch.append(oui,non);d.append(p,ch);c.append(d);non.focus({preventScroll:true})};if(carte)pose(carte);else panneau(pose)}")
-# bilan : le bouton « Continuer l'aventure » demande d'abord, dans la même carte parchemin
-r("b.onclick=()=>{voix.coupe();fermer(()=>reve.montre(N,",
-  "b.onclick=()=>this.confirme_(()=>{voix.coupe();fermer(()=>reve.montre(N,")
-r("setTimeout(()=>p.classList.remove('on'),600)},900)})))};ba.append(b);",
-  "setTimeout(()=>p.classList.remove('on'),600)},900)})))} ,()=>{},c);ba.append(b);")
-# Jérusalem → désert (sans bilan) : demander avant le passage, reculer si on reste chercher
-r("passe(){this.stop();$('parle').hidden=true;",
-  "passe(){this.confirme_(()=>{this.stop();$('parle').hidden=true;")
-r("setTimeout(()=>{this.scene.start('desert');setTimeout(()=>p.classList.remove('on'),500)},3000)}",
-  "setTimeout(()=>{this.scene.start('desert');setTimeout(()=>p.classList.remove('on'),500)},3000)},()=>{this.h.x-=220;this.h.body?.reset(this.h.x,this.h.y)})}")
-# désert → grotte (sans bilan) : même confirmation
-r("if(h.x>DL-90&&!this.passe){this.passe=1;this.stop();",
-  "if(h.x>DL-90&&!this.passe){this.passe=1;this.confirme_(()=>{this.stop();")
-r("setTimeout(()=>{this.scene.start('grotte');setTimeout(()=>p.classList.remove('on'),500)},3000)}}",
-  "setTimeout(()=>{this.scene.start('grotte');setTimeout(()=>p.classList.remove('on'),500)},3000)},()=>{this.passe=0;this.h.x-=220;this.h.body?.reset(this.h.x,this.h.y)})}}")
+# demande 58 : s'il manque des étoiles, on demande avant de quitter le niveau ; « Je cherche encore » y ramène vraiment
+r(" quitte_(){"," manqueN_(){return(this.et||[]).filter(e=>!e.pris).length}\n"
+" confirme_(suite,reste){if(!this.manqueN_())return suite();panneau(c=>{tete(c,'Tu pars déjà ?');c.append(el('p',this.manqueT_()+' Es-tu '+(elle_()?'sûre':'sûr')+' de vouloir '+(this.scene.key==='temple'?'terminer le voyage':'passer au niveau suivant')+' ?'));const d=el('div',null,'choix'),o=el('button','Oui, je continue','go'),n=el('button','Non, je cherche encore');o.id='partir';n.id='rester';o.onclick=()=>fermer(suite);n.onclick=()=>fermer(reste);d.append(o,n);c.append(d)})},\n"
+" // retour dans le niveau après le bilan : tout ce qui était gagné est gardé, et la sortie attend là où l'on a fini\n"
+" revient_(N){const h=this.h,x=h.x,y=h.y;Object.assign(jeuPts,this.J_);this.J_=null;jeuPts.montre?.();let loin=0;const s=this.add.image(x,y-6,'halo').setBlendMode('ADD').setTint(0xffd34d).setDepth(6).setScale(.8),e=this.add.text(x,y-92,'Fin du niveau',{...POLICE,fontSize:'20px',color:'#2a1a10',backgroundColor:'#f3dfae',padding:{x:12,y:5}}).setOrigin(.5).setDepth(22);const m=()=>{if(this.busy)return;const d=Math.abs(h.x-x);s.setAlpha(.6+.3*Math.sin(this.time.now*.004));if(d>130)loin=1;if(loin&&d<34&&Math.abs(h.y-y)<90&&(h.body.blocked.down||h.body.touching.down)){this.events.off('update',m);s.destroy();e.destroy();this.bilan(N)}};this.events.on('update',m);this.va();dit('Reviens ici quand tu auras fini de chercher.',4200)}\n".replace("},\n //","}\n //")
++" quitte_(){")
+r("b.onclick=()=>{voix.coupe();fermer(()=>reve.montre(N,","b.onclick=()=>{voix.coupe();fermer(()=>this.confirme_(()=>reve.montre(N,")
+r("setTimeout(()=>p.classList.remove('on'),600)},900)})))};ba.append(b);","setTimeout(()=>p.classList.remove('on'),600)},900)})),()=>this.revient_(N)))};ba.append(b);")
+r("passe(){this.stop();$('parle').hidden=true;","passe(){this.stop();$('parle').hidden=true;this.confirme_(()=>this.passe2_(),()=>{this.h.body.reset(ZJ(3625)-170,this.h.y-4);this.va()})}\n passe2_(){")
+r("if(h.x>DL-90&&!this.passe){this.passe=1;this.stop();const p=$('passage');","if(h.x>DL-90&&!this.passe){this.passe=1;this.stop();this.confirme_(()=>{const p=$('passage');")
+r("this.scene.start('grotte');setTimeout(()=>p.classList.remove('on'),500)},3000)}}","this.scene.start('grotte');setTimeout(()=>p.classList.remove('on'),500)},3000)},()=>{this.passe=0;h.body.reset(DL-330,h.y-4);this.va()})}}")
