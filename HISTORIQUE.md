@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.13.1 (27 décembre 2026)
+
+- Saut : Espace et la flèche du haut redonnent un saut complet quand on reste appuyé.
+- Jérusalem : le camarade qui restait bloqué sur une caisse suit maintenant le groupe jusqu'au bout.
+
 ## 2.13.0 (27 décembre 2026)
 
 - Plein écran : le bouton est présent dès le menu et pendant l'introduction.

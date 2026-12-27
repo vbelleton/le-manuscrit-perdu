@@ -151,3 +151,12 @@ r("class Base extends Phaser.Scene{","""const aura={k:'"""+AURA_+"""',
 class Base extends Phaser.Scene{""")
 r("h.alphaV=t<this.invu&&(t/80|0)%2?.35:1","aura.maj(this,t)")
 for _q in ("this.invu=this.time.now+1300;S.mal();",):r(_q,"this.invu=this.mal_=this.time.now+1300;S.mal();",3)
+# saut : la touche tenue est suivie ici même ; Phaser ignore un appui dont l'effet du navigateur est annulé (Espace et flèche haut)
+r("const commandes_={saute:0,","const commandes_={saute:0,tenues:new Set(),")
+r("/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(document.activeElement?.tagName))return;T.sj=1;","/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(document.activeElement?.tagName))return;T.sj=1;commandes_.tenues.add(e.code);")
+r("{ // le rappel des touches, au tout début","addEventListener('keyup',e=>commandes_.tenues.delete(e.code),true);addEventListener('blur',()=>commandes_.tenues.clear());\n{ // le rappel des touches, au tout début")
+r("k.s4.isDown||T.s;T.sj=0;","k.s4.isDown||T.s||commandes_.tenues.size>0;T.sj=0;")
+# Jérusalem : le dernier camarade s'arrêtait sur une caisse à mi-chemin ; il rejoint maintenant le groupe
+r("[236,1.020,2,ZJ(1128)]","[236,1.020,2,ZJ(1214)-86]")
+# La colline : l'enfant attend après la porte, plus dedans
+r("this.enfant=this.add.image(620,1000,","this.enfant=this.add.image(705,1000,")
