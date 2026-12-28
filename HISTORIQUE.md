@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.20.2 (28 décembre 2026)
+
+- En facile, un mot déjà placé reste ouvert, et la question aussi, même si on s'éloigne avant la fin (tickets 38 et 44, demande 73).
+
 ## 2.20.1 (28 décembre 2026)
 
 - Plus de poutres ni de poteaux sous les plateformes de Jérusalem, de Béthesda, de la fosse et du Temple : on les traversait (ticket 3).
