@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.22.1 (28 décembre 2026)
+
+- Les prières en langues ont maintenant la même voix que les répliques du héros et de l'héroïne.
+
 ## 2.22.0 (28 décembre 2026)
 
 - Bouton « Touches » sur la page titre et dans Pause : chaque commande du clavier se choisit, les rappels suivent (ticket 90, demande 94).
