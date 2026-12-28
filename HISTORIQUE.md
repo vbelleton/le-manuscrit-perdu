@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.20.1 (28 décembre 2026)
+
+- Plus de poutres ni de poteaux sous les plateformes de Jérusalem, de Béthesda, de la fosse et du Temple : on les traversait (ticket 3).
+- Chaque parchemin porte son sceau, les petits comme les grands ; tous se brisent ensemble (demande 66).
+
 ## 2.20.0 (28 décembre 2026)
 
 - Écran titre et réglages : boutons rangés en grille régulière (demande 70).
