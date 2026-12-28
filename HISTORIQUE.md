@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 2.22.0 (28 décembre 2026)
+
+- Bouton « Touches » sur la page titre et dans Pause : chaque commande du clavier se choisit, les rappels suivent (ticket 90, demande 94).
+- Chaque fenêtre rappelle en bas les touches utiles (ticket 91, demande 95).
+- En fin de niveau, retourner chercher une étoile n'est proposé que si le chemin existe encore (ticket 92, demande 96).
+- Un parchemin ne se réenroule plus au-dessus du héros, et un sceau brisé l'est pour de bon (ticket 93, demande 97).
+- Prières en langues : treize morceaux d'une à deux secondes, qui tournent sans se répéter.
+
 ## 2.21.0 (28 décembre 2026)
 
 - Plantages : une erreur dans le calcul d'une image figeait le jeu pour de bon ; elle est maintenant notée et la partie continue (ticket 76).
