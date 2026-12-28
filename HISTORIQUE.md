@@ -1,5 +1,17 @@
 # Historique des versions
 
+## 2.24.0 (28 décembre 2026)
+
+- Course un peu plus rapide, avec et sans le Souffle (demande 125, ticket 120).
+- Introduction : « Continuer » n'avance que d'une étape, jamais pendant une question ; le défi du bus n'est compté fait qu'une fois terminé (demande 129, ticket 126).
+- Fenêtres de choix : la case choisie se voit dès l'ouverture, les flèches la déplacent, et la touche droite ne valide plus (ticket 119).
+- Les commandes affichées suivent la manette, le clavier ou le doigt, avec les touches choisies par le joueur (demande 135, tickets 127 et 134).
+- Compteur d'étoiles : une étoile et un nombre, sans l'allure d'une touche (demande 131, ticket 128). « Parler » n'apparaît que tout près (demande 133, ticket 130).
+- Goliath tombe sur le dos, bras le long du corps, à l'écart des parchemins et des étoiles (ticket 115).
+- Dernier combat : la phrase du menteur reste écrite, et l'attente est expliquée (ticket 122). Le héros dit « Non, je m'en souviens ! » avant le verset (ticket 123).
+- Les rouleaux de la grotte sortent de jarres ouvertes, et le rouleau scellé est posé sur un lutrin (ticket 121).
+- Réglages : force et nombre des animaux, à part de la difficulté des mots (ticket 124).
+
 ## 2.23.3 (28 décembre 2026)
 
 - Multiplication des pains : deux phrases expliquent les douze paniers et les distinguent des sept corbeilles de l'autre récit (ticket 113).

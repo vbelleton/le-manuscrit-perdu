@@ -1,0 +1,23 @@
+// lot 2.24.0 : photos (jarres, lutrin, Goliath, dernier combat) et contrôles (choix, animaux, commandes) ; node t_120.js → w120.jpg
+const {chromium}=require('/opt/node22/lib/node_modules/playwright'),{execFileSync}=require('child_process');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},p=await b.newPage({viewport:{width:900,height:520}});p.setDefaultTimeout(60000);p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1;localStorage.combat=1});
+await p.goto('file:///tmp/w/jeu/vite.html');await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');
+const fl=[];for(const k of['ArrowDown','ArrowRight','ArrowLeft']){await p.keyboard.press(k);fl.push(await p.evaluate(()=>document.activeElement?.textContent))}console.log('titre',JSON.stringify(fl));
+await p.click('#jouer');await p.waitForTimeout(500);const F=[];
+const va=async k=>{await p.evaluate(k=>{jeu.registry.set('direct',1);partie.scene.start(k)},k);await p.waitForFunction(k=>partie.scene.key===k&&partie.h?.body&&!partie.busy,k);await p.evaluate(()=>{partie.invu=1e12;for(const e of document.querySelectorAll('#dit,#tact,#lecon,#niv'))e.style.display='none'})};
+const prend=async()=>{await p.evaluate(()=>new Promise(f=>{const g=()=>{jeu.events.off('postrender',g);{let t=performance.now();for(let i=0;i<9;i++)__jeu('D3').rendu(partie,t+=16,16)};jeu.loop.sleep();f()};jeu.events.on('postrender',g)}));const f=`/tmp/w/w120_${F.length}.jpg`;await p.screenshot({path:f,type:'jpeg',quality:88});F.push(f);await p.evaluate(()=>jeu.loop.wake())};
+const pose=(x,y)=>p.evaluate(([x,y])=>partie.h.body.reset(x,y),[x,y]);
+await va('grotte');await pose(3300,930);await p.waitForTimeout(6000);await prend();F.pop();await prend();await pose(4120,740);await p.waitForTimeout(900);await prend();
+await p.evaluate(()=>{partie.roul.biche.pris=0});
+await va('vallee');const n1=await p.evaluate(()=>[partie.serp.length,partie.lions.length]);await p.evaluate(()=>{partie.arme(1);for(const o of partie.lions)o.e=2;partie.coeur=9;partie.ouvre(partie.d3);partie.g.x=7600;partie.g.e=1;partie.g.c=-1e6;partie.h.body.reset(7250,960)});await p.waitForTimeout(300);await p.evaluate(()=>partie.chute_());await p.waitForTimeout(6000);await prend();await pose(7560,880);await p.waitForTimeout(900);await prend();
+console.log('goliath',JSON.stringify(await p.evaluate(()=>[partie.g.x|0,partie.h.x|0,partie.h.y|0])));
+const n={};for(const q of['peu','beaucoup']){await va('mer');await p.evaluate(q=>{__jeu('betes').nombre=q},q);await va('vallee');n[q]=await p.evaluate(()=>[partie.serp.length,partie.lions.length])}await p.evaluate(()=>{__jeu('betes').nombre=''});console.log('animaux',n1,JSON.stringify(n));
+await va('temple');await p.evaluate(()=>{for(const o of partie.tnb)o.v=0;for(const d of[partie.d1,partie.d2,partie.d3])d&&partie.ouvre(d);partie.h.body.reset(7100,580);partie.bossUltime()});await p.waitForFunction(()=>/Écoute/.test(partie.bossU.t.text));await p.waitForTimeout(1500);await prend();await p.waitForFunction(()=>/Frappe/.test(partie.bossU.t.text));await p.waitForTimeout(700);await prend();
+await p.evaluate(()=>{const b=partie.bossG;partie.bossTouche({v:__jeu('V').berger})});const T=[];for(let i=0;i<40;i++){const t=await p.evaluate(()=>partie.bossU.t.text);if(T.at(-1)!==t)T.push(t);if(/Écoute/.test(t))break;await p.waitForTimeout(500)}console.log('boss',JSON.stringify(T));
+await p.evaluate(()=>partie.bossU=0);await p.click('#pause');await p.waitForTimeout(900);const G=[];for(const k of['ArrowRight','ArrowDown','ArrowDown']){await p.keyboard.press(k);G.push(await p.evaluate(()=>document.activeElement?.textContent.slice(0,30)))}console.log('pause',JSON.stringify(G));await p.evaluate(()=>document.querySelector('#carte [data-force]')?.scrollIntoView({block:'center'}));const f='/tmp/w/w120_6.jpg';await p.screenshot({path:f,type:'jpeg',quality:88});F.push(f);
+execFileSync('python3',['-c',`import sys
+from PIL import Image
+F=[Image.open(f) for f in sys.argv[1:]];w,h=F[0].size;W=Image.new('RGB',(w*2,h*4))
+for i,f in enumerate(F):W.paste(f,(w*(i%2),h*(i//2)))
+W.save('/tmp/w/w120.jpg',quality=85)`,...F]);await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})
