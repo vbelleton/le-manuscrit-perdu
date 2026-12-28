@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.23.1 (28 décembre 2026)
+
+- Multiplication des pains : l'enfant en jaune court vraiment, saute les marches et le trou, et n'apparaît plus d'un coup derrière le héros (ticket 112).
+
 ## 2.23.0 (28 décembre 2026)
 
 - Les mots des parchemins et les réponses de l'introduction changent de place à chaque partie (demande 98).
