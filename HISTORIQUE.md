@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 2.28.2 (29 décembre 2026)
+
+- Tourner le téléphone pendant la partie recadre bien le jeu (demande 154).
+- Une fois le jeu installé, les boutons de plein écran et leurs explications n'apparaissent plus (demande 154).
+- Nouvelle icône pour l'écran d'accueil du téléphone (demande 151).
+
 ## 2.28.1 (28 décembre 2026)
 
 - Dans le bus, l'image ne bouge plus pendant que la phrase s'écrit, et les réponses restent accessibles sur un petit écran (demande 150).
