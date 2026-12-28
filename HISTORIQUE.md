@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.20.3 (28 décembre 2026)
+
+- Rejouer un ancien niveau ne fait plus perdre l'endroit où l'on en était : « Reprendre » y ramène toujours (ticket 20).
+- Les pouvoirs obtenus sont gardés partout, y compris le bouclier à Jérusalem et le courage dans la grotte (ticket 42, demande 74).
+
 ## 2.20.2 (28 décembre 2026)
 
 - En facile, un mot déjà placé reste ouvert, et la question aussi, même si on s'éloigne avant la fin (tickets 38 et 44, demande 73).
