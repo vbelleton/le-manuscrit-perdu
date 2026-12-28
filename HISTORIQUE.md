@@ -1,5 +1,18 @@
 # Historique des versions
 
+## 2.21.0 (28 décembre 2026)
+
+- Plantages : une erreur dans le calcul d'une image figeait le jeu pour de bon ; elle est maintenant notée et la partie continue (ticket 76).
+- La mémoire de la carte graphique se remplissait à chaque niveau (cartes des ombres, formes, images) : tout est rendu en changeant de lieu.
+- Si la carte graphique lâche le dessin, la partie est gardée et la page se recharge.
+- Manette : son état et l'autorisation sont sur la page titre et dans Pause, plus rien n'est demandé en pleine partie ; une coupure de moins de trois secondes n'ouvre plus la pause (ticket 77, demande 85).
+- Musique : plus de réserve pour passer les moments où l'ordinateur est occupé.
+- Prières en langues tirées d'un vrai enregistrement, dans la voix du héros ou de l'héroïne.
+- Le texte des phrases dites à voix haute ne s'affiche plus ; il revient si le son est coupé (ticket 87, demande 89).
+- Les consignes restent en haut et passent sous la leçon des touches (tickets 78 et 86, demandes 83 et 88).
+- Les réponses des deux énigmes de Jérusalem changent de place (ticket 80, demande 84).
+- Réglages : les touches ont la même apparence que le reste (ticket 79, demande 82) ; petite vibration quand on gagne (ticket 48, demande 81).
+
 ## 2.20.4 (28 décembre 2026)
 
 - Régler le volume de la musique dans la pause ne fait plus qu'un court aperçu, puis le silence revient (ticket 21, demande 75).
