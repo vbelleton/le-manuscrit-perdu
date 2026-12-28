@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.25.0 (28 décembre 2026)
+
+- Nouveau niveau à part, « Apprendre les rouleaux » : le sceau, le milieu, les mots dans l'ordre, le mot trouvé qui reste ouvert, le rouleau qui se referme sans son sceau. Ni étoiles, ni sauvegarde, ni blessure. On y entre par l'accueil ou par « Niveaux » (ticket 117).
+- Les longues phrases s'affichent en deux fois, et la leçon du début s'efface pendant une phrase (ticket 132).
+
 ## 2.24.0 (28 décembre 2026)
 
 - Course un peu plus rapide, avec et sans le Souffle (demande 125, ticket 120).
