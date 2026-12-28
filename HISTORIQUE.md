@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.20.4 (28 décembre 2026)
+
+- Régler le volume de la musique dans la pause ne fait plus qu'un court aperçu, puis le silence revient (ticket 21, demande 75).
+- Si la musique reste coincée, elle repart seule ; un journal garde ce qui s'est passé, sur l'appareil seulement (ticket 18).
+
 ## 2.20.3 (28 décembre 2026)
 
 - Rejouer un ancien niveau ne fait plus perdre l'endroit où l'on en était : « Reprendre » y ramène toujours (ticket 20).
