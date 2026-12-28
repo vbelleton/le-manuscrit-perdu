@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 2.27.0 (28 décembre 2026)
+
+- Le jeu s'ouvre bien plus vite : la page ne contient plus que les voix du début, et les autres se chargent pendant l'accueil (5,4 Mo avant de jouer au lieu de 14,5). Une voix demandée trop tôt attend son fichier ; s'il manque, le texte s'affiche.
+- Une petite bulle animée montre quel camarade parle.
+- Nouveau réglage « Sous-titres », éteint au départ : il affiche le texte des phrases dites à voix haute.
+
 ## 2.26.0 (28 décembre 2026)
 
 - Apprendre à jouer fait partie de l'introduction : le héros s'endort, et son rêve est un vrai niveau. On y court, saute, se baisse, attrape des étoiles, allume une lampe, franchit un trou, écarte un serpent, libère la lumière de la sphère et ouvre les rouleaux. La première fois, on ne peut pas le sauter ; ensuite, il se rejoue depuis « Niveaux » (ticket 117).
