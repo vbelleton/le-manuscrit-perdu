@@ -1,5 +1,17 @@
 # Historique des versions
 
+## 2.23.0 (28 décembre 2026)
+
+- Les mots des parchemins et les réponses de l'introduction changent de place à chaque partie (demande 98).
+- La femme à la banderole et deux autres phrases parlent de parchemins, plus de pierres ; la voix est refaite (demande 99).
+- Le rouleau scellé ne se rouvre plus en boucle : il faut s'éloigner puis revenir (ticket 100, demande 102).
+- « Bravo » s'affiche et se dit à l'atterrissage, avant le verset (ticket 101, demande 103).
+- Les gueules lance-flèches de la grotte sont solides ; celle du bas est remontée pour laisser passer le héros (ticket 104, demande 105).
+- Un verset ou une prière lancés vont jusqu'au bout, même si une fenêtre se ferme ou si la lumière part (ticket 106, demande 107).
+- Le parchemin brisé de la grotte et le duel du Temple ne s'ouvrent plus en l'air (tickets 108 et 109).
+- Niveau 2 : rebords qui s'effritent plus espacés et plus étroits, sauf en facile (demande 110).
+- Étoile oubliée : si l'on choisit de la chercher, une flèche au bord de l'écran indique la direction (ticket 111).
+
 ## 2.22.1 (28 décembre 2026)
 
 - Les prières en langues ont maintenant la même voix que les répliques du héros et de l'héroïne.
