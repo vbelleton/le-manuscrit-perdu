@@ -1,0 +1,5 @@
+// ticket 114 : les deux explications des sept cors s'affichent, chacune à son moment
+require('./pilote')('jericho',2,async g=>{const q=()=>g.js(`__jeu('[ligne.vu,...ligne.q].filter(Boolean).map(e=>e.t.slice(0,60)).join(" / ")')`),vide=()=>g.js(`__jeu('ligne.vide();0')`);
+await g.js(`(()=>{for(let i=0;i<30;i++)pas({});for(const o of partie.co){partie.h.body.reset(o.x,o.y);pas({})}})()`);console.log('cors',await g.js('partie.cors'),'| tout de suite :',await q());await vide();await g.dodo(1800);await g.js('for(let i=0;i<220;i++)pas0()');console.log('après :',await q());
+await g.dodo(1200);await g.p.screenshot({path:'/tmp/w/t114a.jpg',type:'jpeg'});await vide();
+await g.js(`(()=>{const p=partie,k=Object.getOwnPropertyNames(Object.getPrototypeOf(p)).find(k=>/Le passage est ouvert/.test(p[k]+'')&&k!=='constructor');window.k_=k;p[k]()})()`);await g.js('for(let i=0;i<500;i++)pas0()');console.log(await g.js('k_'),'| muraille :',await q());await g.dodo(8500);await g.p.screenshot({path:'/tmp/w/t114b.jpg',type:'jpeg'})})

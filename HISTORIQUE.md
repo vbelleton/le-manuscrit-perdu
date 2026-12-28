@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.23.2 (28 décembre 2026)
+
+- Jéricho : deux phrases expliquent pourquoi il y a sept cors (ticket 114).
+
 ## 2.23.1 (28 décembre 2026)
 
 - Multiplication des pains : l'enfant en jaune court vraiment, saute les marches et le trou, et n'apparaît plus d'un coup derrière le héros (ticket 112).
