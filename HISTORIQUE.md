@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 2.28.0 (28 décembre 2026)
+
+- L'accueil s'ouvre en quelques secondes : la page ne pèse plus que 0,35 Mo. Le héros et l'héroïne, les voix de l'introduction, la classe, les autres personnages puis les autres voix arrivent ensuite, dans l'ordre où l'on en a besoin.
+- Un parchemin se déroule pendant le chargement, avec le pourcentage. Il revient seulement si l'on va plus vite que la connexion.
+- L'accueil montre d'abord Jérusalem peinte, puis la vraie scène dès qu'elle est prête.
+
 ## 2.27.0 (28 décembre 2026)
 
 - Le jeu s'ouvre bien plus vite : la page ne contient plus que les voix du début, et les autres se chargent pendant l'accueil (5,4 Mo avant de jouer au lieu de 14,5). Une voix demandée trop tôt attend son fichier ; s'il manque, le texte s'affiche.

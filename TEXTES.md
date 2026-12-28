@@ -1,10 +1,11 @@
-# Tous les textes du jeu (version 2.27.0)
+# Tous les textes du jeu (version 2.28.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
 ## Écran titre et boutons
 
 - `21e63` Pour jouer, active JavaScript dans les réglages de ton navigateur, puis recharge cette page.
+- `a241f` Le manuscrit se déroule…
 - `59aec` Libère ta lumière
 - `c8b4e` Passer l’intro
 - `8544c` Ta classe visite Jérusalem. Tu devais juste suivre le groupe.
@@ -409,14 +410,11 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 - `5f339` Non… Pas cette Parole !
 - `538e6` Ses mensonges sont démasqués. Prie, et la lumière le chassera.
 
-## Versets dits à voix haute
-
-- `44b20` Ta parole est une lampe à mes pieds, / Et une lumière sur mon sentier.
-- `634eb` Il rend mes pieds semblables à ceux des biches, / Et il me place sur mes lieux élevés.
-- `32376` L’Éternel est ma lumière et mon salut : / De qui aurais-je crainte ? / L’Éternel est le soutien de ma vie : / De qui aurais-je peur ?
-
 ## Divers
 
+- `e2d0c` Hors ligne : le jeu continue sans connexion.
+- `34b46` Connexion retrouvée.
+- `e172c` Touche « Partager », puis « Sur l’écran d’accueil ». Le jeu marchera ensuite sans connexion.
 - `21b5d` Nos pieds s’arrêtent / Dans tes portes, Jérusalem !
 - `cf452` La pierre qu’ont rejetée ceux qui bâtissaient / Est devenue la principale de l’angle.
 - `0a0dd` Il ne permettra point / que ton pied chancelle.
@@ -473,6 +471,12 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 - `aed97` Tout reprendre au début ? Appuie encore
 - `9710f` Gauche et droite : activé
 - `16369` Scènes vues
+
+## Versets dits à voix haute
+
+- `44b20` Ta parole est une lampe à mes pieds, / Et une lumière sur mon sentier.
+- `634eb` Il rend mes pieds semblables à ceux des biches, / Et il me place sur mes lieux élevés.
+- `32376` L’Éternel est ma lumière et mon salut : / De qui aurais-je crainte ? / L’Éternel est le soutien de ma vie : / De qui aurais-je peur ?
 
 ## Écrits à lire dans les niveaux
 
