@@ -35,4 +35,7 @@ grep -q 'rel="manifest"' dist/index.html
 cp psaumes.json manifest.json icone.png VERSION HISTORIQUE.md .nojekyll dist/
 cp peints/*.webp dist/peints/
 cp ps/*.mp3 dist/ps/
+# Jeu hors ligne : le service worker à la racine, et la liste des fichiers à garder quand le jeu est installé.
+cp construction/sw.js dist/
+(cd dist && ls peints/*.webp ps/*.mp3 | sed 's/.*/"&"/' | paste -sd, | sed 's/.*/[&]/' > fichiers.json)
 echo "Construit : version $(cat VERSION), $(wc -c < dist/index.html) octets"

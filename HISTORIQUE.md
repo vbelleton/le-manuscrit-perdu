@@ -1,5 +1,18 @@
 # Historique des versions
 
+## 2.20.0 (28 décembre 2026)
+
+- Écran titre et réglages : boutons rangés en grille régulière (demande 70).
+- Le jeu marche sans connexion après une première visite, et peut s'installer depuis les réglages (demande 62). Une fois installé, il garde aussi tous les décors et tous les psaumes.
+- Serpents : ils se dressent, sifflent, puis tentent de mordre. Les lions se tournent vers le héros quand il approche (ticket 61, demande 63).
+- Goliath parle quand il voit David ; le combat commence ensuite (demande 63).
+- Grotte : le sceau est sur le grand parchemin, et les versets ne se touchent plus (demande 64).
+- Au doigt, un appui bref sur « bas » garde le héros baissé pendant qu'il avance (demande 65).
+- La mer se referme plus vite, sans creux, avec un chrono de la traversée (demandes 67 et 68). En facile, la vitesse ne change pas.
+- S'il manque des étoiles, la question arrive dès la fin du niveau, avant le bilan (demande 69).
+- Les phrases s'affichent en haut, plus petites et un peu transparentes. Elles descendent si un verset du décor est déjà là (demande 71).
+- Corrigé : recommencer la vallée après avoir utilisé la fronde arrêtait le jeu.
+
 ## 2.19.2 (28 décembre 2026)
 
 - Le grand rouleau est toujours au milieu des mots, le sceau au centre, et ne couvre plus l'inscription à traduire (demande 60).
