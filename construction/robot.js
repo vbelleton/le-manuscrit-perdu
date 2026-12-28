@@ -10,7 +10,8 @@
                                 [--scenarios titre,intro,choix,parchemin]
                                 [--reglages '{"cle":"valeur"}'] [--pas 40]
 
-   Aucune donnée n'est envoyée : les requêtes hors machine locale sont bloquées.
+   Aucune donnée n'est envoyée : seuls Phaser, Three.js et les polices sont téléchargés,
+   toute autre requête hors machine locale est bloquée.
    Les mots des parchemins sont mélangés : le robot cherche le mot, pas sa place.
    « Continuer » pendant qu'une voix parle demande un second appui : le robot
    appuie, attend, puis appuie à nouveau si l'étape n'a pas avancé. */
@@ -247,7 +248,9 @@ async function main() {
       // Aucune donnée envoyée : tout ce qui n'est pas local est bloqué.
       await page.route('**/*', route => {
         const u = route.request().url();
-        if (/^(https?:\/\/(127\.0\.0\.1|localhost)|data:|blob:)/.test(u)) route.continue();
+        // seules exceptions : les bibliothèques et les polices que la page charge elle-même
+        if (/^(https?:\/\/(127\.0\.0\.1|localhost)[:/]|data:|blob:)/.test(u)) route.continue();
+        else if (route.request().method() === 'GET' && /^https:\/\/(cdn\.jsdelivr\.net\/npm\/(phaser|three)@|fonts\.(googleapis|gstatic)\.com\/)/.test(u)) route.continue();
         else route.abort();
       });
       await page.addInitScript(r => { for (const [k, v] of Object.entries(r)) localStorage[k] = v; }, reglages);
