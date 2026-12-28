@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.23.3 (28 décembre 2026)
+
+- Multiplication des pains : deux phrases expliquent les douze paniers et les distinguent des sept corbeilles de l'autre récit (ticket 113).
+
 ## 2.23.2 (28 décembre 2026)
 
 - Jéricho : deux phrases expliquent pourquoi il y a sept cors (ticket 114).
