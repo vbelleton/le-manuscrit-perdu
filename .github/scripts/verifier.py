@@ -11,6 +11,9 @@ import sys
 page = open('dist/index.html', encoding='utf-8').read()
 i = page.index('>', page.index('id="clips"')) + 1
 clips = json.loads(page[i:page.index('</script>', i)])
+# Les voix qui ne sont pas dans la page sont dans voix.json (alleger.js).
+if os.path.exists('dist/voix.json'):
+    clips.update(json.load(open('dist/voix.json', encoding='utf-8')))
 
 # egal.json : versions remises au même volume, rangées par empreinte de l'original.
 egal = json.load(open('construction/egal.json', encoding='utf-8'))
