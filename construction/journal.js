@@ -12,6 +12,54 @@ const journal=(()=>{const vide=()=>({id:Math.random().toString(36).slice(2,8),v:
   const N=niv(s.scene.key);if(!pan){N.t+=dt;const h=s.h.x,z=Math.floor(h/600);N.x=Math.max(N.x,h|0);N.a=h|0;N.z[z]=(N.z[z]||0)+dt}
   if(s.coeur<co)N.pa+=co-s.coeur;co=s.coeur??co;if(jeuPts.err>er)N.er+=jeuPts.err-er;er=jeuPts.err;if(manette.on)J.pad=1;if(++n%20===0)garde()},250);
  addEventListener('pagehide',garde);
+ // Mode test optionnel : active seulement avec ?test=1, #test=1 ou localStorage.testPoum=1.
+ // Aucun état, puissance ou surprise n'est ajouté au jeu normal ; aucun texte ni audio n'est modifié.
+ const testActif=new URLSearchParams(location.search).get('test')==='1'||location.hash.includes('test=1')||(()=>{try{return localStorage.testPoum==='1'}catch{return false}})();
+ let journalTest=null;
+ if(testActif){
+  const evenements=[],debut=performance.now();
+  let derniereScene='',panOuvert=false,carteVisible=false,parlerVisible=false,etoiles=0,sceaux='',voixActive=false,voixWrap=false,musiqueWrap=false;
+  const contexte=()=>{const s=window.partie,h=s?.h;return{niveau:s?.scene?.key||derniereScene||null,position:h?.x!=null&&h?.y!=null?{x:Math.round(h.x),y:Math.round(h.y)}:null}};
+  const ajoute=(type,detail={})=>evenements.push({temps:Date.now(),ms:Math.round(performance.now()-debut),type,niveau:contexte().niveau,position:contexte().position,...detail});
+  const instrumenter=()=>{try{
+   if(!voixWrap&&typeof voix==='object'&&typeof voix.lit==='function'&&typeof voix.coupe==='function'){
+    voixWrap=true;const lit=voix.lit.bind(voix),coupe=voix.coupe.bind(voix);
+    voix.lit=function(...a){voixActive=true;ajoute('voice_started');return lit(...a)};
+    voix.coupe=function(...a){if(voixActive){voixActive=false;ajoute('voice_cut',{raison:'coupe'})}return coupe(...a)};
+   }
+   if(!musiqueWrap&&typeof musique==='object'&&typeof musique.arrete==='function'&&typeof musique.joue==='function'){
+    musiqueWrap=true;const arrete=musique.arrete.bind(musique),joue=musique.joue.bind(musique);
+    musique.arrete=function(...a){ajoute('music_cut');return arrete(...a)};
+    musique.joue=function(...a){ajoute('music_started');return joue(...a)};
+   }
+  }catch{}};
+  const observateur=()=>{const s=window.partie;if(!s)return;
+   const scene=s.scene?.key||'';if(scene!==derniereScene){ajoute('level_started',{niveau:scene});derniereScene=scene}
+   if(s.fini&&ajoute._fini!==scene){ajoute._fini=scene;ajoute('level_finished')}
+   const pan=!$('pan')?.hidden,carte=!$('carte')?.hidden&&!!document.querySelector('#carte [data-rep]:not([disabled])'),parler=!$('libere')?.hidden;
+   if(pan!==panOuvert){panOuvert=pan;ajoute(pan?'parchment_opened':'parchment_closed')}
+   if(carte!==carteVisible){carteVisible=carte;ajoute(carte?'quiz_question_shown':'quiz_question_hidden')}
+   if(parler!==parlerVisible){parlerVisible=parler;ajoute(parler?'talk_prompt_shown':'talk_prompt_hidden')}
+   let n=0;const etoilesScene=(s.et||[]).filter(e=>e?.pris).length; if(etoilesScene!==etoiles){const pris=etoilesScene>etoiles;n=etoilesScene;etoiles=etoilesScene;if(pris)ajoute('star_collected',{nombre:etoilesScene})}
+   const sceauxOuverts=(s.children?.list||[]).filter(o=>o.g?.ouvert).map(o=>o.g.ouvert+':'+Math.round(o.x||0)).sort().join('|');
+   if(sceauxOuverts!==sceaux){if(sceaux&&sceauxOuverts.split('|').length>s.split('|').length)ajoute('seal_broken');sceaux=sceauxOuverts}
+   if(typeof voix==='object'&&voixActive&&!voix.on){voixActive=false;ajoute('voice_finished')}
+  };
+  instrumenter();document.addEventListener('click',e=>{const b=e.target?.closest?.('button');if(!b)return;
+   if(b.id==='jouer')ajoute('game_started');
+   if(b.textContent?.includes('Continuer'))ajoute('continue_pressed');
+   if(b.hasAttribute('data-mot'))ajoute('word_validated');
+   if(b.hasAttribute('data-rep'))ajoute('quiz_answered');
+   if(b.id==='rester'||b.id==='partir')ajoute('missing_star_option',{option:b.id});
+  },true);
+  setInterval(()=>{instrumenter();observateur()},250);
+  const texte=()=>['Journal des événements','',...evenements.map(e=>new Date(e.temps).toISOString()+' | '+e.type+' | niveau '+(e.niveau||'-')+(e.position?' | x '+e.position.x+' y '+e.position.y:''))].join('\n');
+  const telecharger=(format='json')=>{const donnees=format==='text'?texte():JSON.stringify({debut:new Date(debut).toISOString(),evenements},null,2),blob=new Blob([donnees],{type:format==='text'?'text/plain;charset=utf-8':'application/json;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='journal-evenements-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+(format==='text'?'txt':'json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+  journalTest={actif:true,evenements,ajoute,texte,json:()=>JSON.stringify({evenements},null,2),etat:()=>contexte(),telecharger};
+  window.__journalTest=journalTest;
+  addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&typeof e.key==='string'&&e.key.toLowerCase()==='j'){e.preventDefault();telecharger('json')}});
+  ajoute('test_mode_started');
+ }
  const etoiles=(val,dit,quoi)=>{const d=el('div',null,'noter'),l=[];d.setAttribute('role','radiogroup');d.setAttribute('aria-label',quoi);const maj=v=>l.forEach((b,i)=>{b.classList.toggle('oui',i<v);b.setAttribute('aria-checked',i+1===v)});for(let i=1;i<=5;i++){const b=el('button','★');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-label',i+' sur 5');b.onclick=()=>{maj(i);dit(i);son(440+i*90,.15,'sine',.08)};l.push(b);d.append(b)}maj(val||0);return d};
  const choix=(liste,val,dit)=>{const d=el('div',null,'choix'),l=liste.map(([k,t])=>{const b=el('button',t);b.type='button';b.setAttribute('aria-pressed',k===val);b.onclick=()=>{l.forEach(x=>x.setAttribute('aria-pressed',x===b));dit(k)};d.append(b);return b});return d};
  const leger=J=>{const o=JSON.parse(JSON.stringify(J));for(const k in o.niv){const q=o.niv[k];q.t=Math.round(q.t);for(const z in q.z){q.z[z]=Math.round(q.z[z]);if(q.z[z]<4)delete q.z[z]}}o.lu.s=Math.round(o.lu.s);return o};
