@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.25.0)
+# Tous les textes du jeu (version 2.26.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -48,6 +48,18 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 - `b1e65` C’est ici la
 - `e6b53` que l’Éternel a faite : / Qu’elle soit pour nous un sujet d’
 - `43e27` loue l’Éternel ! / Psaume 150.6
+- `0b104` Cours vers la droite.
+- `273ef` Saute par-dessus la marche.
+- `37c6e` Plus haut : reste appuyé en sautant.
+- `050ca` Attrape les étoiles en passant dessus. Certaines sont cachées dans les niveaux.
+- `e62d5` Baisse-toi et avance sous le rocher.
+- `46d67` Va jusqu’à la lampe.
+- `e1486` Lampe allumée ! Si tu tombes, tu repars d’ici.
+- `4d843` Saute par-dessus le trou.
+- `b1527` Un serpent ! Saute dessus, ou par-dessus.
+- `9bfa3` Ta sphère est pleine. Près d’un danger, libère sa lumière.
+- `44fa9` Continue !
+- `9883d` Bravo ! Chaque mot juste remplit la sphère. Avance.
 - `4c7a9` Avance jusqu’aux rouleaux scellés.
 - `d5a77` Reste au milieu, sans bouger : le sceau va céder.
 - `944ac` Un mot manque. Saute dessous pour le frapper.
@@ -61,8 +73,9 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 - `ee48e` Il s’est refermé, mais le sceau ne revient pas. Retourne au milieu.
 - `8fa01` À toi : frappe le bon mot.
 - `af351` Rejoins le manuscrit.
-- `167b0` Tu sais ouvrir un rouleau !
-- `78226` Au milieu, le sceau cède. Ensuite, les mots dans l’ordre.
+- `f271b` Tu es prête !
+- `5db0f` Tu es prêt !
+- `86b0f` Tu sais courir, sauter, te baisser et ouvrir un rouleau. Les commandes restent dans le menu Pause.
 
 ## Niveau : Jérusalem
 
@@ -293,6 +306,8 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 - `ca836` déjà à toi
 - `8a16e` « Ma nourriture est de faire la volonté de celui qui m’a envoyé. » (Jean 4.34)
 - `38e13` Ces parchemins sont scellés. Place-toi au milieu et reste un instant : la cire va céder.
+- `8c6f6` étoiles ici. Suis la flèche.
+- `71c5f` Il te manque une étoile ici. Suis la flèche.
 
 ## Le rêve de Jésus
 
@@ -1307,7 +1322,7 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 - `ccd38` Accès de test : tout est ouvert, comme dans l’atelier.
 - `931e0` Les lieux que tu as déjà visités.
 - `506f5` Niveau à découvrir
-- `f6c0b` S’entraîner avec les rouleaux
+- `b95a9` Réapprendre les commandes
 - `6f2ae` Remplir la sphère
 - `b32ba` Voir le film du rêve
 

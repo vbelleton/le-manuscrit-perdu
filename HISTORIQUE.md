@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 2.26.0 (28 décembre 2026)
+
+- Apprendre à jouer fait partie de l'introduction : le héros s'endort, et son rêve est un vrai niveau. On y court, saute, se baisse, attrape des étoiles, allume une lampe, franchit un trou, écarte un serpent, libère la lumière de la sphère et ouvre les rouleaux. La première fois, on ne peut pas le sauter ; ensuite, il se rejoue depuis « Niveaux » (ticket 117).
+- Les questions du bus reviennent à chaque nouvelle partie (ticket 147).
+- Pendant le jeu, la voix suit le personnage que l'on voit ; dans les scènes, elle reste celle du joueur (ticket 149).
+- Dans un niveau déjà fini, une flèche mène aux étoiles jamais ramassées (ticket 111).
+- Un robot essaie de prendre chaque étoile de chaque niveau ; celles du puits du palais bleu sont plus faciles à attraper (ticket 148).
+- TEXTES.md : la liste de tous les textes du jeu, refaite à chaque version.
+
 ## 2.25.0 (28 décembre 2026)
 
 - Nouveau niveau à part, « Apprendre les rouleaux » : le sceau, le milieu, les mots dans l'ordre, le mot trouvé qui reste ouvert, le rouleau qui se referme sans son sceau. Ni étoiles, ni sauvegarde, ni blessure. On y entre par l'accueil ou par « Niveaux » (ticket 117).
