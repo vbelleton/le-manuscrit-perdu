@@ -12,9 +12,12 @@ r("for(const o of this.serp){if(o.x<o.a)o.s=1;if(o.x>o.b)o.s=-1;o.body.setVeloci
 r("if(o.ch>T_){if(Math.abs(D)>30)o.s=vers;if(o.x<o.a+4&&o.s<0||o.x>o.b-4&&o.s>0)o.ch=0}o.body.setVelocityX(o.s*(o.ch>T_?",
 "if(o.ch>T_){if(Math.abs(D)>30)o.s=vers;if(o.x<o.a+4&&o.s<0||o.x>o.b-4&&o.s>0)o.ch=0}else if(pr&&A>90)o.s=vers;o.body.setVelocityX(o.s*(o.ch>T_?")
 # ---- Goliath, petite scène d'arrivée (précision de Jonathan) : quand il voit David, il se tourne vers lui, fait un geste de menace et lui parle (sa réplique et sa voix existantes, qui:'geant', en priorité, aucun nouveau clip) ; pendant la réplique il n'attaque pas et ne blesse pas (état e=3, le contact et les pierres ne comptent qu'en e=1), le joueur reste libre de bouger et peut écourter la scène en s'approchant franchement ; après la réplique, le combat commence. Une seule fois, et à la chute on coupe sa phrase si elle joue encore : il ne parle pas vaincu.
-r("if(g.e===0){if(h.x>6130&&h.y>800){g.e=1;g.c=-3800;this.cameras.main.shake(400,.005);dit('« Suis-je un chien, pour que tu viennes à moi avec des bâtons ? »',5200,'geant')}return}if(g.e!==1)return;",
-"""if(g.e===0){if(h.x>6130&&h.y>800){g.e=3;g.c=0;g.setFlipX(h.x<g.x);g.body.setVelocityX(0);this.cameras.main.shake(400,.005);son(58,1.1,'sawtooth',.13,.6);this.tweens.add({targets:g,scaleX:1.06,scaleY:1.06,duration:280,yoyo:true,repeat:1});voix.coupe();ligne.vide();dit('« Suis-je un chien, pour que tu viennes à moi avec des bâtons ? »',5200,'geant')}return}
-  if(g.e===3){g.setFlipX(h.x<g.x);g.body.setVelocityX(0);g.c+=dt;if(g.c>=5200||(g.c>900&&Math.abs(h.x-g.x)<230)){g.e=1;g.c=0;g.setScale(1);dit('Le combat commence !',2200)}return}
-  if(g.e!==1)return;""")
+r("g.e=1;g.c=-3800;",
+"g.e=3;g.c=0;g.setFlipX(h.x<g.x);g.body.setVelocityX(0);son(58,1.1,'sawtooth',.13,.6);this.tweens.add({targets:g,scaleX:1.06,scaleY:1.06,duration:280,yoyo:true,repeat:1});")
+r("dit('« Suis-je un chien, pour que tu viennes à moi avec des bâtons ? »',5200,'geant')",
+"voix.coupe();ligne.vide();dit('« Suis-je un chien, pour que tu viennes à moi avec des bâtons ? »',5200,'geant')")
+r("if(g.e!==1)return;g.c+=dt;",
+"""if(g.e===3){g.setFlipX(h.x<g.x);g.body.setVelocityX(0);g.c+=dt;if(g.c>=5200||(g.c>900&&Math.abs(h.x-g.x)<230)){g.e=1;g.c=0;g.setScale(1);dit('Le combat commence !',2200)}return}
+  if(g.e!==1)return;g.c+=dt;""")
 r("chute_(){const g=this.g;g.e=2;",
 "chute_(){const g=this.g;if(ligne.vu?.qui==='geant'){voix.coupe();ligne.vide()}g.e=2;")
