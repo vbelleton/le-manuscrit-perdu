@@ -2,7 +2,8 @@
 // Fichiers du jeu : le réseau d'abord (en ligne, toujours la dernière version), la copie gardée sinon.
 // Moteurs et polices : la copie gardée d'abord, leurs adresses portent leur version.
 const CACHE = 'manuscrit-perdu-v1';
-const JEU = ['./', 'manifest.json', 'icone.png', 'psaumes.json', 'voix.json', 'VERSION', 'fichiers.json'];
+const JEU = ['./', 'manifest.json', 'icone.png', 'psaumes.json', 'voix-debut.json', 'voix.json', 'VERSION', 'fichiers.json',
+  ...'base,ami,ange,anne,asaph,daniel,david,eleve,fille,garcon,geant,heroine,heros,malade0,malade1,moise,prof,ruth,salomon'.split(',').map(n => 'persos/' + n + '.json')];
 const CDN = 'https://cdn.jsdelivr.net/npm/';
 const MOTEURS = [CDN + 'phaser@4.3.0/dist/phaser.min.js', CDN + 'three@0.187.0/build/three.module.js', CDN + 'three@0.187.0/build/three.core.js'];
 const POLICES = 'https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Lalezar&family=Rubik:wght@400;500;700&family=GFS+Didot&family=Cinzel:wght@700&family=Noto+Sans+Syriac:wght@700&display=swap';

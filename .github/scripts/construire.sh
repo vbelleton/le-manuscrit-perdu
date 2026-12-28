@@ -32,12 +32,12 @@ rm -rf dist; mkdir -p dist/peints dist/ps
 cp "$W/jeu/index.html" dist/
 sed -i 's#<meta name="theme-color"#<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icone.png"><meta name="apple-mobile-web-app-title" content="Manuscrit perdu">&#' dist/index.html
 grep -q 'rel="manifest"' dist/index.html
-# La page s'ouvre avec les voix du début ; toutes les autres sont dans voix.json, chargé pendant l'accueil.
+# La page s'ouvre seule ; personnages (persos/) et voix (voix-debut.json, voix.json) arrivent ensuite.
 node construction/alleger.js dist/index.html dist/voix.json
 cp psaumes.json manifest.json icone.png VERSION HISTORIQUE.md .nojekyll dist/
 cp peints/*.webp dist/peints/
 cp ps/*.mp3 dist/ps/
 # Jeu hors ligne : le service worker à la racine, et la liste des fichiers à garder quand le jeu est installé.
 cp construction/sw.js dist/
-(cd dist && ls voix.json peints/*.webp ps/*.mp3 | sed 's/.*/"&"/' | paste -sd, | sed 's/.*/[&]/' > fichiers.json)
+(cd dist && ls voix-debut.json voix.json persos/*.json peints/*.webp ps/*.mp3 | sed 's/.*/"&"/' | paste -sd, | sed 's/.*/[&]/' > fichiers.json)
 echo "Construit : version $(cat VERSION), $(wc -c < dist/index.html) octets"
