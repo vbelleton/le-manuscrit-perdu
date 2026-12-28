@@ -4,7 +4,7 @@ s=open('/tmp/w/jeu9.html').read()
 def r(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:100]);s=s.replace(a,b)
-# ---- sauvegarde Ã  tÃ©lÃ©charger, Ã  recharger sur un autre ordinateur
+# ---- sauvegarde à télécharger, à recharger sur un autre ordinateur
 r("const garde_=o=>{const{n,et,err,chasse,ca,fa,pc,ep,t0}=jeuPts;try{localStorage.manuscrit1=JSON.stringify({...o,n,et,err,chasse,ca,fa,pc,ep,t:Date.now()-t0})}catch{}};",open('/tmp/w/sauve.js').read())
 r("d.append(r);c.append(d,reglages())","d.append(r);c.append(d,copie.boutons(),reglages())")
 r("const f=el('button','Fermer','go');f.onclick=()=>fermer();c.append(f)})};","const f=el('button','Fermer','go');f.onclick=()=>fermer();c.append(copie.boutons(1),f)})};")

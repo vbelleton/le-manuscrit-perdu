@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.28.1 (28 décembre 2026)
+
+- Dans le bus, l'image ne bouge plus pendant que la phrase s'écrit, et les réponses restent accessibles sur un petit écran (demande 150).
+- Sur téléphone, les phrases repliées restent en haut et ne cachent plus l'endroit où l'on saute (demande 150).
+
 ## 2.28.0 (28 décembre 2026)
 
 - L'accueil s'ouvre en quelques secondes : la page ne pèse plus que 0,35 Mo. Le héros et l'héroïne, les voix de l'introduction, la classe, les autres personnages puis les autres voix arrivent ensuite, dans l'ordre où l'on en a besoin.
