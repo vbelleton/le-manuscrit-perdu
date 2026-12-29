@@ -1,0 +1,22 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Essai du pouce</title>
+<style>html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#211a3a;color:#fff4dc;font:17px/1.45 system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#t{position:fixed;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top))}h1{font-size:22px;margin:0 0 6px}p{margin:0}#r{margin-top:10px;font-size:15px;white-space:pre-line}#r b{color:#ff8f7a}
+.z{position:fixed;box-sizing:border-box;padding:0;width:clamp(66px,20vw,92px);height:clamp(66px,20vw,92px);border-radius:50%;background:#6d5bd0;border:3px solid #ffd34d;color:#fff;font:700 20px system-ui;display:grid;place-items:center;touch-action:none}.z.tenu{background:#2f8f5b}
+.bas{left:max(14px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom))}.milieu{left:calc(50% - 40px);top:58%}.haut{left:52px;bottom:calc(110px + env(safe-area-inset-bottom))}</style>
+<div id="t"><h1 id="c"></h1><p id="s"></p><div id="r"></div></div>
+<script>
+// Page d'essai : pose le pouce sur le rond, 5 secondes, huit fois. Rien n'est envoyé.
+const Z=[['A','au milieu','milieu','div',1],['B','en bas à gauche, comme dans le jeu','bas','button',1],['C','en bas à gauche, sans blocage','bas','div',0],['D','plus haut et loin du bord','haut','button',1]],
+ $=i=>document.getElementById(i),R=Z.map(()=>[]);let n=0,el,debut=0,id=null,duree=5,pos='';
+const texte=()=>{$('r').replaceChildren(...Z.flatMap((z,i)=>R[i].length?['\n'+z[0]+' ('+z[1]+') : ',...R[i].flatMap((x,j)=>[j?' ; ':'',x.ok?'tenu':Object.assign(document.createElement('b'),{textContent:x.t})])]:[]))};
+const suite=()=>{el?.remove();id=null;texte();if(n>=8){$('c').textContent='C’est fini, merci !';$('s').textContent='Fais une capture d’écran de cette page et envoie-la. '+innerWidth+' × '+innerHeight+(/Version\/([\d.]+)/.exec(navigator.userAgent)?', Safari '+RegExp.$1:'');return}
+ const z=Z[n%4];$('c').textContent='Essai '+(n+1)+' sur 8';$('s').textContent='Pose le pouce sur le rond et ne le lève pas avant qu’il disparaisse.';
+ el=document.createElement(z[3]);el.className='z '+z[2];el.textContent=z[0];document.body.append(el);
+ el.addEventListener('touchstart',e=>{if(z[4])e.preventDefault();if(id!==null)return;const t=e.changedTouches[0];id=t.identifier;debut=performance.now();pos='x'+Math.round(t.clientX)+' y'+Math.round(innerHeight-t.clientY)+' r'+Math.round(t.radiusX||0);el.classList.add('tenu')},{passive:false});
+ el.addEventListener('touchmove',e=>{if(z[4]&&e.cancelable)e.preventDefault()},{passive:false});
+ const fin=(e,coupe)=>{if(id===null||![...e.changedTouches].some(t=>t.identifier===id))return;const d=(performance.now()-debut)/1000;id=null;el.classList.remove('tenu');
+  if(!coupe){$('s').textContent='Levé trop tôt : recommence sur le même rond.';return}R[n%4].push({t:'COUPÉ à '+d.toFixed(1)+' s ('+pos+')'});n++;suite()};
+ el.addEventListener('touchend',e=>fin(e,0));el.addEventListener('touchcancel',e=>fin(e,1))};
+setInterval(()=>{if(id===null)return;const d=(performance.now()-debut)/1000;el.textContent=Math.ceil(duree-d);if(d>=duree){R[n%4].push({ok:1});n++;suite()}},50);
+document.addEventListener('contextmenu',e=>e.preventDefault());suite();
+</script></html>
