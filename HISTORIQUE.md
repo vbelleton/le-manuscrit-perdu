@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.31.0 (29 décembre 2026)
+
+- Le héros et l'héroïne ont de nouveaux modèles 3D, plus propres de face, de profil et de dos : bords nets entre les vêtements et la peau, vraie oreille, nez naturel, tresse en volume. Formes faites avec TRELLIS (Microsoft, licence MIT) d'après nos dessins. Les cinématiques gardent leurs dessins peints.
+
 ## 2.30.1 (29 décembre 2026)
 
 - Cinématiques : dans une fenêtre très large, les bords n'affichent plus un reflet du décor qui glisse ; l'image reste immobile dans toutes les scènes.
