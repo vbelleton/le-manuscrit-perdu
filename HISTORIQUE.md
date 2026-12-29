@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.31.3 (29 décembre 2026)
+
+- Sur iPhone et iPad : le héros ne s'arrête plus quand on garde longtemps le pouce sur une flèche. Le téléphone pouvait annuler l'appui sans que le doigt se soit levé ; le jeu suit maintenant les doigts réellement posés.
+
 ## 2.31.2 (29 décembre 2026)
 
 - Sur téléphone : un doigt resté posé sur une flèche fait encore avancer après une grande félicitation (il fallait le lever et le reposer). Un doigt levé est toujours pris en compte, même si le téléphone oublie de le signaler.
