@@ -54,7 +54,7 @@ h2,h3{scroll-margin-top:120px}
 <nav id="menu"></nav>
 <main id="contenu">
 <p>Tout ce qu’on voit dans le jeu, niveau par niveau. Clique sur un élément pour le faire tourner en 3D : c’est le vrai modèle du jeu, pas une photo. Le premier met quelques secondes à venir.</p>
-<p class="liens">Voir aussi : <a href="https://github.com/vbelleton/le-manuscrit-perdu/blob/main/TEXTES.md">tous les textes du jeu</a> et <a href="https://claude.ai/artifact/KqLJj2J8VPAS7nrQ9cDJst">les voix</a> (page privée).</p>
+<p class="liens">Voir aussi : <a href="textes.html">tous les textes du jeu</a> et <a href="textes.html?voix">les voix</a>.</p>
 </main>
 <section id="trois" hidden role="dialog" aria-label="Modèle en 3D"><div><b id="trois-nom"></b><button id="trois-bouge" type="button" aria-pressed="true">Arrêter le mouvement</button><button id="trois-ferme" type="button">Fermer</button></div></section>
 <script>
@@ -177,7 +177,7 @@ async function niveaux(){
   NIVEAUX.forEach(([k,titre,texte],i)=>{
     const h=el('h2',null,titre);h.id='niveau-'+k;main.append(h);
     const a=el('a',null,titre);a.href='#'+h.id;menu.append(a);
-    if(texte){const p=el('p','liens'),t=el('a',null,'Les textes de ce niveau');t.href='https://github.com/vbelleton/le-manuscrit-perdu/blob/main/TEXTES.md#'+ancre(texte);
+    if(texte){const p=el('p','liens'),t=el('a',null,'Les textes et les voix de ce niveau');t.href='textes.html#'+ancre(texte);
       const b=el('button',null,'Visiter le niveau en 3D');b.type='button';b.onclick=()=>montre3d({l:k,g:'niveau'},titre,b);p.append(b,'  ',t);main.append(p)}
     const J=L[i];
     const v=J.filter(o=>o.genre==='vue');

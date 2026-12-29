@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Textes et voix</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:0 16px 40px;background:#1b1530;color:#f3eefc;line-height:1.45}
+header{position:sticky;top:0;background:#1b1530;padding:12px 0 10px;z-index:5;border-bottom:1px solid #443a66}
+h1{font-size:20px;margin:0 0 8px}
+button,select,input{font:inherit;font-size:14px;border-radius:6px;padding:8px 12px}
+button{background:#6d4fb8;color:#fff;border:0;cursor:pointer}
+select,input[type=search]{background:#140f26;color:#f3eefc;border:1px solid #6d5a9c;min-width:0}
+.outils{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.outils input[type=search]{flex:1 1 160px}
+#stat{font-size:13px;margin-top:6px;opacity:.9}
+#sortie{width:100%;min-height:120px;margin-top:12px;display:none;box-sizing:border-box;background:#140f26;color:#f3eefc;border:1px solid #443a66;padding:6px;font:13px monospace}
+a{color:#ffd98a}
+nav{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin-top:8px}
+h2{font-size:18px;margin:28px 0 4px;border-bottom:1px solid #443a66;padding-bottom:4px;scroll-margin-top:190px}
+main{max-width:900px}
+.ligne{background:#2a2145;border-radius:8px;padding:8px 10px;margin:6px 0;display:grid;grid-template-columns:44px 1fr auto;gap:4px 10px;align-items:start}
+.ligne.revoir{outline:2px solid #e0a53a}
+.ligne p{margin:0;overflow-wrap:anywhere}
+.ligne small{opacity:.75}
+.ecoute{padding:0;width:44px;height:40px}
+.ligne label{font-size:13px;display:flex;gap:6px;align-items:center}
+.ligne textarea{grid-column:2/-1;box-sizing:border-box;width:100%;min-height:40px;background:#140f26;color:#f3eefc;border:1px solid #443a66;border-radius:4px;font:inherit;font-size:13px;padding:4px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<h1>Textes et voix</h1>
+<div class="outils">
+<select id="quoi" aria-label="Afficher"><option value="tout">Tous les textes</option><option value="voix">Seulement les voix</option><option value="revoir">Seulement « à revoir »</option></select>
+<select id="qui" aria-label="Qui parle"><option value="">Tout le monde</option></select>
+<input type="search" id="cherche" placeholder="Chercher un mot" aria-label="Chercher un mot">
+<button id="copier" type="button">Copier la liste « à revoir »</button>
+</div>
+<div id="stat" role="status">Chargement…</div>
+<textarea id="sortie" readonly aria-label="Liste à copier"></textarea>
+</header>
+<nav id="menu"></nav>
+<main>
+<p>Tout ce qui est écrit ou dit dans le jeu. Le bouton ▶ fait entendre la voix du jeu. Coche « à revoir », ajoute une note, puis copie la liste.</p>
+<p>Voir aussi : <a href="inventaire.html">les éléments graphiques, niveau par niveau</a>.</p>
+<div id="contenu"></div>
+</main>
+<script>
+// Page faite toute seule à partir de TEXTES.md et des voix du jeu : rien à mettre à jour ici.
+const KEY='textes167',$=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let etat={};try{etat=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{etat={}}
+const QUI={jesus:'Jésus',heros:'Le héros',heroine:'L’héroïne',eleve:'La camarade rousse',0:'Le professeur',2:'Un camarade',4:'Un pèlerin en classe',ruth:'Ruth',noemi:'Noémi',ange:'Un ange',ange2:'L’autre ange',mere:'La mère',pere:'Le père',malade:'Un malade',enfant:'L’enfant au panier',roi:'Le roi',geant:'Goliath',menteur:'Le mensonge',foulee:'Un enfant de la foule',foulef:'Une femme de la foule',fouleh:'Un homme de la foule',prieref:'Prière en langues de l’héroïne',priereg:'Prière en langues du héros',n:'La narration'};
+const NIV={'le rêve (tout apprendre)':'tuto','jérusalem':'jerusalem','le désert':'desert','la grotte':'grotte','la mer':'mer','la montagne':'ciel','béthesda':'bethesda','la colline (les pains)':'pains','le palais bleu (daniel)':'fosse','la vallée (david)':'vallee','jéricho':'jericho','le temple':'temple'};
+const cle=t=>t.replace(/<[^>]+>/g,' ').replace(/(\d+)\.(\d+)/g,'$1, verset $2').toLowerCase().replace(/[^a-zà-ÿœ0-9]+/g,' ').trim();
+const ancre=t=>t.toLowerCase().replace(/[^\p{L}\p{N} -]/gu,'').replace(/ /g,'-');
+const L=[],son=new Audio();let joue=null;
+const arrete=()=>{son.pause();if(joue)joue.textContent='▶';joue=null};son.onended=arrete;
+function ligne(o,ou){
+  const d=el('div','ligne'),st=etat[o.id]||{};
+  const b=el('button','ecoute','▶');b.type='button';b.hidden=true;b.setAttribute('aria-label','Écouter : '+o.t.slice(0,60));
+  b.onclick=()=>{const m=joue===b;arrete();if(m)return;joue=b;b.textContent='■';son.src='data:audio/mpeg;base64,'+o.mp3[o.i++%o.mp3.length];son.play().catch(()=>{if(joue===b)arrete()})};
+  const t=el('div'),p=el('p',null,o.t),q=el('small',null,'');t.append(q,p);
+  const lab=el('label'),c=el('input');c.type='checkbox';c.checked=!!st.r;lab.append(c,'à revoir');
+  const n=el('textarea');n.placeholder='Ce qu’il faut changer';n.setAttribute('aria-label','Ce qu’il faut changer');n.value=st.n||'';n.hidden=!st.r;
+  const sauve=()=>{if(c.checked||n.value)etat[o.id]={r:c.checked,n:n.value,t:o.t};else delete etat[o.id];try{localStorage.setItem(KEY,JSON.stringify(etat))}catch{}d.classList.toggle('revoir',c.checked);n.hidden=!c.checked;compte()};
+  c.onchange=()=>{sauve();if(c.checked)n.focus()};n.oninput=sauve;d.classList.toggle('revoir',c.checked);
+  d.append(el('span'),t,lab,n);d.firstChild.append(b);ou.append(d);
+  o.d=d;o.i=0;o.mp3=[];o.maj=()=>{b.hidden=!o.mp3.length;q.textContent=[o.code,o.q].filter(Boolean).join(' · ')};o.maj();L.push(o);
+}
+function partie(titre,niveau){
+  const s=el('section'),h=el('h2',null,titre);h.id=ancre(titre);s.append(h);
+  if(niveau){const p=el('p'),a=el('a',null,'Les images et les modèles 3D de ce niveau');a.href='inventaire.html#niveau-'+niveau;p.append(a);s.append(p)}
+  $('contenu').append(s);return s;
+}
+const compte=()=>{const v=L.filter(o=>o.mp3.length).length,r=Object.values(etat).filter(o=>o.r).length;$('stat').textContent=L.length+' textes, '+v+(v>1?' voix':' voix')+', '+r+' à revoir.'+(charge?' Les voix arrivent…':'')};
+let charge=1,touche=0;for(const n of['wheel','touchmove','keydown'])addEventListener(n,()=>{touche=1},{passive:true,once:true});
+function filtre(){
+  const q=$('quoi').value,w=$('qui').value,m=cle($('cherche').value);
+  for(const o of L)o.d.hidden=q==='voix'&&!o.mp3.length||q==='revoir'&&!etat[o.id]?.r||!!w&&!o.voix?.has(w)||!!m&&!cle(o.t).includes(m);
+  for(const s of document.querySelectorAll('section'))s.hidden=![...s.querySelectorAll('.ligne')].some(d=>!d.hidden);
+}
+for(const i of['quoi','qui'])$(i).onchange=filtre;$('cherche').oninput=filtre;
+$('copier').onclick=async()=>{
+  const R=L.filter(o=>etat[o.id]?.r).map(o=>'- '+(o.code?o.code+' ':'')+(o.q?'('+o.q+') ':'')+'« '+o.t+' »'+(etat[o.id].n?.trim()?' : '+etat[o.id].n.trim():''));
+  const t=R.length?'Textes et voix à revoir ('+R.length+') :\n'+R.join('\n'):'Aucun texte marqué à revoir.';
+  try{await navigator.clipboard.writeText(t);$('sortie').style.display='none';$('stat').textContent='Liste copiée.'}catch{$('sortie').value=t;$('sortie').style.display='block';$('sortie').select()}
+};
+(async()=>{
+  const lis=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r});
+  if(/voix/.test(location.search))$('quoi').value='voix';
+  try{
+    const md=await(await lis('../TEXTES.md')).text();let s=null;
+    for(const l of md.split('\n')){
+      if(l.startsWith('## ')){const t=l.slice(3).replace(/^Autres : .*/,'Autres textes');s=document.getElementById(ancre(t))?.parentNode||partie(t,NIV[t.toLowerCase().replace(/^niveau : /,'')]);continue}
+      const m=l.match(/^- `(\w+)` (?:\*\*(.+?)\*\* : )?(.*)$/);if(m&&s)ligne({id:m[1],code:m[1],q:m[2]||'',t:m[3]},s);
+    }
+  }catch(e){$('stat').textContent='Les textes ne se chargent pas. Recharge la page.';return}
+  const range=()=>{for(const h of document.querySelectorAll('h2'))if(!h.dansMenu){h.dansMenu=1;const a=el('a',null,h.textContent);a.href='#'+h.id;$('menu').append(a)}};range();compte();
+  const va=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h)document.getElementById(h)?.scrollIntoView()};va();
+  const par=new Map();for(const o of L){const k=cle(o.t);par.has(k)?par.get(k).push(o):par.set(k,[o])}
+  const pose=C=>{for(const c in C){const i=c.indexOf('|'),qui=i<0?'n':c.slice(0,i),k=i<0?c:c.slice(i+1);let O=/^priere/.test(qui)?null:par.get(k);
+    if(!O){const s=document.getElementById(ancre('Autres voix'))?.parentNode||partie('Autres voix');const o={id:'v-'+c,q:'',t:/^priere/.test(qui)?QUI[qui]+' '+k.replace(/\D/g,''):k[0].toUpperCase()+k.slice(1)};ligne(o,s);O=[o];if(!/^priere/.test(qui))par.set(k,O)}
+    for(const o of O){(o.voix||=new Set).add(qui);o.mp3.push(C[c]);o.q=[...o.voix].map(v=>QUI[v]||v).join(', ');o.maj()}}};
+  try{pose(await(await lis('../voix-debut.json')).json());pose((await(await lis('../persos/base.json')).json()).VOIX||{});compte();filtre();pose(await(await lis('../voix.json')).json())}catch(e){charge=0;compte();$('stat').textContent+=' Des voix n’ont pas pu se charger.';return}
+  charge=0;const V=new Set(L.flatMap(o=>[...o.voix||[]]));for(const v of V){const o=el('option',null,QUI[v]||v);o.value=v;$('qui').append(o)}
+  range();compte();filtre();if(!touche)va();
+})();
+</script>
+</body>
+</html>

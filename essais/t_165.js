@@ -1,0 +1,12 @@
+// jarres solides (demande 165) : dans chaque niveau, marcher contre chaque jarre arrête le héros et l'ouvre, et on passe par-dessus en sautant
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const W=+process.argv[2]||390,Hh=+process.argv[3]||760,b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},c=await b.newContext({viewport:{width:W,height:Hh},hasTouch:true,isMobile:true}),p=await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1;localStorage.combat=1});
+await p.goto('file:///tmp/w/jeu/vite.html');await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');await p.click('#jouer');await p.waitForTimeout(800);
+
+for(const l of process.argv.slice(4)){const va=async()=>{await p.evaluate(l=>{document.getElementById('pan').hidden=true;partie.scene.start(l)},l);await p.waitForTimeout(300);await p.waitForFunction(l=>partie.scene.key===l&&partie.h&&!partie.busy,l);await p.waitForTimeout(300);
+return p.evaluate(()=>{window.J_=partie.children.list.filter(o=>o.texture?.key==='jarre'&&o.body);return J_.length})};const n=await va();
+for(let i=0;i<n;i++)for(const saut of[0,1]){if(i||saut)await va();const r=await p.evaluate(async([i,saut])=>{const s=partie,h=s.h,j=J_[i],pan=document.getElementById('pan'),f=()=>new Promise(requestAnimationFrame);s.invu=1e12;s.serp=[];h.setPosition(j.x-(saut?110:75),j.y-6);h.body.reset(h.x,h.y);for(let k=0;k<25;k++)await f();const y0=h.y,x0=h.x;let mx=-1e4,hau=0;if(saut)h.body.setVelocityY(-620);
+for(let k=0;k<130&&!s.busy&&pan.hidden;k++){h.body.setVelocityX(saut?230:180);await f();mx=Math.max(mx,h.x-j.x);hau=Math.max(hau,y0-h.y);if(mx>60)break}for(let k=0;!saut&&k<240&&pan.hidden;k++)await f();return{jarre:j.x|0,saut,depart:x0-j.x|0,loin:mx|0,ouverte:!pan.hidden||!!j.pris,ennemis:s.busy}},[i,saut]);
+const bon=saut?r.loin>40||r.ouverte:r.ouverte&&r.loin<-20;console.log(bon?'ok ':'RATE',l,JSON.stringify(r))}}
+await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})

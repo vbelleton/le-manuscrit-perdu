@@ -41,5 +41,5 @@ cp ps/*.mp3 dist/ps/
 cp construction/sw.js dist/
 (cd dist && ls voix-debut.json voix.json persos/*.json peints/*.webp ps/*.mp3 | sed 's/.*/"&"/' | paste -sd, | sed 's/.*/[&]/' > fichiers.json)
 # Outils d'atelier (ticket 167) : ouverts à la main, jamais liés depuis le jeu ni gardés hors ligne.
-cp -r outils dist/ && mkdir -p dist/construction && cp -r construction/textures dist/construction/
+cp -r outils TEXTES.md dist/ && mkdir -p dist/construction && cp -r construction/textures dist/construction/
 echo "Construit : version $(cat VERSION), $(wc -c < dist/index.html) octets"
