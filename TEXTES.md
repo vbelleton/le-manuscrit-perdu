@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.29.2)
+# Tous les textes du jeu (version 2.30.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -560,7 +560,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 
 ## Autres : musique
 
-- `d2656` Vraies musiques : « Old Road » et « Zanzibar », de
+- `347c5` , jouées par
 
 ## Réglages
 

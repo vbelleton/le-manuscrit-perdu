@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.30.0 (29 décembre 2026)
+
+- Chaque lieu a sa vraie musique, avec un moment calme et un moment tendu (demande 175). Les douze morceaux sont joués par Kevin MacLeod, licence CC BY 4.0, et nommés dans les réglages.
+
 ## 2.29.2 (29 décembre 2026)
 
 - La grotte : la jarre qui bouchait le passage sous la gueule aux flèches est déplacée. Un essai vérifie les jarres de tous les lieux.
