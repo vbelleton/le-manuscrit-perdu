@@ -25,6 +25,21 @@ h3{font-size:15px;margin:18px 0 6px;opacity:.9}
 .nom{font-size:13px;font-weight:600;word-break:break-all}
 label.cocher{font-size:13px;display:flex;gap:6px;align-items:center}
 textarea{width:100%;box-sizing:border-box;min-height:40px;background:#140f26;color:#f3eefc;border:1px solid #443a66;border-radius:4px;font:inherit;font-size:13px;padding:4px}
+nav{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin-top:8px}
+a{color:#ffd98a}
+h2,h3{scroll-margin-top:120px}
+.liens{font-size:14px;margin:4px 0 8px}
+.vues{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.vues img{height:180px;border-radius:4px;display:block}
+.voir{padding:0;background:none;display:block;width:100%;border-radius:4px;overflow:hidden}
+.voir img{width:100%;height:130px;object-fit:cover;object-position:left;display:block;background:#5d6478}
+.voir.large img{object-fit:contain;object-position:center}
+#trois{position:fixed;inset:4vmin;z-index:20;background:#2a2145;border:2px solid #6d4fb8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+#trois[hidden]{display:none}
+#trois div{display:flex;gap:10px;align-items:center;padding:8px 10px}
+#trois b{flex:1}
+#trois iframe{flex:1;border:0;width:100%;min-height:0}
+@media(max-width:600px){#trois{inset:0;border-radius:0}h2,h3{scroll-margin-top:150px}}
 #sortie{width:100%;min-height:120px;margin-top:12px;display:none;box-sizing:border-box;background:#140f26;color:#f3eefc;border:1px solid #443a66;padding:6px;font:13px monospace}
 </style>
 </head>
@@ -36,7 +51,12 @@ textarea{width:100%;box-sizing:border-box;min-height:40px;background:#140f26;col
 <div id="msg"></div>
 <textarea id="sortie" readonly></textarea>
 </header>
-<main id="contenu"></main>
+<nav id="menu"></nav>
+<main id="contenu">
+<p>Tout ce qu’on voit dans le jeu, niveau par niveau. Clique sur un élément pour le faire tourner en 3D : c’est le vrai modèle du jeu, pas une photo. Le premier met quelques secondes à venir.</p>
+<p class="liens">Voir aussi : <a href="https://github.com/vbelleton/le-manuscrit-perdu/blob/main/TEXTES.md">tous les textes du jeu</a> et <a href="https://claude.ai/artifact/KqLJj2J8VPAS7nrQ9cDJst">les voix</a> (page privée).</p>
+</main>
+<section id="trois" hidden role="dialog" aria-label="Modèle en 3D"><div><b id="trois-nom"></b><button id="trois-bouge" type="button" aria-pressed="true">Arrêter le mouvement</button><button id="trois-ferme" type="button">Fermer</button></div></section>
 <script>
 const KEY='inventaire167';
 
@@ -121,10 +141,58 @@ function grille(list){
   return g;
 }
 
+// Les niveaux, dans l'ordre du jeu : fichiers faits par essais/t_inv.js (aperçus) et modeles.html (3D)
+const NIVEAUX=[['persos','Personnages en 3D'],['tuto','Le rêve','Niveau : le rêve (tout apprendre)'],['jerusalem','Jérusalem','Niveau : Jérusalem'],['desert','Le désert','Niveau : le désert'],['grotte','La grotte','Niveau : la grotte'],['mer','La mer','Niveau : la mer'],['ciel','La montagne','Niveau : la montagne'],['bethesda','Béthesda','Niveau : Béthesda'],['pains','La colline (les pains)','Niveau : la colline (les pains)'],['fosse','Le palais bleu (Daniel)','Niveau : le palais bleu (Daniel)'],['vallee','La vallée (David)','Niveau : la vallée (David)'],['jericho','Jéricho','Niveau : Jéricho'],['temple','Le Temple','Niveau : le Temple']];
+const NOMS={acacia:'acacia',agneau:'agneau',ange:'ange',arbreB:'arbre',aspic3:'serpent',astre:'étoile sombre',auvent:'auvent',barque:'barque',bible:'rouleau posé',bouc3:'bouc',brebis3:'brebis',buisson:'buisson',bulle:'bulle de protection',bulle_:'bulle de parole',caisse:'caisse',champi:'champignon',colonne:'colonne',coquelicot:'coquelicot',corail:'corail',cristal:'cristal',cypres:'cyprès',cedre:'cèdre',dalle:'dalle',eau:'eau',etal:'étal',etoile:'étoile',fleurs:'fleurs',flamme:'flamme',fronde:'fougère',fumee:'fumée',galets:'galets',geant:'Goliath',guirlande:'guirlande',lampe:'lampe',lierre:'lierre',lion:'lion',lutrin:'lutrin',maison:'maison',malade:'malade',nuage:'nuage',nue:'nuage où monter',olivier:'olivier',ombre3:'ombre',pain:'pain',palmier:'palmier',pan:'pan de mur',panier:'panier',pigeon:'pigeon',plateforme:'plateforme',poisson:'poisson',pont:'pont de lumière',pot:'jarre',rebord:'rebord',regard:'regard dans le noir',rocher:'rocher',rouleau:'rouleau',sol:'sol',stal:'stalactite',stele:'panneau',table:'table',tente:'tente',tige:'roseau',touffe:'herbes',algue:'algue',boss:'grande ombre',heroine:'l’héroïne',heros:'le héros',eleve:'la camarade rousse',garcon:'garçon',prof:'le professeur',ami:'ami',fille:'fille',gamin:'l’enfant au panier',maitredebout:'silhouette de Jésus',anne:'Anne',asaph:'Asaph',daniel:'Daniel',david:'David',moise:'Moïse',ruth:'Ruth',salomon:'Salomon',eleve0:'garçon en jaune',eleve1:'la camarade rousse',eleve2:'garçon en bleu',eleve3:'le professeur',eleve4:'fille en violet',foule0assis:'groupe assis 1',foule1assis:'groupe assis 2',foule2assis:'groupe assis 3',i_trompette:'trompette',i_sistre:'sistre',i_cordes:'lyre',i_tambourin:'tambourin',i_chalumeau:'chalumeau',i_flute:'flûte',i_luth:'luth',i_harpe:'harpe',i_cor:'cor',i_cymbales:'cymbales'};
+const lisible=n=>{const m=n.match(/^(.*?)(\d*)$/);return NOMS[n]||(NOMS[m[1]]?NOMS[m[1]]+(m[2]?' '+m[2]:''):n)};
+const ancre=t=>encodeURIComponent(t.toLowerCase().replace(/[^\p{L}\p{N} -]/gu,'').replace(/ /g,'-'));
+let cadre=null,ouvert=null,remue=true;
+const trois=document.getElementById('trois');
+function montre3d(q,nom,bouton){
+  ouvert=bouton;trois.hidden=false;document.getElementById('trois-nom').textContent=nom;
+  const va=()=>{cadre.contentWindow.bouge(remue);cadre.contentWindow.montre(q)};
+  if(!cadre){cadre=el('iframe');cadre.title='Modèle en 3D';cadre.src='modeles.html';addEventListener('message',e=>{if(e.source===cadre.contentWindow&&e.data==='modeles-prets'){cadre.pret=1;cadre.va()}});trois.append(cadre)}
+  cadre.va=va;if(cadre.pret)va();
+  document.getElementById('trois-ferme').focus();
+}
+document.getElementById('trois-ferme').onclick=()=>{trois.hidden=true;ouvert&&ouvert.focus()};
+document.getElementById('trois-bouge').onclick=e=>{remue=!remue;e.target.textContent=remue?'Arrêter le mouvement':'Remettre le mouvement';e.target.setAttribute('aria-pressed',remue);cadre&&cadre.pret&&cadre.contentWindow.bouge(remue)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!trois.hidden)document.getElementById('trois-ferme').click()});
+
+function carte3d(o,l){
+  const c=carte({id:'rendus/'+l+'/'+o.genre+'-'+o.nom,dossier:'rendus/'+l+'/',principal:o.f.replace('.webp',''),planche:null});
+  const nom=lisible(o.nom);
+  c.querySelector('.nom').textContent=nom+(o.nb>1?' (× '+o.nb+')':'');
+  c.querySelector('.dim').remove();
+  if(o.trois){
+    const im=c.querySelector('img'),b=el('button','voir');b.type='button';b.setAttribute('aria-label','Voir en 3D : '+nom);
+    im.replaceWith(b);b.append(im);b.onclick=()=>montre3d({l,g:o.genre,n:o.nom},nom,b);
+    im.addEventListener('load',()=>b.classList.toggle('large',im.naturalWidth<im.naturalHeight*1.5));
+  }
+  return c;
+}
+async function niveaux(){
+  const main=document.getElementById('contenu'),menu=document.getElementById('menu');
+  const L=await Promise.all(NIVEAUX.map(([k])=>fetch('rendus/'+k+'.json').then(r=>r.ok?r.json():[]).catch(()=>[])));
+  NIVEAUX.forEach(([k,titre,texte],i)=>{
+    const h=el('h2',null,titre);h.id='niveau-'+k;main.append(h);
+    const a=el('a',null,titre);a.href='#'+h.id;menu.append(a);
+    if(texte){const p=el('p','liens'),t=el('a',null,'Les textes de ce niveau');t.href='https://github.com/vbelleton/le-manuscrit-perdu/blob/main/TEXTES.md#'+ancre(texte);
+      const b=el('button',null,'Visiter le niveau en 3D');b.type='button';b.onclick=()=>montre3d({l:k,g:'niveau'},titre,b);p.append(b,'  ',t);main.append(p)}
+    const J=L[i];
+    const v=J.filter(o=>o.genre==='vue');
+    if(v.length){main.append(el('h3',null,'Le niveau, du début à la fin'));const d=el('div','vues');for(const o of v){const m=el('img');m.loading='lazy';m.alt=titre+', '+o.nom;m.src='rendus/'+k+'/'+o.f;d.append(m)}main.append(d)}
+    for(const[g,t]of[['perso',''],['objet','Ce qui bouge, se ramasse ou se touche'],['decor','Décor et plateformes'],['dessin','Dessins à plat']]){
+      const M=J.filter(o=>o.genre===g);if(!M.length)continue;if(t)main.append(el('h3',null,t));
+      const G=el('div','grille');for(const o of M){TOUTES.push({id:'rendus/'+k+'/'+o.genre+'-'+o.nom,dossier:'',principal:titre+', '+lisible(o.nom),planche:null,trois:1});G.append(carte3d(o,k))}main.append(G);
+    }
+  });
+}
+
 function rendu(){
   const main=document.getElementById('contenu');
   for(const s of SECTIONS){
-    main.append(el('h2',null,s.titre));
+    const h=el('h2',null,'Dessins peints : '+s.titre.toLowerCase());h.id='peints-'+s.titre.normalize('NFD').replace(/\W/g,'').toLowerCase();main.append(h);const a=el('a',null,h.textContent);a.href='#'+h.id;document.getElementById('menu').append(a);
     if(s.sous){
       for(const sb of s.sous){
         main.append(el('h3',null,sb.titre));
@@ -138,7 +206,7 @@ function rendu(){
 
 function maj(){
   const n=Object.values(etat).filter(x=>x&&x.r).length;
-  document.getElementById('stat').textContent=n+' à revoir sur '+TOUTES.length+' dessins';
+  document.getElementById('stat').textContent=n+' à revoir sur '+TOUTES.length+' éléments';
 }
 
 function liste(){
@@ -146,14 +214,14 @@ function liste(){
   for(const u of TOUTES){
     const st=etat[u.id];
     if(st&&st.r){
-      const chemin=u.dossier.replace('../','')+u.principal+'.webp';
+      const chemin=u.dossier.replace('../','')+u.principal+(u.trois?'':'.webp');
       const pl=u.planche?' (planche '+u.dossier.replace('../','')+u.planche+'.webp)':'';
       const note=st.n&&st.n.trim()?' : '+st.n.trim():'';
       lignes.push('- '+chemin+pl+note);
     }
   }
   if(!lignes.length)return 'Aucune image marquée à revoir.';
-  return 'Images à revoir ('+lignes.length+') :\n'+lignes.join('\n');
+  return 'Éléments à revoir ('+lignes.length+') :\n'+lignes.join('\n');
 }
 
 const msg=t=>{document.getElementById('msg').textContent=t};
@@ -170,8 +238,7 @@ document.getElementById('copier').onclick=async()=>{
   }
 };
 
-rendu();
-maj();
+niveaux().then(()=>{rendu();maj();if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()});
 </script>
 </body>
 </html>

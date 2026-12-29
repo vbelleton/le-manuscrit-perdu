@@ -1,0 +1,8 @@
+// Visionneuse 3D de l'inventaire : node t_modeles.js SORTIE lieu…  Chaque élément de outils/rendus/<lieu>.json doit s'afficher et ne pas être vide.
+const fs=require('fs'),{chromium}=require('/opt/node22/lib/node_modules/playwright');const U=process.env.U||'http://localhost:8169/',J=process.env.J||'/tmp/depot/outils/rendus';
+(async()=>{const[OUT,...LX]=process.argv.slice(2);fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),H={'access-control-allow-origin':'*'};
+const p=await b.newPage({viewport:{width:320,height:260}});p.on('pageerror',e=>console.log('ERR',e.message.slice(0,200)));p.on('console',m=>/montre|mouvement/.test(m.text())&&console.log(m.text()));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
+await p.goto(U+'outils/modeles.html');await p.waitForFunction('window.montre',null,{timeout:60000});let n=0,ko=[];
+for(const l of LX){const L=JSON.parse(fs.readFileSync(J+'/'+l+'.json')).filter(o=>o.trois);for(const o of [...L,...(l==='persos'?[]:[{genre:'niveau',nom:'niveau'}])]){const ok=await p.evaluate(q=>montre(q),{l,g:o.genre,n:o.nom});await p.waitForTimeout(350);const s=await p.screenshot({path:`${OUT}/${l}-${o.genre}-${o.nom.replace(/\W/g,'')}.png`});n++;if(!ok||s.length<6000)ko.push(l+'/'+o.nom+' '+s.length)}}
+console.log(LX.join(' '),n,'modèles, ratés :',ko.length?ko.join(', '):'aucun');await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)});

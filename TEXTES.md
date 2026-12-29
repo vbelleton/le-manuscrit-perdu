@@ -2,6 +2,8 @@
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
+Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html).
+
 ## Écran titre et boutons
 
 - `21e63` Pour jouer, active JavaScript dans les réglages de ton navigateur, puis recharge cette page.
@@ -45,6 +47,8 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 
 ## Niveau : le rêve (tout apprendre)
 
+[Voir les images de ce niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html#niveau-tuto)
+
 - `35d47` Je lève mes yeux vers les
 - `b1e65` C’est ici la
 - `e6b53` que l’Éternel a faite : / Qu’elle soit pour nous un sujet d’
@@ -80,6 +84,8 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 
 ## Niveau : Jérusalem
 
+[Voir les images de ce niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html#niveau-jerusalem)
+
 - `cbd22` Nos pieds s’arrêtent / Dans tes ……, Jérusalem !
 - `0a6ea` Nos pieds s’arrêtent / Dans tes portes, Jérusalem ! Psaume 122.2
 - `44ca2` Les pèlerins chantaient ce psaume en arrivant ici. Vas-y, entre !
@@ -99,11 +105,15 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 
 ## Niveau : le désert
 
+[Voir les images de ce niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html#niveau-desert)
+
 - `bf87f` Euh… où est passée Jérusalem ?
 - `ac13e` « Mon âme a soif de toi… dans une terre aride, desséchée, sans eau. » (Psaume 63.2)
 - `a2b56` Le rocher sonne creux… Que manque-t-il au verset ?
 
 ## Niveau : la grotte
+
+[Voir les images de ce niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html#niveau-grotte)
 
 - `8184e` Son titre l'attribue à David, qui chante sa délivrance après avoir échappé à ses ennemis et à Saül. On retrouve ce chant en 2 Samuel 22.
 - `86a44` C'est le psaume que le tentateur cite à Jésus dans le désert (Matthieu 4.6). On peut donc citer un verset et le détourner de son sens.
@@ -128,6 +138,8 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 
 ## Niveau : la mer
 
+[Voir les images de ce niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html#niveau-mer)
+
 - `c4e3a` Passage traversé en
 - `1fe22` Attention ! L’eau arrive derrière toi, cours !
 - `31215` Ils montaient vers les cieux, / ils descendaient dans l’abîme. / Psaume 107.26
@@ -140,6 +152,8 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 
 ## Niveau : la montagne
 
+[Voir les images de ce niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html#niveau-ciel)
+
 - `6250f` Je lève mes yeux vers les montagnes… / D’où me viendra le
 - `df57e` Il prend les nuées pour son char, / Il s’avance sur les ailes du vent. / Psaume 104.3
 - `a3d84` Il compte le nombre des étoiles… /
@@ -149,6 +163,8 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 - `6d1f2` Il en reste sans nom. Regarde celles qui sont encore éteintes.
 
 ## Niveau : Béthesda
+
+[Voir les images de ce niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html#niveau-bethesda)
 
 - `65f05` C’est lui qui pardonne toutes tes iniquités, / Qui guérit toutes tes
 - `c0814` Car il ordonnera à ses anges / De te garder dans toutes tes voies. / Psaume 91.11
@@ -170,6 +186,8 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 - `b16b5` Quand l’eau bouillonne, elle peut porter.
 
 ## Niveau : la colline (les pains)
+
+[Voir les images de ce niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html#niveau-pains)
 
 - `381ac` Les yeux de tous espèrent en toi, / Et tu leur donnes la
 - `15ce5` Il fit pleuvoir sur eux la manne pour nourriture, / Il leur donna le blé du ciel. / Psaume 78.24
@@ -195,6 +213,8 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 
 ## Niveau : le palais bleu (Daniel)
 
+[Voir les images de ce niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html#niveau-fosse)
+
 - `55336` Ordre du roi, pour trente jours : / personne ne doit prier un autre que lui.
 - `d042f` , et à
 - `c75ae` , / je soupire et je gémis, / Et il entendra ma voix. Psaume 55.18
@@ -211,6 +231,8 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 - `55ed7` Qui campe autour de toi, dans le verset ?
 
 ## Niveau : la vallée (David)
+
+[Voir les images de ce niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html#niveau-vallee)
 
 - `fb717` , / Il me dirige près des
 - `eabbf` Béni soit l’Éternel, mon
@@ -235,6 +257,8 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 
 ## Niveau : Jéricho
 
+[Voir les images de ce niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html#niveau-jericho)
+
 - `aa477` le vit et s’enfuit, / Le Jourdain retourna en
 - `0efa8` Des palmiers partout… et, au loin, une muraille immense.
 - `ed3c6` Réussi : 3 sur 3 / La muraille est tombée.
@@ -254,6 +278,8 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 - `859cf` Il manque des cors. Il en reste vers les palmiers.
 
 ## Niveau : le Temple
+
+[Voir les images de ce niveau](https://vbelleton.github.io/le-manuscrit-perdu/outils/inventaire.html#niveau-temple)
 
 - `d7cdb` Portes, élevez vos
 - `10531` ! / Que le roi de gloire fasse son entrée ! / Psaume 24.7

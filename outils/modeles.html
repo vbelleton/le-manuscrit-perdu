@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Modèles 3D</title></head><body>
+<script>
+// Visionneuse des modèles 3D (ticket 167), ouverte par inventaire.html dans un cadre.
+// Rien n'est exporté : la page ouvre le vrai jeu, sans son et avec une sauvegarde à part, et lui demande ses modèles.
+// parent → montre({l:'jerusalem', g:'perso'|'objet'|'decor'|'niveau', n:'nom'})
+(async()=>{let s=await(await fetch('../index.html')).text();
+const i=s.lastIndexOf('const three=import(');if(i<0){document.body.textContent='Le jeu a changé : modeles.html est à revoir.';return}
+s=s.slice(0,i)+'window.__jeu=c=>eval(c);\n'+s.slice(i);
+s=s.replace('{D3.rendu(window.partie,','{window.__libre&&D3.rendu(window.partie,');
+const avant=()=>{const d=new Map([['sansintro','1'],['sanschoix','1'],['combat','1']]),st=new Proxy({getItem:k=>d.has(k)?d.get(k):null,setItem:(k,v)=>{d.set(k,String(v))},removeItem:k=>{d.delete(k)},clear:()=>d.clear(),key:n=>[...d.keys()][n]??null},{get:(t,k)=>k==='length'?d.size:k in t?t[k]:d.get(k),set:(t,k,v)=>(d.set(k,String(v)),true),deleteProperty:(t,k)=>(d.delete(k),true),has:(t,k)=>k in t||d.has(k),ownKeys:()=>[...d.keys()],getOwnPropertyDescriptor:(t,k)=>d.has(k)?{value:d.get(k),writable:true,enumerable:true,configurable:true}:undefined});
+ Object.defineProperty(window,'localStorage',{value:st});
+ const A=window.AudioContext;if(A)window.AudioContext=window.webkitAudioContext=class extends A{constructor(o){super(o);super.suspend()}resume(){return Promise.resolve()}};
+ HTMLMediaElement.prototype.play=()=>Promise.resolve();if(window.speechSynthesis)speechSynthesis.speak=()=>{};Element.prototype.requestFullscreen=()=>Promise.resolve()};
+s=s.replace('<head>','<head><base href="'+new URL('../',location.href)+'"><script>('+avant+')()<\/script>');
+s+='<script src="outils/modeles.js"><\/script>';
+document.open();document.write(s);document.close()})();
+</script></body></html>
