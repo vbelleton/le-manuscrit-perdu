@@ -436,7 +436,7 @@ Le Temple d'or et de pierre blanche, les portes qui s'élèvent (Psaume 24), le 
 ## 6. Licences écartées ou signalées à part
 
 - **NC, ND, licences floues** : aucune œuvre de ce type n'a été retenue dans ce dossier.
-- **CC BY-SA** : aucun morceau proposé ci-dessus n'est en CC BY-SA. Les enregistrements classiques disponibles sur Wikimedia Commons sont fréquemment publiés sous CC BY-SA 3.0 ou 4.0 ; ils ont donc été écartés du tableau. Si un enregistrement précis en CC BY-SA semblait indispensable, il devrait être listé ici, hors sélection, et ne jamais être intégré sans l'accord explicite de Victor.
+- **CC BY-SA** : aucun morceau proposé ci-dessus n'est en CC BY-SA. Les enregistrements classiques disponibles sur Wikimedia Commons sont fréquemment publiés sous CC BY-SA 3.0 ou 4.0 ; ils ont donc été écartés du tableau. Si un enregistrement précis en CC BY-SA semblait indispensable, il devrait être listé ici, hors sélection, et ne jamais être intégré sans l'accord explicite des auteurs du jeu.
 
 ## 7. Points à contrôler avant toute intégration (étape 2)
 
