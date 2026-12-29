@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.28.4 (29 décembre 2026)
+
+- Dans les cinématiques, et surtout dans le bus, l'image ne change plus de taille d'une réplique à l'autre : elle ne semble plus s'étirer (demande 169).
+- Les boutons restent à la même place d'une réplique à l'autre.
+
 ## 2.28.3 (29 décembre 2026)
 
 - Dans les cinématiques, les pauses entre les répliques sont plus courtes et suivent la ponctuation et le changement de personnage (demande 162).
