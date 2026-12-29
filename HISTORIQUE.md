@@ -1,5 +1,15 @@
 # Historique des versions
 
+## 2.29.0 (29 décembre 2026)
+
+- Premières musiques de vrais musiciens : « Old Road » à Jérusalem et « Zanzibar » sur la colline des pains, de Kevin MacLeod (incompetech.com, CC BY 4.0), avec une percussion qui monte quand un danger approche (demande 175).
+- La musique reprend après une interruption (écran éteint, appel), et l'écran du téléphone reste allumé pendant le jeu.
+- Sur téléphone, chaque énigme se voit en entier : le cadre se centre sur elle, le parchemin revient à la ligne et les mots sont plus gros. La rangée du haut tient dans la largeur.
+- Un psaume lancé continue de se lire quand on ferme sa fenêtre ; il se tait quand un personnage parle, puis reprend. La pause permet de l'arrêter.
+- Cinématiques : la bouche et les paupières ont la même ombre que le visage, et les petits traits autour des bouches sont effacés.
+- Les mots des touches ne débordent plus de leur case.
+- Atelier : page pour écouter les musiques proposées, niveau par niveau.
+
 ## 2.28.8 (29 décembre 2026)
 
 - Les jarres à parchemin sont solides : on ne passe plus au travers (demandes 165 et 178).

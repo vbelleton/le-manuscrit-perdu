@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.28.8)
+# Tous les textes du jeu (version 2.29.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -494,6 +494,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `4ed3a` Si tu recommences l’histoire, tes étoiles, tes personnages et tes psaumes restent à toi. Pour repartir de zéro, choisis une autre partie.
 - `56f6b` Recommencer l’histoire
 - `b2a65` Tu sais l’essentiel. Le reste, tu vas le découvrir.
+- `01124` Arrêter la lecture du
 - `aed97` Tout reprendre au début ? Appuie encore
 - `9710f` Gauche et droite : activé
 - `16369` Scènes vues
@@ -556,6 +557,10 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 
 - `90898` Le désert
 - `7efb6` La vallée
+
+## Autres : musique
+
+- `d2656` Vraies musiques : « Old Road » et « Zanzibar », de
 
 ## Réglages
 

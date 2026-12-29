@@ -1,0 +1,13 @@
+// la bouche et les paupières prennent-elles la même teinte que le visage, dans chaque scène peinte ? node t_bouche.js sortie [page]
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');const H={'access-control-allow-origin':'*'},fs=require('fs');
+(async()=>{const out=process.argv[2],b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files']}),p=await b.newPage();p.setDefaultTimeout(60000);p.on('pageerror',e=>console.log('ERR',e.message.slice(0,200)));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
+await p.goto('file:///tmp/w/jeu/vite.html');await p.waitForFunction('window.__jeu&&window.partie');
+const L=await p.evaluate(()=>__jeu('Object.keys(LIEUXP)'));const r=[];
+const R=await p.evaluate(async()=>{const R=[],P=__jeu('peints'),LX=__jeu('LIEUXP'),dp=__jeu('decorPeint'),PE=__jeu('PEINTS');const T=document.createElement('canvas');T.width=1500;T.height=1500;const X=T.getContext('2d');let n=0;P.cam=null;
+ for(const nom of Object.keys(LX)){try{await P.prepare([nom])}catch{continue}if(!P.pret(nom))continue;for(const cle of Object.keys(LX[nom].gens)){if(n>=80)break;const d=dp(nom),li={a:cle,t:'x'};P.bouche=()=>'X';for(let k=0;k<45;k++)d.image(1+k*30,cle,0,li);const im=f=>{P.bouche=()=>f;d.image(1351,cle,0,li);return d.cv.getContext('2d').getImageData(0,0,1280,720)};im('X');const A=im('X'),B=im('C');let x0=1e9,y0=1e9,x1=0,y1=0;for(let i=0;i<A.data.length;i+=4)if(Math.abs(A.data[i]-B.data[i])+Math.abs(A.data[i+1]-B.data[i+1])+Math.abs(A.data[i+2]-B.data[i+2])>14){const x=i/4%1280,y=i/5120|0;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
+  if(x1<=x0){R.push(nom+' '+cle+' pas de bouche');continue}
+  // au bord de la bouche posée, l'écart avec le visage doit être presque nul
+  let s=0,c=0;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(x<x0+2||x>x1-2||y<y0+2||y>y1-2){const i=(y*1280+x)*4;s+=Math.abs(A.data[i]-B.data[i])+Math.abs(A.data[i+1]-B.data[i+1])+Math.abs(A.data[i+2]-B.data[i+2]);c++}
+  R.push(nom+' '+cle+' bord '+(s/c).toFixed(1)+' boîte '+(x1-x0)+'x'+(y1-y0));const q=document.createElement('canvas');q.width=1280;q.height=720;q.getContext('2d').putImageData(B,0,0);const m=Math.max(x1-x0,y1-y0)*2;X.drawImage(q,(x0+x1)/2-m/2,(y0+y1)/2-m/2,m,m,n%10*150,(n/10|0)*150,148,148);n++}}
+ return[R,T.toDataURL('image/png')]});console.log(R[0].join('\n'));fs.writeFileSync(out,Buffer.from(R[1].split(',')[1],'base64'));await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)});
