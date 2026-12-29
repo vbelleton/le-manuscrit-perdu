@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 2.33.0 (30 décembre 2026)
+
+- L'élan : après une seconde de course sans s'arrêter, le héros soulève un peu de poussière et son saut va plus loin.
+- Sur téléphone : toucher un mot suffit, le héros va dessous et le frappe ; toucher un rouleau scellé l'amène au milieu. Le tutoriel le dit.
+- Sur téléphone : le héros ne continue à courir seul qu'après un appui long (la flèche devient un carré) ; un toucher l'arrête. Une félicitation ne coupe plus sa course.
+- Le héros attrape maintenant le bord de toutes les plateformes solides, y compris celles en bois.
+- À Jérusalem, le lierre ne pousse plus sur les fenêtres, les portes, les auvents et les plateformes ; les guirlandes ne se croisent plus ; un étal caché derrière des caisses est retiré.
+- Dans les niveaux, des objets ne se superposent plus : lutrins et lampes, étoiles posées sur un lutrin, une jarre, un rouleau ou une table, luth enfoncé dans une plateforme, lyre sur un rouleau.
+
 ## 2.32.0 (30 décembre 2026)
 
 - Sur téléphone : un toucher bref sur une flèche fait courir le héros tout seul, un autre l'arrête (la flèche devient un carré). Rester appuyé marche toujours. Le tutoriel l'apprend.

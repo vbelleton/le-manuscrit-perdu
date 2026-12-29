@@ -1,0 +1,2 @@
+// l'élan : distance d'un saut lancé tout de suite, puis après une seconde de course
+require('./pilote')('jerusalem',0,async g=>{const r=await g.js(`(()=>{const h=partie.h,b=h.body,R=[];for(const n of[25,80]){b.reset(4960-n*4.6,900);for(let i=0;i<60;i++)pas({});for(let i=0;i<n;i++)pas({d:1});const x=h.x,e=partie.elan;let f=0;do{pas({d:1,s:1});f++}while(f<4||!(b.blocked.down||b.touching.down)&&f<120);R.push([n,Math.round(h.x-x),!!e,f])}return R})()`);console.log('saut court, saut avec élan',JSON.stringify(r),r[1][1]>r[0][1]*1.15?'OK':'ECHEC')})

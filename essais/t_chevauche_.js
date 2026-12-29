@@ -1,0 +1,16 @@
+// commandes tactiles, vrais appuis à plusieurs doigts : node t_tactile.js largeur hauteur
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const W=+process.argv[2]||390,Hh=+process.argv[3]||760,b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},c=await b.newContext({viewport:{width:W,height:Hh},hasTouch:true,isMobile:true}),p=await c.newPage();p.setDefaultTimeout(40000);let mal=0;const dit=(n,ok,x='')=>{if(!ok)mal++;console.log((ok?'ok    ':'ECHEC ')+n,x)};p.on('pageerror',e=>dit('erreur '+e.message,0));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1;localStorage.combat=1;localStorage.appris=1});
+await p.goto('file:///tmp/w/'+(process.env.J||'jeu')+'/vite.html'+(process.env.Q||''));await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');await p.tap('#jouer');await p.waitForFunction("partie.h&&!partie.busy&&document.getElementById('titre').hidden");await p.waitForTimeout(900);
+await p.evaluate("0");await p.evaluate(()=>{for(const i of['tb','tl'])document.getElementById(i).hidden=false});await p.waitForTimeout(300);
+
+for(const N of (process.argv[4]||'desert').split(',')){await p.evaluate(n=>partie.scene.start(n),N);await p.waitForFunction(n=>partie.scene.key===n&&partie.h,N);await p.waitForTimeout(1800);
+
+const r=await p.evaluate(()=>{const P=partie,nom=o=>o.texture?.key||(o.type==='Text'?'texte «'+o.text.slice(0,18).replace(/\n/g,' ')+'»':o.type),non=/^(grain|halo|heros|h3d|niv|ciel|mer|falaise|ombre|coeur|bulle|eau|nuage|lueur|rayon|__)/;
+ const O=P.children.list.filter(o=>o.visible&&o.alpha>.2&&o.getBounds&&o!==P.h&&/Image|Sprite|Text|Container/.test(o.type)&&!non.test(nom(o))&&!o.scrollFactorX!==1&&o.scrollFactorX===1).map(o=>{const b=o.getBounds();return{o,n:nom(o),x:b.x,y:b.y,w:b.width,h:b.height,t:o.type==='Text'}}).filter(b=>b.w>6&&b.h>6&&b.w<520&&b.h<520);
+ const rec=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)),R=[];
+ for(let i=0;i<O.length;i++)for(let j=i+1;j<O.length;j++){const a=O[i],b=O[j],q=rec(a,b)/Math.min(a.w*a.h,b.w*b.h);if(q>.2&&!(Math.abs(a.x+a.w/2-b.x-b.w/2)<5&&(a.t||b.t)))R.push([a.n+' / '+b.n,Math.round(q*100),a.x+a.w/2|0,a.y+a.h/2|0])}
+ for(const a of O)for(const[x,y,w,h]of P.sols){const q=rec({...a},{x,y:y+6,w,h:h||34})/(a.w*a.h);if(q>.2)R.push([a.n+' dans une plateforme',Math.round(q*100),a.x+a.w/2|0,a.y+a.h/2|0])}
+ return{n:O.length,R}});console.log('## '+N,r.n+' objets,',r.R.length+' cas');for(const x of r.R)console.log('  ',x.join(' | '))}
+await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})

@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.32.0)
+# Tous les textes du jeu (version 2.33.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -53,9 +53,9 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `b1e65` C’est ici la
 - `e6b53` que l’Éternel a faite : / Qu’elle soit pour nous un sujet d’
 - `43e27` loue l’Éternel ! / Psaume 150.6
-- `e5245` Il court tout seul ! Touche encore pour l’arrêter.
-- `80fc4` Touche une fois, sans rester appuyé.
-- `d72fa` Bravo ! Tu peux aussi garder le pouce appuyé.
+- `6054a` Lâche : il court tout seul ! Touche encore pour l’arrêter.
+- `f41e9` Garde le pouce appuyé un moment.
+- `03b58` Bravo ! Un appui court le fait avancer d’un pas.
 - `0b104` Cours vers la droite.
 - `273ef` Saute par-dessus la marche.
 - `37c6e` Plus haut : reste appuyé en sautant.
@@ -70,6 +70,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `9883d` Bravo ! Chaque mot juste remplit la sphère. Avance.
 - `4c7a9` Avance jusqu’aux rouleaux scellés.
 - `d5a77` Reste au milieu, sans bouger : le sceau va céder.
+- `6c766` Un mot manque. Touche le bon mot : le héros le frappe.
 - `944ac` Un mot manque. Saute dessous pour le frapper.
 - `8bad1` La porte est ouverte. Continue !
 - `2741b` Encore au milieu !
@@ -979,7 +980,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `74539` Rien n’a changé.
 - `f9cb0` . C’est gardé.
 - `ee067` Les touches d’origine sont revenues.
-- `215ae` Un toucher : il court seul. Un autre : il s’arrête
+- `ec909` Appui long : il continue seul. Un toucher : il s’arrête
 - `43a48` Reste appuyé : plus haut
 - `59cdd` Libérer la lumière
 - `7f97b` La sphère
