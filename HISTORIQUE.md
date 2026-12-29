@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.29.1 (29 décembre 2026)
+
+- Sur téléphone, les fenêtres sont centrées et leurs deux bâtons se voient en entier ; l'accueil ne parle plus des touches du clavier.
+- Atelier : les 17 écrans de l'interface sont dans l'inventaire, sur ordinateur et sur téléphone (demande 167).
+
 ## 2.29.0 (29 décembre 2026)
 
 - Premières musiques de vrais musiciens : « Old Road » à Jérusalem et « Zanzibar » sur la colline des pains, de Kevin MacLeod (incompetech.com, CC BY 4.0), avec une percussion qui monte quand un danger approche (demande 175).

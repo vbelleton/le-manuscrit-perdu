@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.29.0)
+# Tous les textes du jeu (version 2.29.1)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -1368,6 +1368,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 
 ## Autres : texteManette_
 
+- `4cdb5` Tu as une manette ? Appuie sur un de ses boutons pour la connecter.
 - `76afe` Manette non détectée : appuie sur un de ses boutons pour la connecter. Gauche et droite au clavier :
 - `87311` Manette détectée. Gauche et droite : la croix de la manette pour courir.
 - `6402c` Manette détectée, mais gauche et droite attendent ton autorisation. Autorise la manette pour pouvoir lancer le jeu :
