@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.29.2 (29 décembre 2026)
+
+- La grotte : la jarre qui bouchait le passage sous la gueule aux flèches est déplacée. Un essai vérifie les jarres de tous les lieux.
+
 ## 2.29.1 (29 décembre 2026)
 
 - Sur téléphone, les fenêtres sont centrées et leurs deux bâtons se voient en entier ; l'accueil ne parle plus des touches du clavier.
