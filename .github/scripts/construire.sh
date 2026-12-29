@@ -37,9 +37,10 @@ node construction/alleger.js dist/index.html dist/voix.json
 cp psaumes.json manifest.json icone.png VERSION HISTORIQUE.md .nojekyll dist/
 cp peints/*.webp dist/peints/
 cp ps/*.mp3 dist/ps/
+mkdir -p dist/musique; cp musique/*.mp3 dist/musique/
 # Jeu hors ligne : le service worker à la racine, et la liste des fichiers à garder quand le jeu est installé.
 cp construction/sw.js dist/
-(cd dist && ls voix-debut.json voix.json persos/*.json peints/*.webp ps/*.mp3 | sed 's/.*/"&"/' | paste -sd, | sed 's/.*/[&]/' > fichiers.json)
+(cd dist && ls voix-debut.json voix.json persos/*.json peints/*.webp ps/*.mp3 musique/*.mp3 | sed 's/.*/"&"/' | paste -sd, | sed 's/.*/[&]/' > fichiers.json)
 # Outils d'atelier (ticket 167) : ouverts à la main, jamais liés depuis le jeu ni gardés hors ligne.
 cp -r outils TEXTES.md dist/ && mkdir -p dist/construction && cp -r construction/textures dist/construction/
 echo "Construit : version $(cat VERSION), $(wc -c < dist/index.html) octets"
