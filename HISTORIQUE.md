@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.31.5 (29 décembre 2026)
+
+- Sur téléphone : quand l'appareil annule de lui-même un appui sur une flèche, le héros continue d'avancer. Toucher une flèche reprend la main ; il s'arrête seul devant un trou.
+
 ## 2.31.4 (29 décembre 2026)
 
 - Sur téléphone : la sélection de texte, la loupe et le défilement élastique ne peuvent plus gêner un doigt posé sur les commandes. En ajoutant ?tactile à l'adresse du jeu, on voit pourquoi un appui s'est arrêté ; rien n'est envoyé.

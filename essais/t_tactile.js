@@ -27,7 +27,11 @@ await bas(1,P.d);await p.waitForTimeout(250);t=await T();dit('droite marche apr�
 // écran : à gauche on se dirige, à droite on saute
 await bas(1,[W*.8,Hh*.45]);t=await T();dit('toucher à droite de l’écran = saut',t.s===1);await haut(1);await p.waitForTimeout(700);await bas(1,[W*.05,Hh*.5]);t=await T();dit('toucher à gauche = gauche',t.g===1,JSON.stringify(t));await haut(1);
 // doigt annulé par le téléphone (appel, geste du système)
-await bas(1,P.d);D.clear();await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});await p.waitForTimeout(100);t=await T();dit('geste annulé par le téléphone',!t.d);
+const coupe=async()=>{await p.evaluate(()=>{partie.h.setPosition(128,partie.h.y-10);partie.h.body.setVelocity(0,0)});await p.waitForTimeout(500);await bas(1,P.d);D.clear();await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});await p.waitForTimeout(250);return T()};
+t=await coupe();dit('appui coupé par le téléphone : le héros continue',t.d===1&&t.vx>60,t.vx);await bas(2,P.s);t=await T();dit('saut pendant ce temps',t.d===1&&t.vy<0,t.vy);await haut(2);await p.waitForTimeout(300);await bas(2,P.d);await haut(2);t=await T();dit('toucher la flèche rend la main',!t.d&&!t.g);
+await coupe();await bas(2,P.g);t=await T();dit('l’autre flèche change de sens',t.g===1&&!t.d);await haut(2);t=await T();dit('puis arrêt',!t.g&&!t.d);
+await coupe();await p.evaluate("document.getElementById('pause').click()");await p.waitForTimeout(600);t=await T();dit('la pause arrête',!t.d);await p.evaluate("[...document.querySelectorAll('#carte button')].find(b=>b.textContent==='Reprendre').click()");await p.waitForTimeout(900);
+await coupe();await p.evaluate(()=>dispatchEvent(new Event('blur')));t=await T();dit('quitter la page arrête',!t.d);
 // l'écran tourne pendant qu'un doigt est posé
 await bas(1,P.d);await p.setViewportSize({width:Hh,height:W});await p.waitForTimeout(500);await haut(1);t=await T();dit('rotation de l’écran',!t.d&&!t.g);await p.screenshot({path:'/tmp/kk/tac_'+W+'.png'});
 console.log(W+'x'+Hh,mal?mal+' ECHEC':'OK');await b.close();function partie_(t){return Math.abs(t.vx)>30}})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})
