@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.31.6 (29 décembre 2026)
+
+- Sur téléphone : après un appui annulé par l'appareil, l'élan du héros n'est plus coupé au bord des plateformes ni pendant un saut.
+
 ## 2.31.5 (29 décembre 2026)
 
 - Sur téléphone : quand l'appareil annule de lui-même un appui sur une flèche, le héros continue d'avancer. Toucher une flèche reprend la main ; il s'arrête seul devant un trou.

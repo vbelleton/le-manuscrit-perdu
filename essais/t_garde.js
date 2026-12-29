@@ -11,8 +11,8 @@ const r=await p.evaluate(async()=>{const b=document.querySelector('#tact [data-k
  for(let i=0;i<S.length&&performance.now()<fin_;i+=pas){const o=S[i];if(partie.busy||partie.h!==h){await att(300);if(partie.h!==h)break;if(partie.busy)continue}
   partie.invu=1e12;h.setPosition(o.right-110,o.y-h.body.height);h.body.reset(o.right-110,o.y-h.body.height-2);await att(350);if(!h.body.blocked.down&&!h.body.touching.down)continue;const y0=h.body.bottom;if(Math.abs(y0-o.y)>6)continue;cours++;
   const t=new Touch({identifier:5+i,target:b,clientX:q.x+30,clientY:q.y+30});b.dispatchEvent(new TouchEvent('touchstart',{touches:[t],changedTouches:[t],bubbles:true,cancelable:true}));await att(60);b.dispatchEvent(new TouchEvent('touchcancel',{touches:[],changedTouches:[t],bubbles:true}));
-  const t0=performance.now();while(T.d&&performance.now()-t0<2200)await att(30);const x=h.x;await att(500);
-  if(h.body.bottom>y0+140)chutes++;else if(!T.d&&performance.now()-t0<2500)Math.abs(o.right-x)<70?trous++:faux++;
+  const t0=performance.now();while(performance.now()-t0<2500&&h.x<o.right-12&&h.body.velocity.x>5)await att(8);
+  if(h.body.velocity.x<=5){faux++}else{const js=document.querySelector('#tact [data-k=s]'),qs=js.getBoundingClientRect(),j=new Touch({identifier:500+i,target:js,clientX:qs.x+30,clientY:qs.y+30});js.dispatchEvent(new TouchEvent('touchstart',{touches:[j],changedTouches:[j],bubbles:true,cancelable:true}));let perdu=0;const t1=performance.now();while(performance.now()-t1<450){await att(15);if(!T.d&&!partie.busy)perdu=1}js.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[j],bubbles:true}));perdu?chutes++:trous++}
   const u=new Touch({identifier:900+i,target:b,clientX:q.x+30,clientY:q.y+30});b.dispatchEvent(new TouchEvent('touchstart',{touches:[u],changedTouches:[u],bubbles:true,cancelable:true}));b.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[u],bubbles:true}))}
- return{plateformes:S.length,cours,trous,faux,chutes}});dit(N,!r.chutes,JSON.stringify(r))}
+ return{plateformes:S.length,cours,sautsGardes:trous,bloques:faux,elanPerdu:chutes}});dit(N,!r.elanPerdu,JSON.stringify(r))}
 await b.close();console.log(mal?'ECHEC':'OK')})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})
