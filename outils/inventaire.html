@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventaire graphique</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:0 16px 40px;background:#1b1530;color:#f3eefc}
+header{position:sticky;top:0;background:#1b1530;padding:12px 0 10px;z-index:5;border-bottom:1px solid #443a66}
+h1{font-size:20px;margin:0 0 8px}
+button{background:#6d4fb8;color:#fff;border:0;border-radius:6px;padding:8px 12px;font-size:14px;cursor:pointer}
+#stat{font-size:13px;margin-left:8px;opacity:.85}
+#msg{font-size:13px;margin-top:6px;min-height:16px;opacity:.9}
+h2{font-size:18px;margin:28px 0 4px;border-bottom:1px solid #443a66;padding-bottom:4px}
+h3{font-size:15px;margin:18px 0 6px;opacity:.9}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.carte{background:#2a2145;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.carte.revoir{outline:2px solid #e0a53a}
+.apercu{display:flex;gap:6px;align-items:flex-start}
+.img{flex:1 1 0;min-width:0}
+.img.principal{flex:2 1 0}
+.img img{width:100%;height:auto;display:block;background:#120d22;border-radius:4px}
+.dim{font-size:11px;opacity:.7;margin-top:2px}
+.nom{font-size:13px;font-weight:600;word-break:break-all}
+label.cocher{font-size:13px;display:flex;gap:6px;align-items:center}
+textarea{width:100%;box-sizing:border-box;min-height:40px;background:#140f26;color:#f3eefc;border:1px solid #443a66;border-radius:4px;font:inherit;font-size:13px;padding:4px}
+#sortie{width:100%;min-height:120px;margin-top:12px;display:none;box-sizing:border-box;background:#140f26;color:#f3eefc;border:1px solid #443a66;padding:6px;font:13px monospace}
+</style>
+</head>
+<body>
+<header>
+<h1>Inventaire graphique</h1>
+<button id="copier" type="button">Copier la liste « à revoir »</button>
+<span id="stat"></span>
+<div id="msg"></div>
+<textarea id="sortie" readonly></textarea>
+</header>
+<main id="contenu"></main>
+<script>
+const KEY='inventaire167';
+
+const SECTIONS=[
+{titre:'Personnages',dossier:'../peints/',sous:[
+{titre:'ami',noms:'ami1 ami1_b ami2 ami2_b ami3 ami3_b ami4 ami5 ami5_b ami6 ami6_b amia amia_b amig amig_b'},
+{titre:'ange',noms:'ange1 ange1_b ange2 ange2_b ange3 ange3_b ange21 ange21_b ange22 ange22_b ange23 ange23_b'},
+{titre:'enfant',noms:'enfant1 enfant1_b enfant2 enfant2_b'},
+{titre:'heroine',noms:'heroine1 heroine1_b heroine2 heroine2_b heroine3 heroine3_b heroine4 heroine4_b heroine5 heroine5_b heroine6 heroinea heroinea_b heroined heroined_b heroineg heroineg_b'},
+{titre:'heros',noms:'heros1 heros1_b heros2 heros2_b heros3 heros3_b heros4 heros4_b heros5 heros5_b heros6 herosa herosa_b herosd herosd_b herosg herosg_b'},
+{titre:'jesus',noms:'jesus1 jesus1_b jesus2 jesus2_b jesus3 jesus3_b jesus4 jesus4_b'},
+{titre:'mere',noms:'mere1 mere1_b mere2 mere2_b mere3 mere3_b mere4 mere4_b merea merea_b merec merec_b'},
+{titre:'noemi',noms:'noemi1 noemi1_b noemi2 noemi2_b noemi3 noemi3_b'},
+{titre:'pere',noms:'pere1 pere1_b pere2 pere2_b pere3 pere3_b perea perea_b perec perec_b'},
+{titre:'prof',noms:'prof1 prof1_b prof2 prof2_b prof3 prof3_b prof4 prof4_b profa profa_b profh profh_b'},
+{titre:'rousse',noms:'rousse1 rousse1_b rousse2 rousse2_b rousse3 rousse3_b rousse4 rousse4_b rousse5 rousseb rousseb_b roussej roussej_b'},
+{titre:'ruth',noms:'ruth1 ruth1_b ruth2 ruth2_b ruth3 ruth3_b'}
+]},
+{titre:'Fonds',dossier:'../peints/',noms:'fond_anges fond_car fond_chambre_heroine fond_chambre_heros fond_classe fond_combat fond_cour fond_jerusalem fond_maison fond_matin_heroine fond_matin_heros fond_pains fond_reve fond_route'},
+{titre:'Décors',dossier:'../peints/',noms:'d_amphore1 d_amphore2 d_amphore3 d_amphore4 d_amphore5 d_amphore6 d_buisson1 d_buisson2 d_cypres1 d_frange d_herbe1 d_herbe2 d_herbe3 d_olivier1'},
+{titre:'Textures',dossier:'../construction/textures/',noms:'tpierre tsol'}
+];
+
+// Une unité = un dessin principal + sa planche _b éventuelle (affichée à côté, pas comme un dessin à part)
+function unites(noms,dossier){
+  const set=new Set(noms);
+  const out=[];
+  for(const n of noms){
+    if(n.endsWith('_b')&&set.has(n.slice(0,-2)))continue;
+    const planche=set.has(n+'_b')?n+'_b':null;
+    out.push({id:dossier+n,dossier,principal:n,planche});
+  }
+  return out;
+}
+
+const TOUTES=[];
+let etat={};
+try{etat=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{etat={}}
+
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+
+function image(src,classe,nom){
+  const wrap=el('div','img '+classe);
+  const im=el('img');
+  const d=el('div','dim','chargement…');
+  im.alt=nom;
+  im.loading='lazy';
+  im.onload=()=>{d.textContent=im.naturalWidth+' × '+im.naturalHeight+' px'};
+  im.onerror=()=>{d.textContent='image introuvable'};
+  im.src=src;
+  wrap.append(im,d);
+  return wrap;
+}
+
+function carte(u){
+  const c=el('div','carte');
+  const nom=u.principal+'.webp';
+  const ap=el('div','apercu');
+  ap.append(image(u.dossier+nom,'principal',nom));
+  if(u.planche)ap.append(image(u.dossier+u.planche+'.webp','planche',u.planche+'.webp'));
+  const st=etat[u.id]||{r:false,n:''};
+  const lab=el('label','cocher');
+  const cb=el('input');cb.type='checkbox';cb.checked=!!st.r;
+  lab.append(cb,document.createTextNode(' à revoir'));
+  const ta=el('textarea');ta.rows=2;ta.placeholder='Note (facultatif)';ta.value=st.n||'';
+  c.classList.toggle('revoir',cb.checked);
+  c.append(ap,el('div','nom',nom+(u.planche?'  +  '+u.planche+'.webp':'')),lab,ta);
+  const sauve=()=>{
+    etat[u.id]={r:cb.checked,n:ta.value};
+    try{localStorage.setItem(KEY,JSON.stringify(etat))}catch{}
+    c.classList.toggle('revoir',cb.checked);
+    maj();
+  };
+  cb.onchange=sauve;
+  ta.oninput=sauve;
+  return c;
+}
+
+function grille(list){
+  const g=el('div','grille');
+  for(const u of list){TOUTES.push(u);g.append(carte(u))}
+  return g;
+}
+
+function rendu(){
+  const main=document.getElementById('contenu');
+  for(const s of SECTIONS){
+    main.append(el('h2',null,s.titre));
+    if(s.sous){
+      for(const sb of s.sous){
+        main.append(el('h3',null,sb.titre));
+        main.append(grille(unites(sb.noms.split(/\s+/).filter(Boolean),s.dossier)));
+      }
+    }else{
+      main.append(grille(unites(s.noms.split(/\s+/).filter(Boolean),s.dossier)));
+    }
+  }
+}
+
+function maj(){
+  const n=Object.values(etat).filter(x=>x&&x.r).length;
+  document.getElementById('stat').textContent=n+' à revoir sur '+TOUTES.length+' dessins';
+}
+
+function liste(){
+  const lignes=[];
+  for(const u of TOUTES){
+    const st=etat[u.id];
+    if(st&&st.r){
+      const chemin=u.dossier.replace('../','')+u.principal+'.webp';
+      const pl=u.planche?' (planche '+u.dossier.replace('../','')+u.planche+'.webp)':'';
+      const note=st.n&&st.n.trim()?' : '+st.n.trim():'';
+      lignes.push('- '+chemin+pl+note);
+    }
+  }
+  if(!lignes.length)return 'Aucune image marquée à revoir.';
+  return 'Images à revoir ('+lignes.length+') :\n'+lignes.join('\n');
+}
+
+const msg=t=>{document.getElementById('msg').textContent=t};
+document.getElementById('copier').onclick=async()=>{
+  const t=liste();
+  const sortie=document.getElementById('sortie');
+  try{
+    await navigator.clipboard.writeText(t);
+    sortie.style.display='none';
+    msg('Liste copiée dans le presse-papier.');
+  }catch{
+    sortie.value=t;sortie.style.display='block';sortie.select();
+    msg('Copie automatique impossible : le texte est affiché ci-dessous, copie-le à la main.');
+  }
+};
+
+rendu();
+maj();
+</script>
+</body>
+</html>
