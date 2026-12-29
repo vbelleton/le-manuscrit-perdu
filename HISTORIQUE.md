@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.30.1 (29 décembre 2026)
+
+- Cinématiques : dans une fenêtre très large, les bords n'affichent plus un reflet du décor qui glisse ; l'image reste immobile dans toutes les scènes.
+- Une seule musique à la fois : si le jeu est ouvert dans deux fenêtres, seule la dernière touchée garde le son.
+
 ## 2.30.0 (29 décembre 2026)
 
 - Chaque lieu a sa vraie musique, avec un moment calme et un moment tendu (demande 175). Les douze morceaux sont joués par Kevin MacLeod, licence CC BY 4.0, et nommés dans les réglages.
