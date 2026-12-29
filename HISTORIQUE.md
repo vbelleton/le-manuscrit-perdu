@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 2.28.5 (29 décembre 2026)
+
+- Une consigne et une phrase ne s'affichent plus en même temps : la consigne attend, puis revient.
+- Les phrases ne recouvrent plus les boutons « Libère ta lumière » et « Parler ».
+- On ne traverse plus que les nuages : les auvents de Jérusalem, les barques et le pont de lumière sont pleins.
+
 ## 2.28.4 (29 décembre 2026)
 
 - Dans les cinématiques, et surtout dans le bus, l'image ne change plus de taille d'une réplique à l'autre : elle ne semble plus s'étirer (demande 169).
