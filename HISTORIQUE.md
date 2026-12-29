@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.28.3 (29 décembre 2026)
+
+- Dans les cinématiques, les pauses entre les répliques sont plus courtes et suivent la ponctuation et le changement de personnage (demande 162).
+
 ## 2.28.2 (29 décembre 2026)
 
 - Tourner le téléphone pendant la partie recadre bien le jeu (demande 154).
