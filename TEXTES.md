@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.31.3)
+# Tous les textes du jeu (version 2.31.4)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -484,6 +484,11 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `6b9fe` Tu ouvres ta main, / Et tu rassasies à souhait tout ce qui a vie.
 - `ba3e0` Il fit pleuvoir sur eux la manne pour nourriture, / Il leur donna le blé du ciel.
 - `80942` Car il a satisfait l’âme altérée, / Il a comblé de biens l’âme affamée.
+- `cc97d` icône d’accueil
+- `57681` ) / Garde le pouce sur une flèche.
+- `d1c2b` le doigt était encore posé : il bouge
+- `00b09` s après
+- `42113` page cachée
 - `7d17c` **le héros** : Cette fois, je me souviens de tout.
 - `04e2b` **le héros** : Alors, dans tous ces psaumes, c’était déjà toi.
 - `27268` **Jésus** : Suis-moi.

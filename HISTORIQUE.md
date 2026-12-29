@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.31.4 (29 décembre 2026)
+
+- Sur téléphone : la sélection de texte, la loupe et le défilement élastique ne peuvent plus gêner un doigt posé sur les commandes. En ajoutant ?tactile à l'adresse du jeu, on voit pourquoi un appui s'est arrêté ; rien n'est envoyé.
+
 ## 2.31.3 (29 décembre 2026)
 
 - Sur iPhone et iPad : le héros ne s'arrête plus quand on garde longtemps le pouce sur une flèche. Le téléphone pouvait annuler l'appui sans que le doigt se soit levé ; le jeu suit maintenant les doigts réellement posés.
