@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.31.1 (29 décembre 2026)
+
+- « Qui part en voyage ? » : le garçon et la fille sont maintenant les personnages peints des cinématiques. Ils respirent, clignent des yeux, changent de pose et ouvrent les bras quand on les vise.
+
 ## 2.31.0 (29 décembre 2026)
 
 - Le héros et l'héroïne ont de nouveaux modèles 3D, plus propres de face, de profil et de dos : bords nets entre les vêtements et la peau, vraie oreille, nez naturel, tresse en volume. Formes faites avec TRELLIS (Microsoft, licence MIT) d'après nos dessins. Les cinématiques gardent leurs dessins peints.
