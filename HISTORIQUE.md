@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.28.7 (29 décembre 2026)
+
+- Mode test pour les essais, éteint en partie normale : un journal des événements du niveau, à télécharger (demande 174).
+
 ## 2.28.6 (29 décembre 2026)
 
 - À Jérusalem, les plateformes ne flottent plus : elles sont fixées aux maisons, ou portées par une tourelle de pierre (demande 152).

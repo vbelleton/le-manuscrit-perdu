@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.28.6)
+# Tous les textes du jeu (version 2.28.7)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -594,6 +594,7 @@ Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le p
 
 ## L’avis du joueur
 
+- `b95fe` Journal des événements
 - `14c4b` Mon avis sur « Le manuscrit perdu »
 - `1e767` Niveaux terminés :
 - `33565` Ce que j’ai préféré :
