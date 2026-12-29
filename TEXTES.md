@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.31.6)
+# Tous les textes du jeu (version 2.32.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -53,6 +53,9 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `b1e65` C’est ici la
 - `e6b53` que l’Éternel a faite : / Qu’elle soit pour nous un sujet d’
 - `43e27` loue l’Éternel ! / Psaume 150.6
+- `e5245` Il court tout seul ! Touche encore pour l’arrêter.
+- `80fc4` Touche une fois, sans rester appuyé.
+- `d72fa` Bravo ! Tu peux aussi garder le pouce appuyé.
 - `0b104` Cours vers la droite.
 - `273ef` Saute par-dessus la marche.
 - `37c6e` Plus haut : reste appuyé en sautant.
@@ -976,6 +979,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `74539` Rien n’a changé.
 - `f9cb0` . C’est gardé.
 - `ee067` Les touches d’origine sont revenues.
+- `215ae` Un toucher : il court seul. Un autre : il s’arrête
 - `43a48` Reste appuyé : plus haut
 - `59cdd` Libérer la lumière
 - `7f97b` La sphère

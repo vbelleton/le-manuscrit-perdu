@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.32.0 (30 décembre 2026)
+
+- Sur téléphone : un toucher bref sur une flèche fait courir le héros tout seul, un autre l'arrête (la flèche devient un carré). Rester appuyé marche toujours. Le tutoriel l'apprend.
+- Un saut un peu trop court ne tombe plus : le héros attrape le bord de la plateforme et grimpe.
+
 ## 2.31.6 (29 décembre 2026)
 
 - Sur téléphone : après un appui annulé par l'appareil, l'élan du héros n'est plus coupé au bord des plateformes ni pendant un saut.
