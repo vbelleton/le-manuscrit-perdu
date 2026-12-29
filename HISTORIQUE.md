@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 2.28.8 (29 décembre 2026)
+
+- Les jarres à parchemin sont solides : on ne passe plus au travers (demandes 165 et 178).
+- La bulle d'un personnage n'apparaît que s'il est arrêté et si on peut lui parler, et on peut lui parler d'un peu plus loin (demandes 163 et 177).
+- La prière en langues commence avant que les ténèbres ne partent : elles tremblent, puis fuient à la fin de la prière (demandes 164 et 180).
+- Dans la fosse et au Temple, la jarre est placée un peu plus tôt.
+- Atelier : page des textes et des voix, et inventaire avec les modèles 3D (demande 167). Liste de musiques libres (demandes 175 et 179).
+
 ## 2.28.7 (29 décembre 2026)
 
 - Mode test pour les essais, éteint en partie normale : un journal des événements du niveau, à télécharger (demande 174).
