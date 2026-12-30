@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.33.1)
+# Tous les textes du jeu (version 2.34.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -63,6 +63,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `e62d5` Baisse-toi et avance sous le rocher.
 - `46d67` Va jusqu’à la lampe.
 - `e1486` Lampe allumée ! Si tu tombes, tu repars d’ici.
+- `94997` Glisse le pouce à droite en sautant : plus tu glisses, plus il va loin.
 - `4d843` Saute par-dessus le trou.
 - `b1527` Un serpent ! Saute dessus, ou par-dessus.
 - `9bfa3` Ta sphère est pleine. Près d’un danger, libère sa lumière.
@@ -981,11 +982,12 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `f9cb0` . C’est gardé.
 - `ee067` Les touches d’origine sont revenues.
 - `ec909` Appui long : il continue seul. Un toucher : il s’arrête
+- `e4c79` Reste appuyé : plus haut. Glisse le pouce : il saute de ce côté
 - `43a48` Reste appuyé : plus haut
 - `59cdd` Libérer la lumière
 - `7f97b` La sphère
 - `0b154` : libérer la lumière de ta sphère.
-- `32ded` Les flèches en bas pour courir. Le gros bouton Saut, ou la moitié droite de l’écran, pour sauter : reste appuyé pour sauter plus haut. La sphère bleue en haut libère sa lumière.
+- `fd72b` Les flèches en bas pour courir. Le gros bouton Saut, ou la moitié droite de l’écran, pour sauter : reste appuyé pour sauter plus haut, glisse le pouce pour choisir le côté et la force. La sphère bleue en haut libère sa lumière.
 - `93918` ou un clic, reste appuyé pour sauter plus haut.
 - `b76d6` libère la lumière de ta sphère.
 - `f69e6` ramasser une étoile

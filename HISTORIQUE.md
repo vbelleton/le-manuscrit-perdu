@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.34.0 (30 décembre 2026)
+
+- Sur téléphone, le bouton Saut se dirige : en y glissant le pouce, on choisit le côté et la force du saut. Un simple appui saute comme avant. Le tutoriel le montre au premier trou.
+
 ## 2.33.1 (30 décembre 2026)
 
 - Un simple saut à côté d'une plateforme suffit pour s'y accrocher, sans toucher une flèche.
