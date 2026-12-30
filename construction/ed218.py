@@ -15,7 +15,7 @@ r("const parchemin_={\n","""const parchemin_={
   const w=s.scale.width,X_=g?.b?.map(b=>b.x),z=X_?Math.min(this.zoom(s),w/(Math.max(...X_)-Math.min(...X_)+136)):this.zoom(s),L=Math.min(560,w/z-64),f=Math.max(o.f,Math.min(o.f*1.5,24/z));q.pt_=1;q.style.wordWrapCallback=(t,T)=>{const x=T.context;x.font=T.style._font;return this.lignes(t,x,L).join('\\n')};q.setFontSize(f);q.updateText();const bas=Math.min(o.y+(1-q.originY)*o.h,g?g.y-54:1e9);q.y=bas-(1-q.originY)*q.height;q.scaleY=e;return 1},
  // l'énigme proche, en entier dans l'écran : son milieu et le grossissement qu'il faut
  vise(s){if(!this.petit(s)||!$('titre').hidden)return null;const h=s.h,w=s.scale.width,E=s.en;
-  for(const g of s.enigmes_||[]){if(!g.b[0].active)continue;const n=g.n>=g.ordre.length;if(n&&!g.finie_)g.finie_=s.time.now;if(n&&(g.muette_||s.time.now-g.finie_>2500))continue;if(this.zone(h,g))return{x:g.x,z:Math.min(this.zoom(s),w/((g.bord-170)*2+136),E?.q&&Math.abs(E.x-g.x)<200?w/470:9)}}
+  for(const g of s.enigmes_||[]){if(!g.b[0].active)continue;const n=g.n>=g.ordre.length;if(n&&!g.finie_)g.finie_=s.time.now;if(n&&(g.muette_||s.time.now-g.finie_>2500))continue;if(this.zone(h,g))return{x:g.x,z:Math.min(this.zoom(s),w/((g.bord-PARCHEMIN_SEUILS.BORD_MARGE_PX)*2+136),E?.q&&Math.abs(E.x-g.x)<200?w/470:9)}}
   if(E&&!E.fini&&!E.q&&Math.abs(h.x-E.x)<330&&Math.abs(h.y-E.sol)<400)return{x:E.x,z:Math.min(this.zoom(s),w/470)};return null},
  // le grossissement visé pendant une énigme
  zoom:s=>Math.max(s.zb,Math.min(1.1,s.scale.width/390,(s.scale.height-60)/330)),
