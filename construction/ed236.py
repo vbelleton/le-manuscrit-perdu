@@ -20,7 +20,7 @@ r("$('introa').onclick=()=>{mets(!pause_());$('introv').focus()};",
 r("return Math.round(base*(900+800*REGL.silence)/1700)};",
   "return typeof enchaine_==='function'&&enchaine_()&&parle_?250:Math.round(base*(900+800*REGL.silence)/1700)};")
 r("const minimum=parle_?Math.min(ms,L[k]?.g?3000:0):ms*1.35;",
-  "const minimum=parle_?Math.min(ms,L[k]?.g?3000:0):L[k]?.pauseCourte?ms:ms*1.35;")
+  "const rapide=parle_&&typeof enchaine_==='function'&&enchaine_(),minimum=parle_?(rapide?0:Math.min(ms,L[k]?.g?3000:0)):L[k]?.pauseCourte?ms:ms*1.35;")
 r("let base=650;if(/(?:…|\\.\\.\\.)$/.test(texte))",
   "if(e.pauseCourte)return 0;let base=650;if(/(?:…|\\.\\.\\.)$/.test(texte))")
 r("{d:'chambre',t:'',ms:4200}","{d:'chambre',t:'',ms:1700,pauseCourte:1}")
