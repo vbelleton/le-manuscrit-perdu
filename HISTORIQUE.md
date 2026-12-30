@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.36.1 (30 décembre 2026)
+
+- La musique se tait pendant l'explication des démons, puis elle reprend (demande 202).
+
 ## 2.36.0 (30 décembre 2026)
 
 - Leçon à Jérusalem : ce que tu sais déjà faire n'est plus demandé ; le jeu te félicite et passe à la suite (demande 195).
