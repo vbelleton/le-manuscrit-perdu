@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.37.0)
+# Tous les textes du jeu (version 2.38.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -305,10 +305,14 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 
 ## Commun aux niveaux
 
+- `968c6` La voilà !
 - `85f84` Tu pars déjà ?
 - `a042e` Des étoiles restent derrière
 - `ea29c` Une étoile reste derrière
+- `bb8eb` Tu as vu où elle est. Tu peux encore aller la chercher.
+- `5372e` Tu as vu où elle est. Tu pourras la chercher en rejouant ce niveau.
 - `72bb5` On ne peut plus revenir en arrière d’ici : tu pourras
+- `0dedc` Me la montrer (−
 - `2b3f8` Reviens ici quand tu auras fini de chercher.
 - `3d2ff` Le niveau terminé
 - `9699f` La moitié des étoiles ramassées
@@ -1360,6 +1364,11 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `e84e3` tout près d’ici
 - `43b69` derrière toi
 - `71914` Tout près
+
+## Autres : aideEtoiles
+
+- `52fc6` Aide pour les étoiles
+- `9c57f` À la fin du niveau
 
 ## Autres : MUR
 

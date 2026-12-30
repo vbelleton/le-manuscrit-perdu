@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 2.38.0 (31 décembre 2026)
+
+- Quand il manque une étoile à la fin d'un niveau, tu peux la voir contre 50 points : la caméra te la montre, puis tu choisis de la chercher ou de continuer (demande 168).
+- Nouveau réglage « Aide pour les étoiles » : jamais, à la fin du niveau, ou toujours.
+- La question de fin ne compte plus les étoiles que tu as déjà dans ton sac.
+
 ## 2.37.0 (30 décembre 2026)
 
 - « Mes psaumes » montre les 150 psaumes du livre : ceux que tu as trouvés d'abord, puis ceux qui restent à trouver (demande 158, première étape).
