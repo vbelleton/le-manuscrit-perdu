@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 2.35.1 (30 décembre 2026)
+
+- Les inscriptions se transforment jusqu'au bout dès qu'on arrive devant : plus besoin d'aller tout à droite (demande 191).
+- La bulle du bouclier entoure aussi la tête, et une flèche à hauteur de tête n'est plus sans effet (demande 193).
+- À Jérusalem, la classe passe devant les étals et les poteaux des auvents au lieu de les traverser (demande 194).
+- Psaume 118.22 : « est devenue » s'écrit sans majuscule et se prononce bien (demande 116).
+- Après « Non, je cherche encore », plus de « Du premier coup ! » en retard (demande 196).
+
 ## 2.35.0 (30 décembre 2026)
 
 - Sur téléphone, un joystick remplace les flèches : un peu, le héros marche ; à fond, il court ; vers le bas, il se baisse, ou glisse en pleine course. Lever le pouce l'arrête.

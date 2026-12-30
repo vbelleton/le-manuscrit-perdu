@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.35.0)
+# Tous les textes du jeu (version 2.35.1)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -448,7 +448,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `34b46` Connexion retrouvée.
 - `e172c` Touche « Partager », puis « Sur l’écran d’accueil ». Le jeu marchera ensuite sans connexion.
 - `21b5d` Nos pieds s’arrêtent / Dans tes portes, Jérusalem !
-- `cf452` La pierre qu’ont rejetée ceux qui bâtissaient / Est devenue la principale de l’angle.
+- `6b2eb` La pierre qu’ont rejetée ceux qui bâtissaient / est devenue la principale de l’angle.
 - `0a0dd` Il ne permettra point / que ton pied chancelle.
 - `a0d5b` Du rocher il fit jaillir des sources, / Et couler des eaux comme des fleuves.
 - `3a22e` L’Éternel est mon berger : je ne manquerai de rien.

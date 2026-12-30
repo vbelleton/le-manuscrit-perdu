@@ -1,0 +1,16 @@
+// bulle et bouton « Parler » (demande 163) : près d'un camarade arrêté, ils ne clignotent pas
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const W=+process.argv[2]||390,Hh=+process.argv[3]||760,b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},c=await b.newContext({viewport:{width:W,height:Hh},hasTouch:true,isMobile:true}),p=await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1;localStorage.combat=1});
+await p.goto('file:///tmp/w/jeu/vite.html');await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');await p.click('#jouer');await p.waitForTimeout(800);
+await p.evaluate(()=>{partie.scene.start('jerusalem')});await p.waitForFunction(()=>partie.scene.key==='jerusalem'&&partie.h&&!partie.busy);
+
+// 194 : pieds de chaque camarade contre le dessus des caisses, pendant tout le trajet
+const R=await p.evaluate(async()=>{const J=partie.sols.filter(q=>q[1]>700&&q[1]<1000),o={};partie.h.body.reset(700,900);const t0=performance.now();while(performance.now()-t0<14000){await new Promise(requestAnimationFrame);if(partie.classe.every(e=>e.x>=e.but-2))break;for(const e of partie.classe)for(const[X,Y,L]of J)if(e.x>X&&e.x<X+L&&e.pied>Y+10){const k=e.n+' caisse '+X;o[k]=Math.max(o[k]||0,Math.round(e.pied-Y))}}return{caisses:J,dedans:o,places:partie.classe.map(e=>[e.n,Math.round(e.x),e.but])}});console.log('194',JSON.stringify(R));
+// 193 : la bulle et la tête
+await p.evaluate(()=>{__jeu('ligne.vide();voix.coupe()');partie.p.bouclier=1;partie.h.body.reset(700,900)});await p.waitForTimeout(1200);await p.evaluate(()=>{__jeu('T.b=1')});await p.waitForTimeout(400);
+console.log('193',JSON.stringify(await p.evaluate(()=>({h:partie.h.y,haut:partie.h.body.top,bulle:partie.bulle&&[partie.bulle.y-44,partie.bulle.y+44]}))));await p.evaluate(()=>{__jeu('T.b=0')});
+// 196 : une épreuve réussie en l'air juste avant la fin, puis « Non, je cherche encore »
+console.log('196',JSON.stringify(await p.evaluate(async()=>{const d=ms=>new Promise(r=>setTimeout(r,ms)),vu=[],t0=performance.now(),o=new MutationObserver(()=>{for(const e of document.querySelectorAll('body *'))if(!e.children.length&&/Du premier coup !/.test(e.textContent)&&e.offsetParent)vu.push(Math.round(performance.now()-t0))});o.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true});
+partie.h.body.reset(700,700);await d(60);partie.epreuve(0,700,800);const air=!partie.auSol_();partie.fini=1;partie.stop();partie.confirme_(()=>{},()=>partie.revient_(1,()=>{}));await d(1500);const n=document.getElementById('rester'),avant=vu.length;const tc=Math.round(performance.now()-t0);n?.click();await d(5000);return{air,bouton:!!n,avant,clic:tc,premier:vu[0],apres:vu.filter(x=>x>tc).slice(0,3)}})));await p.screenshot({path:'/tmp/kk/t196.png'});
+await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})
