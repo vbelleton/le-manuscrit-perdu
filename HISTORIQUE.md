@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 2.38.1 (31 décembre 2026)
+
+- En rejouant un niveau, le jeu propose aussi de montrer une étoile déjà gagnée une autre fois (demande 168).
+
 ## 2.38.0 (31 décembre 2026)
 
 - Quand il manque une étoile à la fin d'un niveau, tu peux la voir contre 50 points : la caméra te la montre, puis tu choisis de la chercher ou de continuer (demande 168).

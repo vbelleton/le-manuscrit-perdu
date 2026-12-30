@@ -14,7 +14,8 @@ r("difficulte.choix(),betes.choix(),vibre.choix(),soustitres.choix()",
   "difficulte.choix(),betes.choix(),vibre.choix(),aideEtoiles.choix(),soustitres.choix()",2)
 r("'lumiere','courage','notes5','vibre','combat'",
   "'lumiere','courage','notes5','vibre','aideEtoiles','combat'")
-r(" manqueN_(){return"," etoilesManquantes_(){const k=this.scene.key;return(this.et||[]).filter((e,i)=>!e.pris&&!tresor.uniques.has(k+i))}\n manqueN_(){return")
+# même compte que le bilan : une étoile gagnée une autre fois mais pas dans cette partie manque aussi
+r(" manqueN_(){return"," etoilesManquantes_(){return(this.et||[]).filter(e=>!e.pris)}\n manqueN_(){return")
 
 i=s.index(" confirme_(suite,reste){")
 j=s.index("\n // retour dans le niveau",i)
