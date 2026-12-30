@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 2.36.0 (30 décembre 2026)
+
+- Leçon à Jérusalem : ce que tu sais déjà faire n'est plus demandé ; le jeu te félicite et passe à la suite (demande 195).
+- La phrase des commandes à la manette n'est plus coupée après « Gâchette R1 : », et les autres phrases à deux-points non plus (demande 157).
+- Le tutoriel apprend la glissade, devant le premier serpent (demande 170, première partie).
+- Au désert, les derniers rebords qui s'effritent sont bien écartés : on voit qu'il faut sauter (demande 171, premier niveau).
+
 ## 2.35.1 (30 décembre 2026)
 
 - Les inscriptions se transforment jusqu'au bout dès qu'on arrive devant : plus besoin d'aller tout à droite (demande 191).

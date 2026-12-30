@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.35.1)
+# Tous les textes du jeu (version 2.36.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -66,7 +66,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `e1486` Lampe allumée ! Si tu tombes, tu repars d’ici.
 - `94997` Glisse le pouce à droite en sautant : plus tu glisses, plus il va loin.
 - `4d843` Saute par-dessus le trou.
-- `b1527` Un serpent ! Saute dessus, ou par-dessus.
+- `0b16e` Un serpent ! Baisse-toi en courant : tu glisses et tu le renverses. Ou saute dessus.
 - `9bfa3` Ta sphère est pleine. Près d’un danger, libère sa lumière.
 - `44fa9` Continue !
 - `9883d` Bravo ! Chaque mot juste remplit la sphère. Avance.
@@ -505,6 +505,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `4ed3a` Si tu recommences l’histoire, tes étoiles, tes personnages et tes psaumes restent à toi. Pour repartir de zéro, choisis une autre partie.
 - `56f6b` Recommencer l’histoire
 - `b2a65` Tu sais l’essentiel. Le reste, tu vas le découvrir.
+- `3a611` Bravo, déjà fait !
 - `01124` Arrêter la lecture du
 - `aed97` Tout reprendre au début ? Appuie encore
 - `9710f` Gauche et droite : activé

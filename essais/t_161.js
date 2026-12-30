@@ -17,7 +17,6 @@ function sim(lignes,{audio=1000,silence=1,minimum=5000,pause=0,cache=0,stop=0}={
    setTimeout:(f,ms)=>{timers.set(++id,{f,at:now+ms});return id},
    clearTimeout:i=>timers.delete(i),
    avance:()=>{advanced=now}};
- c.cachee=()=>!!c.document.hidden;
  vm.createContext(c);
  const api=vm.runInContext(code,c);
  api.veille(0,0,minimum);
