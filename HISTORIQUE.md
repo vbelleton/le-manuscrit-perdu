@@ -1,5 +1,15 @@
 # Historique des versions
 
+## 2.39.0 (31 décembre 2026)
+
+- Le désert : le vide avant le premier pupitre est moins large, et une chute ramène juste avant, plus au début du niveau.
+- La phrase du haut garde sa largeur sur un petit écran, même avec le bouclier (demande 206).
+- La mer : l'alerte sonne dès l'entrée dans le passage, et l'eau attend la fin de la voix (demande 207).
+- Les parchemins des inscriptions sont là dès le début, roulés. Rester au milieu suffit pour les ouvrir (demande 208).
+- « Béthesda » est prononcé en entier (demande 211).
+- Les étoiles sont centrées sur leurs plateformes, dans tous les niveaux (demande 212).
+- Aux pains, la personne au milieu de chaque groupe correspond à la voix entendue (demande 213).
+
 ## 2.38.1 (31 décembre 2026)
 
 - En rejouant un niveau, le jeu propose aussi de montrer une étoile déjà gagnée une autre fois (demande 168).

@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.38.1)
+# Tous les textes du jeu (version 2.39.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -96,10 +96,10 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `0a6ea` Nos pieds s’arrêtent / Dans tes portes, Jérusalem ! Psaume 122.2
 - `44ca2` Les pèlerins chantaient ce psaume en arrivant ici. Vas-y, entre !
 - `e6915` Presque ! Par où entre-t-on dans une ville ?
-- `72512` On reste groupés ! Direction les fouilles.
-- `0bec7` Dans quelle langue était-ce écrit ?
 - `b556f` C’est de l’hébreu, la langue des Psaumes.
 - `ee07b` Regarde les lettres du mur : elles sont carrées et se lisent de droite à gauche.
+- `72512` On reste groupés ! Direction les fouilles.
+- `0bec7` Dans quelle langue était-ce écrit ?
 - `790be` La lampe s’est allumée toute seule !
 - `1b4d1` Le psaume 119 a 22 strophes, comme les 22 lettres de l’alphabet hébreu.
 - `d37d6` Appuie plus longtemps sur Saut pour sauter plus haut.
