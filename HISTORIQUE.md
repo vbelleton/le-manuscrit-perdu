@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.35.0 (30 décembre 2026)
+
+- Sur téléphone, un joystick remplace les flèches : un peu, le héros marche ; à fond, il court ; vers le bas, il se baisse, ou glisse en pleine course. Lever le pouce l'arrête.
+- Réglages, « Déplacement » : Joystick ou Flèches, au choix.
+
 ## 2.34.0 (30 décembre 2026)
 
 - Sur téléphone, le bouton Saut se dirige : en y glissant le pouce, on choisit le côté et la force du saut. Un simple appui saute comme avant. Le tutoriel le montre au premier trou.

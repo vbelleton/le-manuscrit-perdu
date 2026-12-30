@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.34.0)
+# Tous les textes du jeu (version 2.35.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -53,6 +53,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `b1e65` C’est ici la
 - `e6b53` que l’Éternel a faite : / Qu’elle soit pour nous un sujet d’
 - `43e27` loue l’Éternel ! / Psaume 150.6
+- `e2bc3` Pousse vers la droite : un peu pour marcher, à fond pour courir.
 - `6054a` Lâche : il court tout seul ! Touche encore pour l’arrêter.
 - `f41e9` Garde le pouce appuyé un moment.
 - `03b58` Bravo ! Un appui court le fait avancer d’un pas.
@@ -981,13 +982,16 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `74539` Rien n’a changé.
 - `f9cb0` . C’est gardé.
 - `ee067` Les touches d’origine sont revenues.
+- `15fdd` Un peu : il marche. À fond : il court
 - `ec909` Appui long : il continue seul. Un toucher : il s’arrête
 - `e4c79` Reste appuyé : plus haut. Glisse le pouce : il saute de ce côté
 - `43a48` Reste appuyé : plus haut
 - `59cdd` Libérer la lumière
 - `7f97b` La sphère
 - `0b154` : libérer la lumière de ta sphère.
-- `fd72b` Les flèches en bas pour courir. Le gros bouton Saut, ou la moitié droite de l’écran, pour sauter : reste appuyé pour sauter plus haut, glisse le pouce pour choisir le côté et la force. La sphère bleue en haut libère sa lumière.
+- `4fc42` Le joystick à gauche pour avancer : un peu pour marcher, à fond pour courir, vers le bas pour se baisser.
+- `63524` Les flèches en bas pour courir.
+- `d7882` Le gros bouton Saut, ou la moitié droite de l’écran, pour sauter : reste appuyé pour sauter plus haut, glisse le pouce pour choisir le côté et la force. La sphère bleue en haut libère sa lumière.
 - `93918` ou un clic, reste appuyé pour sauter plus haut.
 - `b76d6` libère la lumière de ta sphère.
 - `f69e6` ramasser une étoile
