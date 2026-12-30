@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 2.37.0 (30 décembre 2026)
+
+- « Mes psaumes » montre les 150 psaumes du livre : ceux que tu as trouvés d'abord, puis ceux qui restent à trouver (demande 158, première étape).
+- Un psaume trouvé se lit en entier, quatre versets à la fois, à partir du verset rencontré.
+- Vingt-deux nouveaux psaumes sont cachés dans les niveaux. Une partie où tout était déjà trouvé garde le livre entier.
+- Accents des majuscules rétablis dans le texte des psaumes (À, É, Ô).
+
 ## 2.36.1 (30 décembre 2026)
 
 - La musique se tait pendant l'explication des démons, puis elle reprend (demande 202).

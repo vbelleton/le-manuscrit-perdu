@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.36.1)
+# Tous les textes du jeu (version 2.37.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -783,9 +783,14 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `446e4` Tu as rencontré tous les psaumes du voyage. Le livre entier est à toi : 150 psaumes.
 - `142af` psaumes trouvés
 - `10c3d` psaume trouvé
+- `7029e` Aucun psaume trouvé pour le moment
+- `3c66f` . Le livre en compte 150.
 - `c9f3d` Récompense : 30 étoiles dans ton sac !
 - `afe3e` à écouter
-- `7aee1` Psaume à trouver :
+- `f014e` , à trouver
+- `c05f5` À trouver
+- `b573b` ← Page d’avant
+- `6848c` Page suivante →
 - `eada1` Le texte n’a pas pu se charger.
 
 ## Mes psaumes
