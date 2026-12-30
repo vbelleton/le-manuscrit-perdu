@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 2.36.0 (30 décembre 2026)
+
+- Bibliothèque dans le menu : les 150 psaumes, Louis Segond 1910, pages de quatre versets. Un rouleau scellé tant que le psaume n’est pas trouvé.
+- Vingt psaumes à trouver : dix-neuf rouleaux cachés dans les niveaux, et le psaume 84 déjà au Temple.
+- Les sauvegardes d’avant gardent étoiles, lieux et psaumes déjà rencontrés.
+
 ## 2.35.1 (30 décembre 2026)
 
 - Les inscriptions se transforment jusqu'au bout dès qu'on arrive devant : plus besoin d'aller tout à droite (demande 191).
