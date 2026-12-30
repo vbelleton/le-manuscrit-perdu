@@ -1,0 +1,21 @@
+# 2.33.1 : une plante ne traverse plus jamais un étal, un auvent, un poteau ou un mur (tous les niveaux) : on relève la place de chaque élément construit, puis on plante
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:100])
+    s=s.replace(a,b)
+r("const I=g.index;if(I)for(let i=0;i<I.count;i++)t.i.push(base+I.getX(i));","if(gene&&!gene.pousse){const B=g.boundingBox;if(B.max.z>-215&&B.min.z<80)gene.B.push([B.min.x,-B.max.y,B.max.x,-B.min.y,B.min.z,B.max.z])}\n  const I=g.index;if(I)for(let i=0;i<I.count;i++)t.i.push(base+I.getX(i));")
+r("(LIEUX3[s.lieu3||cle]||LIEUX3.desert)(s);gene=null;","(LIEUX3[s.lieu3||cle]||LIEUX3.desert)(s);gene.pousse=1;for(const q of gene.file)q();window.__veg&&window.__veg(gene);gene=null;")
+r("return{G,sols:A.filter(q=>q[1]>0)}}","return{G,B:[],file:[],N:[],sols:A.filter(q=>q[1]>0)}}")
+r("if(g===1&&!v&&z<-70)continue;","const m=z<-110&&(g===1||g===2)?26:0;")
+r("Y1>c+3&&Y0<e)return 1}return 0},","Y1>c+3&&Y0<e)return 1}\n   for(const[a,c,d,e,z0,z1]of gene.B)if(z1>z-7&&z0<z+7)for(const[X0,Y0,X1,Y1]of b)if(X1>a+2&&X0<d-2&&Y1>c+3&&Y0<e-3)return 1;return 0},")
+r("if(F)E[k]=(x,y,z,s=1,...a)=>{const X=place_(x,y,z,w*s,h*s,t*s,v);if(X!==null)F(X,y,z,s,...a)}}","if(F)E[k]=(x,y,z,s=1,...a)=>{const va=()=>{const X=place_(x,y,z,w*s,h*s,t*s,v);if(gene&&window.__veg)gene.N.push([k,x,y,z,X,w*s,h*s,t*s]);if(X!==null)F(X,y,z,s,...a)};gene&&!gene.pousse?gene.file.push(va):va()}}")
+r("for(const o of s.children.list){const k=o.texture?.key;if(k==='porte')G.push","for(const o of s.physics?.world?.staticBodies||[]){const k=o.gameObject?.texture?.key;if(!o.enable||o.y<=0)continue;if(k==='parche')G.push([o.x-6,o.y-6,o.x+o.width+6,o.y+o.height+6,2]);else if(o.width>=60&&o.height<=60&&o.checkCollision.up)G.push([o.x-4,o.y,o.x+o.width+4,o.y+Math.max(o.height,34),1])}\n  for(const o of s.children.list){const k=o.texture?.key;if(/^(granderoule|roule)/.test(k)&&o.visible)G.push([o.x-o.displayWidth/2,o.y-o.displayHeight/2,o.x+o.displayWidth/2,o.y+o.displayHeight/2,2]);if(k==='porte')G.push")
+r("place_=(x,y,z,w,h,t,v)=>{","voisin_=(x,y,w)=>gene.P.some(([a,b,c])=>Math.abs(c-y)<9&&x+w>a&&x-w<b),place_=(x,y,z,w,h,t,v,bas)=>{")
+r("&&!touche_(x+d,y,w,h,t,v,z))return x+d;return null}","&&!touche_(x+d,y,w,h,t,v,z)&&!(bas&&voisin_(x+d,y,w)))return x+d;return null}")
+r("[0,24,-24,48,-48,80,-80])if(pied_","[0,24,-24,48,-48,80,-80,112,-112])if(pied_")
+r("B:[],file:[],N:[]","B:[],file:[],N:[],P:[]")
+r("const X=place_(x,y,z,w*s,h*s,t*s,v);if(gene&&window","const bas=k==='pot'||k==='buisson',X=place_(x,y,z,w*s,h*s,t*s,v,bas);if(gene&&X!==null&&z>-215&&(bas||t))gene.P.push([X-(t||w)*s,X+(t||w)*s,y]);if(gene&&window")
+r("['olivier',92,205,20,0]","['olivier',108,205,20,0]")
+r("if(X1>a&&X0<d&&Y1>c+3&&Y0<e)return 1}\n","if(X1>a-m&&X0<d+m&&Y1>c+3-m&&Y0<e+m)return 1}\n")
+r("if(!gene||z<-215)return x;const b=t||w*.8","if(!gene||z<-250)return x;const b=t||w*.8")
+r("if(!gene||z<-250)return x;const b=t||w*.8","if(gene&&t&&z<-250&&z>-650){for(const d of[0,60,-60,120,-120,180,-180])if(!gene.G.some(([a,c,e,f,g])=>g===1&&x+d+w*.7>a-20&&x+d-w*.7<e+20&&c>y-h*1.1&&c<y))return x+d;return null}\n   if(!gene||z<-250)return x;const b=t||w*.8")

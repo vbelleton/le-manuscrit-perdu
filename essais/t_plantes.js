@@ -1,0 +1,8 @@
+// plantes placées, déplacées ou retirées dans chaque niveau ; node t_plantes.js niveau,niveau
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},p=await b.newPage({viewport:{width:900,height:520}});p.setDefaultTimeout(40000);p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,300)));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
+await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1;localStorage.combat=1;window.__veg=g=>{const R={};for(const[k,x,y,z,X]of g.N){const o=R[k]||(R[k]=[0,0,0]);o[X===null?2:X===x?0:1]++}window.VEG={B:g.B.length,R}}});
+await p.goto('file:///tmp/w/jeu/vite.html');await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');await p.click('#jouer');await p.waitForTimeout(400);
+for(const k of process.argv[2].split(',')){await p.evaluate(k=>{jeu.registry.set('direct',1);partie.scene.start(k)},k);await p.waitForFunction(k=>partie.scene.key===k&&partie.h?.body&&!partie.busy,k);console.log(k,'en place/déplacées/retirées',await p.evaluate(()=>{window.VEG=0;const t=performance.now();__jeu('D3').rendu(partie,performance.now(),16);return JSON.stringify([VEG,performance.now()-t|0])}))}
+await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,300));process.exit(1)})

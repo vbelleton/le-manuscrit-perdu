@@ -1,0 +1,3 @@
+require('./pilote')('desert',0,async g=>{console.log(await g.js(`(()=>{const P=partie,h=P.h,b=h.body;P.blesse=()=>{};const L=[];
+const R=b.reset.bind(b);b.reset=(x,y)=>{L.push(['reset',x|0,y|0,new Error().stack.split('\\n').slice(2,5).map(s=>s.trim().slice(0,60)).join('|')]);R(x,y)};
+b.reset(2200,1000-(b.bottom-h.y));for(let f=0;f<60;f++){pas({g:f>2,s:f>2&&f<9});if(f<8||f%6===0)L.push([f,b.x|0,b.bottom|0,P.accro?1:0]);if(P.busy){L.push(['FEN',(document.querySelector('#carte')?.innerText||'').slice(0,120)]);P.busy=false;P.physics.resume();document.querySelector('#carte .go,#carte [data-va]')?.click()}}return JSON.stringify(L)})()`))})

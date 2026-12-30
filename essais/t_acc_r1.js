@@ -1,0 +1,7 @@
+// chaque bord de chaque plateforme solide : un saut un peu court doit finir dessus ; node t_accroche2.js niveau (rapide, image par image)
+const N=process.argv[2]||'jerusalem';require('./pilote')(N,1,async g=>{const r=await g.js(`(()=>{const P=partie,h=P.h,b=h.body,R={bords:0,ok:0,rates:[]},sol=o=>o.gameObject?.texture?.key==='rebord'||P.dur_(o)&&o.checkCollision.left;P.blesse=()=>{};P.tombe=()=>{};P.sauve=()=>{};
+ const dur=(X,Y,W,H)=>P.physics.overlapRect(X,Y,W,H,true,true).some(o=>o!==b&&o.enable&&(o.immovable||o.physicsType===1)&&P.dur_(o)),S=[...P.physics.world.staticBodies].filter(o=>o.enable&&o.width>=60&&sol(o)&&o.gameObject?.texture?.key!=='parche'&&o.y>150).map(o=>[o.x,o.y,o.width]);
+ for(const[x,y,w]of S)for(const c of[1,-1]){const q=c>0?x:x+w;if(dur(c>0?q-45:q+4,y-72,41,185)||dur(c>0?q+3:q-31,y-70,28,64))continue;R.bords++;let fait=0;
+  for(const e of[30,55,78]){P.busy=false;P.physics.resume();P.accro=0;b.setAllowGravity(true);b.reset(c>0?q-20:q+20,y);b.reset(c>0?q-20:q+20,y+e-(b.bottom-h.y));b.setVelocity(c*150,20);let f=0;for(;f<80;f++){pas({d:c>0,g:c<0});if(P!==partie)return R;if(P.busy){P.busy=false;P.physics.resume();document.querySelector('#carte .go,#carte [data-va]')?.click()}if(b.blocked.down||b.touching.down)if(Math.abs(b.bottom-y)<8)break}
+   if(f<80)fait++;else R.rates.push([x|0,y|0,c,e,b.x|0,b.bottom|0])}if(fait===3)R.ok++}
+ return R})()`);console.log(N,JSON.stringify(r).slice(0,900))})

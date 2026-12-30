@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.33.1 (30 décembre 2026)
+
+- Un simple saut à côté d'une plateforme suffit pour s'y accrocher, sans toucher une flèche.
+- Dans tous les niveaux, arbres, buissons et pots ne traversent plus les étals, les auvents, les poteaux et les murs.
+
 ## 2.33.0 (30 décembre 2026)
 
 - L'élan : après une seconde de course sans s'arrêter, le héros soulève un peu de poussière et son saut va plus loin.
