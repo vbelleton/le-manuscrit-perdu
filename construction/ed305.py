@@ -1,0 +1,5 @@
+# mains des personnages TRELLIS (champ `vrai`) : la main du jeu remplace la leur. L'ancienne laissait des pointes au poignet,
+# et la nouvelle partait de travers quand la main du dessin n'est pas dans le prolongement du bras.
+r("t=lisse_(-.03,.022,s),f=1-t*.62,z=s-(s-Math.min(s,.012))*t;","t=lisse_(-.03,.022,s),f=1-t*.62,z=s-(s-Math.min(s,.012))*t;if(d.vrai&&s>.016)(d.ote_=d.ote_||new Set()).add(i);")
+r("g.setIndex(new T.BufferAttribute(oct(d.f,Uint16Array),1));\n","{let f=oct(d.f,Uint16Array);if(d.ote_){const o=d.ote_,F=[];for(let i=0;i<f.length;i+=3)if(!o.has(f[i])&&!o.has(f[i+1])&&!o.has(f[i+2]))F.push(f[i],f[i+1],f[i+2]);f=new Uint16Array(F)}g.setIndex(new T.BufferAttribute(f,1))}\n")
+r("for(let k=0;k<3;k++)D[k]/=l;for(let i=0;i<n;i++){let w=0;for(let j=0;j<4;j++)if(si[i*4+j]===b||si[i*4+j]===b+1)w+=sw[i*4+j];if(w<.02)continue;","for(let k=0;k<3;k++)D[k]/=l;if(d.vrai)sem.main[q]=[...D];for(let i=0;i<n;i++){let w=0;for(let j=0;j<4;j++)if(si[i*4+j]===b||si[i*4+j]===b+1)w+=sw[i*4+j];if(w<.02)continue;")
