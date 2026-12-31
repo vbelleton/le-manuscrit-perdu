@@ -4376,7 +4376,7 @@ const vivant_=(m,v,yaw,n)=>{const x=v.getContext('2d'),c=CORPS_(),V={},b=v.close
 function heros3d(sc){const cle='h3d',R=4;if(!sc.textures.exists(cle))sc.textures.createCanvas(cle,72*R,76*R);const tx=sc.textures.get(cle),cx=tx.getContext(),ro=sc.role&&!sc.avant_?sc.role:0,b=A3.heros=A3.heros&&A3.hk===ro?A3.heros:A3.bonhomme(ro?{...TROUPE.find(p=>p.k===ro).q,...tresor.vus.includes(ro)?{}:{harpe:0}}:TROUPE.find(p=>p.k===tresor.qui&&ouvert_(p))?.q||TENUE),im=(A3.hk=ro,sc.hero3?.clear(),sc.add.image(0,0,cle).setOrigin(.5,72/76)).setScale(1.220/R).setDepth(10);
  let ph=0,yaw=.9,tas=0,air=false,eti=0,pla=1,gl_=0,bas_=0,vb_=0,phb=0;const c=CORPS_(),V={};let mim=0,mimT=0,cour=0,chute=0,sem=null;let choc=-9e3,vy0=0,vx0=0;
  const sty=ro||(ouvert_(TROUPE.find(p=>p.k===tresor.qui)||TROUPE[0])?tresor.qui:'toi'),p3=D3&&new b.g.position.constructor(),lieu=(o,P,dx=0,dy=0)=>{o.updateWorldMatrix(true,false);p3.setFromMatrixPosition(o.matrixWorld);P.x=p3.x+dx;P.y=-p3.y+dy};
- return{im,geste:0,plein:0,main:!!D3,file:[],prend(e){const t=sc.time.now;if(t-(this.prise??-9e3)>260)this.prise=t;this.file.push({e,x:e.x,y:e.y,t})},vole(t){const G=GESTES[sty]||GESTES.toi,H=o=>{const P={x:0,y:0};lieu(o,P);return P},v=sc.vise,A={v,h:sc.h,main:()=>{const P=H(b.main[v>0?1:0]);P.y-=10;return P},sac:()=>{const P=H(b.bag);P.y-=b.hanche?2:10;return P},coeur:()=>{const P=H(b.corps);P.x+=v*7;P.y-=13;return P},tete:()=>H(b.tete),bout:()=>{const l=(b.g.userData.bout||[b.main[0]]).map(H);return l[0].y<(l[1]||l[0]).y?l[0]:l[1]||l[0]}};
+ return{im,geste:0,touche:-9e3,plein:0,main:!!D3,file:[],prend(e){const t=sc.time.now;if(t-(this.prise??-9e3)>260)this.prise=t;this.file.push({e,x:e.x,y:e.y,t})},vole(t){const G=GESTES[sty]||GESTES.toi,H=o=>{const P={x:0,y:0};lieu(o,P);return P},v=sc.vise,A={v,h:sc.h,main:()=>{const P=H(b.main[v>0?1:0]);P.y-=10;return P},sac:()=>{const P=H(b.bag);P.y-=b.hanche?2:10;return P},coeur:()=>{const P=H(b.corps);P.x+=v*7;P.y-=13;return P},tete:()=>H(b.tete),bout:()=>{const l=(b.g.userData.bout||[b.main[0]]).map(H);return l[0].y<(l[1]||l[0]).y?l[0]:l[1]||l[0]}};
  this.file=this.file.filter(o=>{const e=o.e,p=(t-o.t)/G.d;if(!e.active)return 0;if(p>=1){e.setVisible(false).setAngle(0);this.plein=1;(G.fin||finEtoile)();return 0}const P=G.va(p,o,A);e.setPosition(P.x,P.y).setScale(P.s);if(G.note)G.note(p,o);return 1})},maj(t,dt){this.plein*=Math.exp(-dt/110);b.bag.scale.set(1+this.plein*.35,1+this.plein*.35,1+this.plein*.7);const h=sc.h,v=h.body.velocity,sol=h.body.blocked.down||h.body.touching.down,vit=Math.abs(v.x);ph+=vit*dt/1000*6.283/PAS_;let w;
   if(sc.garde)w={j1:.35,p1:.45,j2:-.35,p2:.5,b1:1.500,b2:1.500,c1:.5,c2:.5,l:.12,y:3,q:-1};
   else if(!sol){const m=Math.max(-1,Math.min(1,v.y/420)),a=Math.max(0,-m),d=Math.max(0,m),s=1-a-d;w={oa:.12*a+.2*s+.42*d,tw:.12*a-.1*d,j1:1.25*a+1.15*s+.5*d,p1:1.35*a+1.55*s+.52*d,j2:-.35*a+.35*s-.12*d,p2:.35*a+1.35*s+.5*d,b1:2.65*a+1.9*s+1.75*d,b2:-.95*a+.6*s+1.5*d,c1:.2*a+.5*s+.35*d,c2:.7*a+.8*s+.35*d,l:.14*a+.1*s+.06*d,y:0,q:-1.2+1.5*d,e1:.9*a+.5*s+.05*d,e2:1.1*a+.8*s+.2*d,ch:-.35*a+.9*d,t:-.18*a+.12*d,v:4*s}}
@@ -4394,6 +4394,7 @@ function heros3d(sc){const cle='h3d',R=4;if(!sc.textures.exists(cle))sc.textures
   if(boule>.01){const R={j1:1.75,j2:1.5,p1:2.05,p2:1.95,b1:1.05,b2:.85,c1:1.25,c2:1.35,oa:.16,l:.42,q:-.5,e1:.2,e2:.2,ch:.3,t:.34,tw:0,v:0};for(const n in R)w[n]=(w[n]||0)+(R[n]-(w[n]||0))*boule*.88}
   if(sc.accro){const m=sc.accro.m,R={b1:m?1.5:2.75,b2:m?1.35:2.6,c1:m?.9:.2,c2:m?.9:.25,j1:m?1.5:.55,p1:m?1.7:.9,j2:m?.2:.15,p2:m?.8:.6,l:m?.3:.04,q:-.4,e1:.3,e2:.5,oa:.1,t:-.12,tw:0,v:0};for(const n in R)w[n]=(w[n]||0)+(R[n]-(w[n]||0))*.9}
   if(sc.elan&&sol)w.l=(w.l||0)+.12;if(sc.elanVol&&!sol&&!sc.accro)w.l=(w.l||0)+.2;
+  if(t>=this.geste){const q=(t-this.touche)/420;if(q>=0&&q<1){const p=Math.sin(Math.PI*q),n=sc.vise>0?'2':'1',l=n==='2'?'1':'2';w['b'+n]=(w['b'+n]||0)*(1-p)+(2.980-.05*Math.sin(q*Math.PI*3))*p;w['c'+n]=(w['c'+n]||0)*(1-p)+(.07+.08*(1-p))*p;w['b'+l]=(w['b'+l]||0)*(1-p)+(-.30)*p;w['c'+l]=(w['c'+l]||0)*(1-p)+.850*p;w.tw=(w.tw||0)+.08*p}}
   if(t<this.geste){w.b1=1.650;w.c1=.05}
   const G=GESTES[sty]||GESTES.toi,k=(t-(this.prise??-9e3))/(G.d+40),ouv=!G.fait&&k>0&&k<1.050?Math.min(1,k*4,(1.050-k)*7):0;if(k<1&&G.fait)G.fait(k,w,sc.vise>0?'2':'1',sc.vise>0?'1':'2',sol&&vit<20);b.rab.rotation.x+=(1.700*ouv-b.rab.rotation.x)*.4;if(k<1&&!G.fait){const z=Math.min(1,Math.max(0,(k-.3)/.38)),q=z*z*(3-2*z);const n=sc.vise>0?'2':'1';w['b'+n]=1.700+(b.hanche?-1.950:2.250)*q;w['c'+n]=.1+(b.hanche?.25:2.100)*q;w.t=(w.t||0)-.22*(1-q)}
   if(!sol&&!sc.garde){const d=Math.max(0,Math.min(1,v.y/420));w.m1??=.12+.1*d;w.m2??=.12+.1*d;w.po=.1}else if(vit>20)w.m1??=.92,w.m2??=.92;
@@ -4520,6 +4521,13 @@ const retourEtoile_=({sols=[],etoiles=[],hero,double:db=0,portes=[],referme=0,mo
    if(e.x>=u.a-175&&e.x<=u.b+175&&e.y<=u.y+12&&e.y>=u.y-montee-86)return true}
   for(const v of noeuds)if(!vu.has(v)&&passe(u,v)){vu.add(v);file.push(v)}}
  return false};
+const PARCHEMIN_SEUILS={
+ DELAI_REENROULEMENT_MS:2600,
+ ZONE_MARGE_HORIZONTALE_PX:90,
+ ZONE_MARGE_VERTICALE_PX:340,
+ DESSOUS_DEMI_LARGEUR_PX:105,
+ DESSOUS_MARGE_HAUT_PX:90,
+ BORD_MARGE_PX:170};
 const parchemin_={
  petit:s=>(s.zb||9)<1.1,
  // des lignes de longueurs voisines, jamais un mot tout seul à la fin
@@ -4531,12 +4539,12 @@ const parchemin_={
   const w=s.scale.width,X_=g?.b?.map(b=>b.x),z=X_?Math.min(this.zoom(s),w/(Math.max(...X_)-Math.min(...X_)+136)):this.zoom(s),L=Math.min(560,w/z-64),f=Math.max(o.f,Math.min(o.f*1.5,24/z));q.pt_=1;q.style.wordWrapCallback=(t,T)=>{const x=T.context;x.font=T.style._font;return this.lignes(t,x,L).join('\n')};q.setFontSize(f);q.updateText();const bas=Math.min(o.y+(1-q.originY)*o.h,g?g.y-54:1e9);q.y=bas-(1-q.originY)*q.height;q.scaleY=e;return 1},
  // l'énigme proche, en entier dans l'écran : son milieu et le grossissement qu'il faut
  vise(s){if(!this.petit(s)||!$('titre').hidden)return null;const h=s.h,w=s.scale.width,E=s.en;
-  for(const g of s.enigmes_||[]){if(!g.b[0].active)continue;const n=g.n>=g.ordre.length;if(n&&!g.finie_)g.finie_=s.time.now;if(n&&(g.muette_||s.time.now-g.finie_>2500))continue;if(this.zone(h,g))return{x:g.x,z:Math.min(this.zoom(s),w/((g.bord-170)*2+136),E?.q&&Math.abs(E.x-g.x)<200?w/470:9)}}
+  for(const g of s.enigmes_||[]){if(!g.b[0].active)continue;const n=g.n>=g.ordre.length;if(n&&!g.finie_)g.finie_=s.time.now;if(n&&(g.muette_||s.time.now-g.finie_>2500))continue;if(this.zone(h,g))return{x:g.x,z:Math.min(this.zoom(s),w/((g.bord-PARCHEMIN_SEUILS.BORD_MARGE_PX)*2+136),E?.q&&Math.abs(E.x-g.x)<200?w/470:9)}}
   if(E&&!E.fini&&!E.q&&Math.abs(h.x-E.x)<330&&Math.abs(h.y-E.sol)<400)return{x:E.x,z:Math.min(this.zoom(s),w/470)};return null},
  // le grossissement visé pendant une énigme
  zoom:s=>Math.max(s.zb,Math.min(1.1,s.scale.width/390,(s.scale.height-60)/330)),
- dessous:(h,g)=>g.b.some(b=>Math.abs(h.x-b.x)<105&&h.y>g.y-90&&h.y-g.y<340),
- zone:(h,g)=>Math.abs(h.x-g.x)<=(g.bord||0)+90&&Math.abs(h.y-g.y)<=340,
+ dessous:(h,g)=>g.b.some(b=>Math.abs(h.x-b.x)<PARCHEMIN_SEUILS.DESSOUS_DEMI_LARGEUR_PX&&h.y>g.y-PARCHEMIN_SEUILS.DESSOUS_MARGE_HAUT_PX&&h.y-g.y<PARCHEMIN_SEUILS.ZONE_MARGE_VERTICALE_PX),
+ zone:(h,g)=>Math.abs(h.x-g.x)<=(g.bord||0)+PARCHEMIN_SEUILS.ZONE_MARGE_HORIZONTALE_PX&&Math.abs(h.y-g.y)<=PARCHEMIN_SEUILS.ZONE_MARGE_VERTICALE_PX,
  loin:(h,g,dt)=>parchemin_.zone(h,g)||parchemin_.dessous(h,g)?0:(g.loin||0)+dt,
  sceau:brise=>!brise};
 const cap={e:null,
@@ -4698,14 +4706,14 @@ class Base extends Phaser.Scene{
    const pres=Math.abs(h.x-g.x)<620;if(s1!==s0&&s1<6&&s1>0&&pres)son(880,.05,'square',.03,1);if(g.t<=0){scelle();if(pres){son(300,.4,'triangle',.09,.5);indice('Trop tard ! Reviens au milieu')}}};
   const indice=(m='Reste au milieu')=>{g.mq?.destroy();if(difficulte.k==='difficile'&&m[0]==='R')return;const e=g.mq=this.add.text(g.x,g.y+62,m,{...POLICE,fontSize:'16px',color:'#ffe2a6',stroke:'#2a2047',strokeThickness:5}).setOrigin(.5).setDepth(24);this.time.delayedCall(2600,()=>e.destroy())};
   g.b=l.map(([m,x,y=850])=>{const b=this.parchemin(x,y,m);b.g=g;
-   this.physics.add.collider(h,b,()=>{const t=this.time.now;if(!(h.body.touching.up&&b.body.touching.down)||b.attend>t||fini())return;b.attend=t+500;
+   this.physics.add.collider(h,b,()=>{const t=this.time.now;if(!(h.body.touching.up&&b.body.touching.down)||b.attend>t||fini())return;b.attend=t+500;if(this.m)this.m.touche=t;
     if(!g.ouvert){ // encore roulé : rien n'est validé
      for(const[f,q]of[[196,0],[165,.08]])son(f,.13,'triangle',.11,.8,q);b.tremble();let d=0;try{d=+localStorage.chaines||0;localStorage.chaines=d+1}catch{}indice();if(!d)dit('Ces parchemins sont scellés. Place-toi au milieu et reste un instant : la cire va céder.',5200);return}
     b.bouge();if(b.fait||g.attend>t)return;g.mq?.destroy();
     if(m===ordre[g.n]){vibre.va('juste');g.n++;b.fait=1;this.eclat(x,y-20,0xffe2a6,12);S.oui();souffle.mot_(!g.err);g.t=g.T;this.gain(x,y-46,25);ok(g.n);if(fini()){for(const q of g.b)if(!q.fait)enroule(q);S.gros();jeuPts.plus(100);this.epreuve(g.err,x,y-60);this.soigne();fin()}}
     else{S.non();g.err=1;jeuPts.err++;b.teinte(0xffa08a);b.tremble();g.attend=b.attend=t+900;this.time.delayedCall(700,()=>{if(b.fait||!b.active)return;b.teinte()});faux?.()}});return b});
   g.x=g.b.reduce((a,b)=>a+b.x,0)/g.b.length;g.y=g.b[0].y;g.l=Math.max(64,(Math.max(...g.b.map(b=>b.x))-Math.min(...g.b.map(b=>b.x)))/(g.b.length-1||1)*.56);
-  const mil=g.b.reduce((a,b)=>Math.abs(b.x-g.x)<Math.abs(a.x-g.x)?b:a);g.q=this.question(g);g.s=g.q||{x:mil.x,y:mil.y,z:.5,sc:mil.sc,rb:mil.rb,co:mil.co};g.bord=(Math.max(...g.b.map(b=>b.x))-Math.min(...g.b.map(b=>b.x)))/2+170;
+  const mil=g.b.reduce((a,b)=>Math.abs(b.x-g.x)<Math.abs(a.x-g.x)?b:a);g.q=this.question(g);g.s=g.q||{x:mil.x,y:mil.y,z:.5,sc:mil.sc,rb:mil.rb,co:mil.co};g.bord=(Math.max(...g.b.map(b=>b.x))-Math.min(...g.b.map(b=>b.x)))/2+PARCHEMIN_SEUILS.BORD_MARGE_PX;
   // tous les parchemins portent un sceau, les petits comme le grand : on ne masque rien
   // le sceau se fend en deux, le ruban tombe ; la question et les mots se déroulent ensemble
   const deroule=()=>{if(!g.brise)vibre.va('sceau');g.ouvert=1;g.p=0;g.t=g.T;g.attend=this.time.now+520;g.mq?.destroy();froisse(.7);for(const[f,q]of[[990,0],[1480,.06],[740,.12]])son(f,.2,'triangle',.07,.7,q);g.loin=0;for(const{x,y,z,sc,rb,co,br}of[...(g.q&&g.q.t.scaleY<.5?[{...g.s,br:g.brise}]:[]),...g.b.filter(b=>!(b.fait&&b.dep>.5)).map(b=>({x:b.x,y:b.y,z:.5,sc:b.sc,rb:b.rb,co:b.co,br:b.brise}))]){co.setPosition(x,y);co.setAlpha(1);sc.setVisible(false);if(br){rb.setVisible(false);continue}for(const a of[-1,1]){const e=this.add.image(x,y+2,a<0?'sceau3':'sceau4').setDepth(23.1).setScale(z);this.tweens.add({targets:e,x:x+a*34,angle:a*70,duration:560});this.tweens.add({targets:e,y:y+120,alpha:0,duration:560,ease:'Quad.in',onComplete:()=>e.destroy()})}
@@ -4715,7 +4723,7 @@ class Base extends Phaser.Scene{
    scelle=()=>{g.ouvert=0;g.p=0;froisse(.4);g.loin=0;g.mq?.destroy();for(const b of g.b)if(!(b.fait&&b.dep>.5))b.vers(0,320,'Cubic.in');if(!(g.q&&g.q.t.scaleY>.5&&g.b.some(b=>b.fait)))g.q?.vers(0,340,'Cubic.in');for(const{x,y,z,sc,rb,co,br}of[...(g.q&&!(g.q.t.scaleY>.5&&g.b.some(b=>b.fait))?[{...g.s,br:g.brise}]:[]),...g.b.filter(b=>!(b.fait&&b.dep>.5)).map(b=>({x:b.x,y:b.y,z:.5,sc:b.sc,rb:b.rb,co:b.co,br:b.brise}))]){co.setPosition(x,y);co.setAlpha(1);this.tweens.killTweensOf([rb,sc]);if(!parchemin_.sceau(br)){sc.setVisible(false);rb.setVisible(false);continue}sc.setTexture('sceau0').setVisible(true).setAlpha(0).setScale(z);rb.setVisible(true).setAngle(0).setY(0).setAlpha(0);this.tweens.add({targets:[sc,rb],alpha:1,delay:260,duration:200})}},
    maj=(_,dt)=>{if(fini()||!g.b[0].active){g.j?.forEach(o=>o.destroy());g.j=0;g.T=0;return this.events.off('update',maj)}if(!g.vu_){g.vu_=1;if(g.q&&!/…|\?/.test(g.q.t.text)){g.n=ordre.length;g.q.co.setVisible(false);g.q.t.setScale(1);for(const b of g.b){b.fait=1}return}}if(this.busy||!h.body)return;temps(dt);
     // on s'en va sans avoir trouvé : tout se referme (les mots déjà trouvés restent acquis)
-    if(g.ouvert){g.loin=parchemin_.loin(h,g,dt);if(g.loin>2600&&g.n<=(g.n0||0))scelle();return}
+    if(g.ouvert){g.loin=parchemin_.loin(h,g,dt);if(g.loin>PARCHEMIN_SEUILS.DELAI_REENROULEMENT_MS&&g.n<=(g.n0||0))scelle();return}
     const pose=(h.body.blocked.down||h.body.touching.down)&&h.y>g.y+40&&h.y-g.y<240,d=Math.abs(h.x-g.x),la=pose&&d<g.l&&!g.gele,av=g.p;
     if(pose&&!la&&!g.gele&&g.b.some(b=>Math.abs(h.x-b.x)<52)&&Math.abs(h.body.velocity.x)<20){g.cote+=dt;if(g.cote>1400){g.cote=-6000;indice()}}
     g.p=la?Math.min(1,g.p+dt/(difficulte.k==='difficile'?1600:difficulte.k==='facile'?450:900)):Math.max(0,g.p-dt/500);if(g.p===av)return;
@@ -5435,7 +5443,7 @@ class Jericho extends Monde{
   const s2=tx(4620,690,''),e2=n=>s2.setText('Vous tous, peuples, battez des '+(n?'mains':'……')+' !\nPoussez vers Dieu des '+(n>1?'cris':'……')+' de joie !\nPsaume 47.2');e2(0);this.blocs([['cris',4490,850],['épées',4620,850],['mains',4750,850]],['mains','cris'],e2,()=>{voix.lit([V.battez]);this.ouvre(this.d1)});
   this.tc=tx(5290,690,'');
   // trois pierres qui sonnent : écouter l'appel, puis le refaire
-  this.echo=[['grave',5160,50],['moyen',5290,57],['aigu',5420,62]].map(([m,x,n],i)=>{const b=this.parchemin(x,850,m,1);Object.assign(b,{n,i,t:b.te,ch:0});this.physics.add.collider(this.h,b,()=>{const h=this.h;if(!(h.body.touching.up&&b.body.touching.down)||b.attend>this.time.now)return;b.attend=this.time.now+380;b.bouge();this.frappe(b)});return b});
+  this.echo=[['grave',5160,50],['moyen',5290,57],['aigu',5420,62]].map(([m,x,n],i)=>{const b=this.parchemin(x,850,m,1);Object.assign(b,{n,i,t:b.te,ch:0});this.physics.add.collider(this.h,b,()=>{const h=this.h;if(!(h.body.touching.up&&b.body.touching.down)||b.attend>this.time.now)return;b.attend=this.time.now+380;if(this.m)this.m.touche=this.time.now;b.bouge();this.frappe(b)});return b});
   // la muraille
   this.mur=[];for(let r=0;r<7;r++)for(let c=0;c<2;c++){const o=this.add.image(5651+c*62,964-r*72,'pan').setDepth(5);o.r=r;o.c=c;this.mur.push(o)}this.bm=this.zone(this.murs,5620,400,124,600);
   if(q){if(q.r>=2)this.seche(1);if(q.r>=3){this.cors=7;this.co.forEach(o=>o.setVisible(false))}if(q.r>=4)this.ouvre(this.d1);if(q.r>=5)this.croule(1)}this.compte();
@@ -5489,6 +5497,7 @@ class Temple extends Monde{
   this.events.once('shutdown',()=>instru.silence());this.inscrit('temple');window.partie=this;$('hud').hidden=false;this.va();if(!q)dit('Tout est en or et en pierre blanche… Où suis-je ?',4400,'heros')}
  // attend que la dernière parole soit finie avant la suite
  apres(f){const e=()=>{if(window.partie!==this||!this.h?.body)return;ligne.vu||ligne.q.length||voix.on||voix.q.length||this.busy?this.time.delayedCall(200,e):f()};this.time.delayedCall(300,e)}
+ apresMots(f){const t=this.time.now,e=()=>{if(window.partie!==this||!this.h?.body)return;voix.on||voix.q.length||this.busy||this.time.now-t<3600?this.time.delayedCall(100,e):(ligne.vide(),f())};this.time.delayedCall(100,e)}
  bossUltime(){if(this.bossU||tenebres.reste(this).length)return;const B=this.bossU={manche:0,vie:3,fini:0,x:7420,k:0,f:[],e:[]};B.t=this.add.text(7060,434,'',{...MOTS,fontSize:'18px',wordWrap:{width:640}}).setOrigin(.5).setDepth(22);
   for(let i=0;i<26;i++)B.f.push(this.add.image(B.x,900,'fumee').setDepth(4).setAlpha(0));for(let i=0;i<3;i++)B.e.push(this.add.image(B.x,700,'regard').setDepth(5).setAlpha(0));
   this.time.delayedCall(2500,()=>{B.la=1;son(58,1.6,'sawtooth',.09,.7);this.cameras.main.shake(500,.004)});
@@ -5501,11 +5510,12 @@ class Temple extends Monde{
  mancheBoss(){const M=[{f:'marchand',vrai:'berger',autre:'roi',v:V.berger},{f:'soldats',vrai:'anges',autre:'prêtres',v:V.anges},{f:'nuages',vrai:'montagnes',autre:'étoiles',v:V.yeux}][this.bossU.manche];
   if(!M)return this.victoireBoss();
   if(this.bossG)for(const b of this.bossG.b){b.disableBody(true,true);b.t_?.destroy();for(const o of b.ch)o.destroy()}
-  const F_=M.v.t.replaceAll('\n',' ').replace(M.vrai,M.f),T_=this.bossU.t;T_.setText('« '+F_+' »\n'+(this.bossU.manche+1)+' sur 3. Écoute : un mot a changé…');dit(F_,4600,'menteur');if(!this.bossU.manche)this.apres(()=>voix.lit(['Un mot a changé. Frappe le vrai mot.']));
-  this.apres(()=>{T_.setText('« '+F_+' »\n'+(this.bossU.manche+1)+' sur 3. Frappe le vrai mot !');const avant=new Set(this.children.list),X=[6965,7095,7225];this.bossG=this.blocs(menteur.melange([M.vrai,M.f,M.autre]).map((m,i)=>[m,X[i],520]),[M.vrai],()=>0,()=>this.bossTouche(M),()=>this.bossRate());
-   for(const o of this.children.list)if(!avant.has(o)&&o.type==='Text'){const b=this.bossG.b.find(b=>Math.abs(b.x-o.x)<2);if(b)b.t_=o}for(const b of this.bossG.b)this.eclat(b.x,b.y,0xc0afe6,10)})}
- bossTouche(M){const B=this.bossU;B.vie--;B.manche++;B.t.setText('');B.choc=performance.now()+700;this.eclat(B.x-30,430,0xffe2a6,34);son(196,1.2,'sawtooth',.09,2);this.cameras.main.shake(220,.006);
-  dit('Non, je m’en souviens !',1700,'heros');this.apres(()=>{dit('« '+M.v.t.replaceAll('\n',' ')+' » ('+M.v.ref+')',5200);voix.lit([M.v]);this.apres(()=>this.mancheBoss())})}
+  const F_=M.v.t.replaceAll('\n',' ').replace(M.vrai,M.f),T_=this.bossU.t,G_=()=>{T_.setText('« '+F_+' »\n'+(this.bossU.manche+1)+' sur 3. Frappe le vrai mot !');const avant=new Set(this.children.list),X=[6965,7095,7225];this.bossG=this.blocs(menteur.melange([M.vrai,M.f,M.autre]).map((m,i)=>[m,X[i],520]),[M.vrai],()=>0,()=>this.bossTouche(M),()=>this.bossRate());
+   for(const o of this.children.list)if(!avant.has(o)&&o.type==='Text'){const b=this.bossG.b.find(b=>Math.abs(b.x-o.x)<2);if(b)b.t_=o}for(const b of this.bossG.b)this.eclat(b.x,b.y,0xc0afe6,10)};
+  T_.setText('« '+F_+' »\n'+(this.bossU.manche+1)+' sur 3. Écoute : un mot a changé…');dit(F_,4600,'menteur');
+  if(this.bossU.manche)G_();else{this.apres(()=>voix.lit(['Un mot a changé. Frappe le vrai mot.']));this.apres(G_)}}
+ bossTouche(M){const B=this.bossU;B.vie--;B.manche++;B.t.setText('« '+M.v.t.replaceAll('\n',' ')+' »\n'+M.v.ref);B.choc=performance.now()+700;this.eclat(B.x-30,430,0xffe2a6,34);son(196,1.2,'sawtooth',.09,2);this.cameras.main.shake(220,.006);
+  dit('Non, je m’en souviens !',1700,'heros');voix.lit([M.v]);this.apresMots(()=>this.mancheBoss())}
  bossRate(){dit('Même toi, tu ne sais plus.',2600,'menteur');this.blesse(7400)}
  victoireBoss(){const B=this.bossU;if(B.fini)return;B.t.setText('');dit('Non… Pas cette Parole !',2600,'menteur');B.fini=1;jeuPts.plus(300);S.gros();
   this.cameras.main.flash(800,255,250,230);for(let i=0;i<5;i++)this.time.delayedCall(i*320,()=>this.eclat(B.x,630-i*55,0xfff3b8,34));bravo('Tu as répondu par la Parole !')}
