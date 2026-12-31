@@ -22,9 +22,17 @@
 #   ni vibration « sceau »), et la fissure d'attente au milieu ne
 #   réaffiche pas un sceau déjà brisé.
 # Les mots validés ouverts restent épargnés comme avant (ed144/ed166).
-r("class Base extends Phaser.Scene{", """const parchemin_={
- dessous:(h,g)=>g.b.some(b=>Math.abs(h.x-b.x)<105&&h.y>g.y-90&&h.y-g.y<340),
- zone:(h,g)=>Math.abs(h.x-g.x)<=(g.bord||0)+90&&Math.abs(h.y-g.y)<=340,
+# seuils des parchemins regroupés avec leur unité dans le nom (ms, px)
+r("class Base extends Phaser.Scene{", """const PARCHEMIN_SEUILS={
+ DELAI_REENROULEMENT_MS:2600,
+ ZONE_MARGE_HORIZONTALE_PX:90,
+ ZONE_MARGE_VERTICALE_PX:340,
+ DESSOUS_DEMI_LARGEUR_PX:105,
+ DESSOUS_MARGE_HAUT_PX:90,
+ BORD_MARGE_PX:170};
+const parchemin_={
+ dessous:(h,g)=>g.b.some(b=>Math.abs(h.x-b.x)<PARCHEMIN_SEUILS.DESSOUS_DEMI_LARGEUR_PX&&h.y>g.y-PARCHEMIN_SEUILS.DESSOUS_MARGE_HAUT_PX&&h.y-g.y<PARCHEMIN_SEUILS.ZONE_MARGE_VERTICALE_PX),
+ zone:(h,g)=>Math.abs(h.x-g.x)<=(g.bord||0)+PARCHEMIN_SEUILS.ZONE_MARGE_HORIZONTALE_PX&&Math.abs(h.y-g.y)<=PARCHEMIN_SEUILS.ZONE_MARGE_VERTICALE_PX,
  loin:(h,g,dt)=>parchemin_.zone(h,g)||parchemin_.dessous(h,g)?0:(g.loin||0)+dt,
  sceau:brise=>!brise};
 class Base extends Phaser.Scene{""")
@@ -32,7 +40,7 @@ class Base extends Phaser.Scene{""")
 r("if(!voix.on)g.t-=dt;", "if(!voix.on&&!parchemin_.dessous(h,g))g.t-=dt;")
 # éloignement : zone élargie, dessous protégé, délai après la sortie
 r("if(g.ouvert){g.loin=Math.abs(h.x-g.x)>g.bord||Math.abs(h.y-g.y)>330?(g.loin||0)+dt:0;if(g.loin>350&&g.n<=(g.n0||0))scelle();return}",
-  "if(g.ouvert){g.loin=parchemin_.loin(h,g,dt);if(g.loin>2600&&g.n<=(g.n0||0))scelle();return}")
+  "if(g.ouvert){g.loin=parchemin_.loin(h,g,dt);if(g.loin>PARCHEMIN_SEUILS.DELAI_REENROULEMENT_MS&&g.n<=(g.n0||0))scelle();return}")
 # déroulement : pas de second bris si le sceau est déjà brisé
 r("const deroule=()=>{vibre.va('sceau');", "const deroule=()=>{if(!g.brise)vibre.va('sceau');")
 r("for(const{x,y,z,sc,rb,co}of[...(g.q&&g.q.t.scaleY<.5?[g.s]:[]),...g.b.filter(b=>!(b.fait&&b.dep>.5)).map(b=>({x:b.x,y:b.y,z:.5,sc:b.sc,rb:b.rb,co:b.co}))]){co.setPosition(x,y);co.setAlpha(1);sc.setVisible(false);for(const a of[-1,1])",

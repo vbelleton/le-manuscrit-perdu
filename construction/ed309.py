@@ -1,26 +1,16 @@
-# Ticket 225 : étoiles plus lumineuses et moins solides, d'abord dans Jérusalem.
-r(
-"""toile(sc,'etoile',34,34,c=>{const p=new Path2D(ETOILE);c.scale(1.400,1.400);c.fillStyle='#ffd34d';c.fill(p);c.strokeStyle='#a8740c';c.lineWidth=1.200;c.lineJoin='round';c.stroke(p);c.fillStyle='#fff3b8';c.beginPath();c.ellipse(9,9,2.500,1.500,-.6,0,7);c.fill()});""",
-"""toile(sc,'etoile',34,34,c=>{const p=new Path2D(ETOILE);c.scale(1.400,1.400);c.fillStyle='#ffd34d';c.fill(p);c.strokeStyle='#a8740c';c.lineWidth=1.200;c.lineJoin='round';c.stroke(p);c.fillStyle='#fff3b8';c.beginPath();c.ellipse(9,9,2.500,1.500,-.6,0,7);c.fill()});
-toile(sc,'etoile_douce',44,44,c=>{const g=c.createRadialGradient(22,22,2,22,22,21);g.addColorStop(0,'rgba(255,247,200,.9)');g.addColorStop(.38,'rgba(255,225,120,.38)');g.addColorStop(1,'rgba(255,211,77,0)');c.fillStyle=g;c.fillRect(0,0,44,44);const p=new Path2D(ETOILE);c.save();c.translate(6,6);c.scale(1.33,1.33);c.globalAlpha=.88;c.fillStyle='#ffe680';c.fill(p);c.globalAlpha=.78;c.strokeStyle='#fff6cf';c.lineWidth=.8;c.lineJoin='round';c.stroke(p);c.fillStyle='#fffbe0';c.beginPath();c.ellipse(11,11,2.2,1.3,-.6,0,7);c.fill();c.restore()});"""
-)
-r(
-"""seme(l,pris){this.rls=(CACHES_PS[this.scene.key]||[]).filter(q=>!psautier.vus.has(q[0])).map(([n,x,y])=>({n,x,y,lueur:0}));this.et=l.map(([x,y,c],i)=>{const e=this.add.image(x,y,'etoile').setDepth(7);if(pris?.includes(i)){e.pris=1;e.setVisible(false);return e}if(c){e.cache=1;e.setVisible(false);e.lueur=0;return e}this.tourne_(e,i*60);return e})}""",
-"""seme(l,pris){this.rls=(CACHES_PS[this.scene.key]||[]).filter(q=>!psautier.vus.has(q[0])).map(([n,x,y])=>({n,x,y,lueur:0}));this.et=l.map(([x,y,c],i)=>{const j=this.scene.key==='jerusalem',e=this.add.image(x,y,j?'etoile_douce':'etoile').setDepth(7);if(pris?.includes(i)){e.pris=1;e.setVisible(false);return e}if(j){e.doux=1;e.setAlpha(.84);this.tweens.add({targets:e,alpha:{from:.66,to:.98},duration:1500,yoyo:true,repeat:-1,ease:'Sine.inOut'})}if(c){e.cache=1;e.setVisible(false);e.lueur=0;return e}this.tourne_(e,i*60);return e})}"""
-)
-r(
-"""const mk=OBJ[k];if(!mk)continue;""",
-"""const mk=OBJ[k]||(k==='etoile_douce'?OBJ.etoile:null);if(!mk)continue;"""
-)
-r(
-"""etoile:()=>{const g=new T.Group(),m=ms(g,ge('et',formeEt),mat('#f6b92e',{emissive:'#b8641a',emissiveIntensity:.42,roughness:1}));{const c=new T.Mesh(ge('et',formeEt),MA.etc||(MA.etc=new T.MeshBasicMaterial({color:'#5a2a12',side:T.BackSide})));c.scale.set(1.15,1.15,1.3);c.userData.trait=1;m.add(c)}""",
-"""etoile:o_=>{const d=!!o_?.doux,g=new T.Group(),m=ms(g,ge('et',formeEt),d?mat('#ffe680',{emissive:'#ffd34d',emissiveIntensity:.95,roughness:1,transparent:true,opacity:.72,depthWrite:false}):mat('#f6b92e',{emissive:'#b8641a',emissiveIntensity:.42,roughness:1}));if(d)m.castShadow=false;if(!d){const c=new T.Mesh(ge('et',formeEt),MA.etc||(MA.etc=new T.MeshBasicMaterial({color:'#5a2a12',side:T.BackSide})));c.scale.set(1.15,1.15,1.3);c.userData.trait=1;m.add(c)}"""
-)
-r(
-"""lu.scale.setScalar(70);lu.position.z=-4;g.add(lu);return{g,maj(o,t){""",
-"""lu.scale.setScalar(d?92:70);lu.position.z=-4;g.add(lu);return{g,maj(o,t){"""
-)
-r(
-"""m.rotation.y=t*.003+o.x*.01}}},\n  coeur:""",
-"""m.rotation.y=t*.003+o.x*.01;if(d)lu.scale.setScalar(92*(1+.09*Math.sin(t*.004+o.x)))}}},\n  coeur:"""
-)
+# ticket 218 : au boss de fin, la deuxième énigme arrive beaucoup trop tard.
+# Le verset juste s'affiche maintenant dans le texte fixe du boss pendant que la voix le lit,
+# puis, dès la deuxième manche, les mots à frapper arrivent avec la phrase du menteur (la voix continue).
+r(" apres(f){const e=()=>{if(window.partie!==this||!this.h?.body)return;ligne.vu||ligne.q.length||voix.on||voix.q.length||this.busy?this.time.delayedCall(200,e):f()};this.time.delayedCall(300,e)}",
+  " apres(f){const e=()=>{if(window.partie!==this||!this.h?.body)return;ligne.vu||ligne.q.length||voix.on||voix.q.length||this.busy?this.time.delayedCall(200,e):f()};this.time.delayedCall(300,e)}\n apresMots(f){const t=this.time.now,e=()=>{if(window.partie!==this||!this.h?.body)return;voix.on||voix.q.length||this.busy||this.time.now-t<3600?this.time.delayedCall(100,e):(ligne.vide(),f())};this.time.delayedCall(100,e)}")
+r(''' bossTouche(M){const B=this.bossU;B.vie--;B.manche++;B.t.setText('');B.choc=performance.now()+700;this.eclat(B.x-30,430,0xffe2a6,34);son(196,1.2,'sawtooth',.09,2);this.cameras.main.shake(220,.006);
+  dit('Non, je m’en souviens !',1700,'heros');this.apres(()=>{dit('« '+M.v.t.replaceAll('\\n',' ')+' » ('+M.v.ref+')',5200);voix.lit([M.v]);this.apres(()=>this.mancheBoss())})}''',
+  ''' bossTouche(M){const B=this.bossU;B.vie--;B.manche++;B.t.setText('« '+M.v.t.replaceAll('\\n',' ')+' »\\n'+M.v.ref);B.choc=performance.now()+700;this.eclat(B.x-30,430,0xffe2a6,34);son(196,1.2,'sawtooth',.09,2);this.cameras.main.shake(220,.006);
+  dit('Non, je m’en souviens !',1700,'heros');voix.lit([M.v]);this.apresMots(()=>this.mancheBoss())}''')
+r('''  const F_=M.v.t.replaceAll('\\n',' ').replace(M.vrai,M.f),T_=this.bossU.t;T_.setText('« '+F_+' »\\n'+(this.bossU.manche+1)+' sur 3. Écoute : un mot a changé…');dit(F_,4600,'menteur');if(!this.bossU.manche)this.apres(()=>voix.lit(['Un mot a changé. Frappe le vrai mot.']));
+  this.apres(()=>{T_.setText('« '+F_+' »\\n'+(this.bossU.manche+1)+' sur 3. Frappe le vrai mot !');const avant=new Set(this.children.list),X=[6965,7095,7225];this.bossG=this.blocs(menteur.melange([M.vrai,M.f,M.autre]).map((m,i)=>[m,X[i],520]),[M.vrai],()=>0,()=>this.bossTouche(M),()=>this.bossRate());
+   for(const o of this.children.list)if(!avant.has(o)&&o.type==='Text'){const b=this.bossG.b.find(b=>Math.abs(b.x-o.x)<2);if(b)b.t_=o}for(const b of this.bossG.b)this.eclat(b.x,b.y,0xc0afe6,10)})}''',
+  '''  const F_=M.v.t.replaceAll('\\n',' ').replace(M.vrai,M.f),T_=this.bossU.t,G_=()=>{T_.setText('« '+F_+' »\\n'+(this.bossU.manche+1)+' sur 3. Frappe le vrai mot !');const avant=new Set(this.children.list),X=[6965,7095,7225];this.bossG=this.blocs(menteur.melange([M.vrai,M.f,M.autre]).map((m,i)=>[m,X[i],520]),[M.vrai],()=>0,()=>this.bossTouche(M),()=>this.bossRate());
+   for(const o of this.children.list)if(!avant.has(o)&&o.type==='Text'){const b=this.bossG.b.find(b=>Math.abs(b.x-o.x)<2);if(b)b.t_=o}for(const b of this.bossG.b)this.eclat(b.x,b.y,0xc0afe6,10)};
+  T_.setText('« '+F_+' »\\n'+(this.bossU.manche+1)+' sur 3. Écoute : un mot a changé…');dit(F_,4600,'menteur');
+  if(this.bossU.manche)G_();else{this.apres(()=>voix.lit(['Un mot a changé. Frappe le vrai mot.']));this.apres(G_)}}''')
