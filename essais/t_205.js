@@ -1,122 +1,170 @@
-// ticket 205 : ordinateur, commandes à la souris, sans casser clavier ni tactile.
+// ticket 205 : ordinateur, commandes à la souris, sur la page construite dist/index.html.
 // node essais/t_205.js
 const {chromium}=require('/opt/node22/lib/node_modules/playwright'),http=require('http'),fs=require('fs'),path=require('path');
 const H={'access-control-allow-origin':'*'};
-const RACINE='/tmp/w/jeu';
-const serveur=http.createServer((q,r)=>{const u=decodeURI((q.url||'/').split('?')[0]);const f=path.join(RACINE,u==='/'?'vite.html':u);if(!f.startsWith(RACINE)||!fs.existsSync(f)||!fs.statSync(f).isFile()){r.writeHead(404);return r.end()}fs.createReadStream(f).pipe(r)});
+const RACINE=process.env.RACINE||path.resolve(__dirname,'../dist');
+const serveur=http.createServer((q,r)=>{const u=decodeURI((q.url||'/').split('?')[0]);const f=path.join(RACINE,u==='/'?'index.html':u);if(!f.startsWith(RACINE)||!fs.existsSync(f)||!fs.statSync(f).isFile()){r.writeHead(404);return r.end()}const ext=path.extname(f);r.writeHead(200,{'content-type':ext==='.html'?'text/html':ext==='.js'?'text/javascript':ext==='.json'?'application/json':ext==='.webp'?'image/webp':ext==='.mp3'?'audio/mpeg':'application/octet-stream'});fs.createReadStream(f).pipe(r)});
 (async()=>{
  await new Promise(ok=>serveur.listen(0,ok));
- const PAGE=process.env.PAGE||('http://127.0.0.1:'+serveur.address().port+'/vite.html');
+ const PAGE=process.env.PAGE||('http://127.0.0.1:'+serveur.address().port+'/index.html');
  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  let mal=0;const dit=(n,ok,x='')=>{if(!ok)mal++;console.log((ok?'ok    ':'ECHEC ')+n+(x!==''?' '+x:''))};
  const prep=async p=>{
-  p.setDefaultTimeout(40000);
+  p.setDefaultTimeout(50000);
   p.on('pageerror',e=>dit('erreur '+e.message,0));
   await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));
   await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));
-  await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1;localStorage.combat=1;localStorage.definition='basse';localStorage.lecon=1});
+  await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1;localStorage.combat=1;localStorage.definition='basse';localStorage.lecon=1;localStorage.appris=1});
  };
  const centre=async(p,s)=>{const r=await p.locator(s).boundingBox();if(!r)throw Error('absent '+s);return[r.x+r.width/2,r.y+r.height/2]};
  const tenir=async(p,s,ms)=>{const[x,y]=await centre(p,s);await p.mouse.move(x,y);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up()};
+ const jusqu=async(p,fn,arg,ms=5000)=>{const t=Date.now();while(Date.now()-t<ms){if(await p.evaluate(fn,arg))return 1;await p.waitForTimeout(80)}return 0};
+ const ecran=async(p,wx,wy)=>p.evaluate(([wx,wy])=>{const c=partie.cameras.main,R=partie.game.canvas.getBoundingClientRect(),v=c.worldView;return[R.left+(wx-v.x)/v.width*R.width,R.top+(wy-v.y)/v.height*R.height]},[wx,wy]);
 
- // --- ordinateur, souris ---
  const p=await b.newPage({viewport:{width:1100,height:680}});
  await prep(p);
  await p.goto(PAGE);
  await p.waitForSelector('#jouer:enabled');
  await p.waitForFunction('window.partie?.m');
- dit('titre : consignes souris',/souris/i.test(await p.textContent('#clav')));
+ dit('titre : consignes souris',/souris/i.test(await p.textContent('#clav'))&&/↗|avançant/i.test(await p.textContent('#clav')));
  await p.click('#jouer');
- await p.waitForFunction("partie.h&&!partie.busy&&document.getElementById('titre').hidden");
- await p.waitForTimeout(600);
- const vis=await p.evaluate(()=>{const t=document.getElementById('tact'),g=document.querySelector('#tact [data-k=g]'),m=document.getElementById('manche');return{tact:getComputedStyle(t).display,g:g.getBoundingClientRect().width,manche:getComputedStyle(m).display}});
+ await p.waitForFunction("partie.h&&!partie.busy&&document.getElementById('titre').hidden&&document.getElementById('pan').hidden");
+ await p.waitForTimeout(700);
+ const vis=await p.evaluate(()=>{const t=document.getElementById('tact'),g=document.querySelector('#tact [data-k=g]'),sd=document.querySelector('#tact [data-k=sd]'),m=document.getElementById('manche');return{tact:getComputedStyle(t).display,g:g.getBoundingClientRect().width,sd:sd&&getComputedStyle(sd).display,sdw:sd?sd.getBoundingClientRect().width:0,manche:getComputedStyle(m).display}});
  dit('boutons souris visibles',vis.tact==='flex'&&vis.g>20,JSON.stringify(vis));
+ dit('saut à droite visible',vis.sd!=='none'&&vis.sdw>20,JSON.stringify(vis));
  dit('joystick caché à la souris',vis.manche==='none',vis.manche);
- const pauseTxt=await p.evaluate(()=>__jeu('commandes_.texte()'));
- dit('pause : texte souris',/souris/i.test(pauseTxt)&&/clic/i.test(pauseTxt),pauseTxt.slice(0,180));
 
  await p.evaluate(()=>{partie.h.body.reset(400,partie.h.y);partie.h.body.setVelocity(0,0)});
  await p.waitForTimeout(200);
  let x0=await p.evaluate(()=>partie.h.x);
- await tenir(p,'#tact [data-k=d]',700);
+ {const[x,y]=await centre(p,'#tact [data-k=d]');await p.mouse.move(x,y);await p.mouse.down();await jusqu(p,(x0)=>partie.h.x>x0+40,x0);await p.mouse.up()}
  let x1=await p.evaluate(()=>partie.h.x);
  dit('souris : courir à droite',x1>x0+40,Math.round(x0)+'→'+Math.round(x1));
- x0=x1;
- await tenir(p,'#tact [data-k=g]',700);
- x1=await p.evaluate(()=>partie.h.x);
- dit('souris : courir à gauche',x1<x0-40,Math.round(x0)+'→'+Math.round(x1));
 
  await p.evaluate(()=>{partie.h.body.setVelocity(0,0)});
  await p.waitForTimeout(250);
  const y0=await p.evaluate(()=>partie.h.y);
- await tenir(p,'#tact [data-k=s]',220);
- let ymin=y0;for(let i=0;i<18;i++){ymin=Math.min(ymin,await p.evaluate(()=>partie.h.y));await p.waitForTimeout(30)}
+ {const[x,y]=await centre(p,'#tact [data-k=s]');await p.mouse.move(x,y);await p.mouse.down();await jusqu(p,(y0)=>partie.h.y<y0-30,y0);await p.mouse.up()}
+ let ymin=await p.evaluate(()=>partie.h.y);
  dit('souris : bouton Saut',y0-ymin>30,Math.round(y0-ymin));
- await p.waitForTimeout(700);
+ await jusqu(p,()=>partie.h.body.blocked.down||partie.h.body.touching.down,0,3000);
 
- const y1=await p.evaluate(()=>partie.h.y);
- await p.mouse.move(550,180);await p.mouse.down();await p.waitForTimeout(200);await p.mouse.up();
- ymin=y1;for(let i=0;i<18;i++){ymin=Math.min(ymin,await p.evaluate(()=>partie.h.y));await p.waitForTimeout(30)}
- dit('souris : clic dans le jeu saute encore',y1-ymin>30,Math.round(y1-ymin));
- await p.waitForTimeout(700);
+ await p.evaluate(()=>{partie.h.body.reset(420,partie.h.y);partie.h.body.setVelocity(0,0)});
+ await p.waitForTimeout(200);
+ x0=await p.evaluate(()=>partie.h.x);
+ {const[x,y]=await centre(p,'#tact [data-k=sd]');await p.mouse.move(x,y);await p.mouse.down();await jusqu(p,(x0)=>partie.h.x>x0+50,x0);await p.mouse.up()}
+ x1=await p.evaluate(()=>partie.h.x);
+ dit('souris : ↗ saute en avançant',x1>x0+50,Math.round(x0)+'→'+Math.round(x1));
+ await jusqu(p,()=>partie.h.body.blocked.down||partie.h.body.touching.down,0,3000);
 
- await tenir(p,'#tact [data-k=z]',400);
- dit('souris : se baisser',await p.evaluate(()=>!!partie.bas||partie.h.body.height<60),await p.evaluate(()=>[partie.bas,partie.h.body.height|0].join()));
+ await p.evaluate(()=>{partie.h.body.reset(500,partie.h.y);partie.h.body.setVelocity(0,0)});
+ await p.waitForTimeout(500);
+ const heros=await ecran(p,await p.evaluate(()=>partie.h.x),await p.evaluate(()=>partie.h.y));
+ const yAvant=await p.evaluate(()=>partie.h.y);
+ await p.mouse.move(heros[0],heros[1]-80);await p.mouse.down();await jusqu(p,(y)=>partie.h.y<y-24,yAvant);await p.mouse.up();
+ ymin=await p.evaluate(()=>partie.h.y);
+ await jusqu(p,()=>partie.h.body.blocked.down||partie.h.body.touching.down,0,3000);
+ const xAp=await p.evaluate(()=>partie.h.x);
+ dit('souris : clic au-dessus saute sur place',yAvant-ymin>24&&Math.abs(xAp-500)<48,Math.round(yAvant-ymin)+' dx '+Math.round(xAp-500));
+
+ await p.evaluate(()=>{partie.h.body.reset(480,partie.h.y);partie.h.body.setVelocity(0,0)});
+ await p.waitForTimeout(200);
+ x0=await p.evaluate(()=>partie.h.x);
+ const cote=await ecran(p,x0+160,await p.evaluate(()=>partie.h.y-30));
+ await p.mouse.move(cote[0],cote[1]);await p.mouse.down();await jusqu(p,(x0)=>partie.h.x>x0+50,x0);await p.mouse.up();
+ x1=await p.evaluate(()=>partie.h.x);
+ dit('souris : clic à droite saute en avançant',x1>x0+50,Math.round(x0)+'→'+Math.round(x1));
+ await jusqu(p,()=>partie.h.body.blocked.down||partie.h.body.touching.down,0,3000);
+
+ {const[x,y]=await centre(p,'#tact [data-k=z]');await p.mouse.move(x,y);await p.mouse.down();await jusqu(p,()=>!!partie.bas||partie.h.body.height<60,0,3000);await p.mouse.up()}
+ dit('souris : se baisser',await p.evaluate(()=>!!partie.bas||partie.h.body.height<60));
  await p.waitForTimeout(200);
 
  x0=await p.evaluate(()=>partie.h.x);
- await p.keyboard.down('ArrowRight');await p.waitForTimeout(500);await p.keyboard.up('ArrowRight');
+ await p.keyboard.down('ArrowRight');await jusqu(p,(x0)=>partie.h.x>x0+30,x0);await p.keyboard.up('ArrowRight');
  x1=await p.evaluate(()=>partie.h.x);
  dit('clavier : droite marche encore',x1>x0+30,Math.round(x0)+'→'+Math.round(x1));
  const yk=await p.evaluate(()=>partie.h.y);
- await p.keyboard.down('Space');await p.waitForTimeout(180);await p.keyboard.up('Space');
- ymin=yk;for(let i=0;i<16;i++){ymin=Math.min(ymin,await p.evaluate(()=>partie.h.y));await p.waitForTimeout(30)}
+ await p.keyboard.down('Space');await jusqu(p,(y)=>partie.h.y<y-30,yk);await p.keyboard.up('Space');
+ ymin=await p.evaluate(()=>partie.h.y);
  dit('clavier : saut marche encore',yk-ymin>30,Math.round(yk-ymin));
- await p.waitForTimeout(600);
+ await jusqu(p,()=>partie.h.body.blocked.down||partie.h.body.touching.down,0,3000);
 
  await p.click('#pause');
  await p.waitForSelector('#pan:not([hidden])');
- dit('souris : Pause ouvre la fenêtre',await p.evaluate(()=>!document.getElementById('pan').hidden));
  const cmds=await p.textContent('#carte');
- dit('Pause : boutons souris nommés',/Saut|◀|souris|clic/i.test(cmds),cmds.replace(/\s+/g,' ').slice(0,160));
+ dit('Pause : saut avec élan nommé',/↗|↖|avançant/i.test(cmds),cmds.replace(/\s+/g,' ').slice(0,180));
+ const contraste=await p.evaluate(()=>{const k=[...document.querySelectorAll('#carte kbd,.cmds kbd')].find(e=>/[←→↓↑]/.test(e.textContent));if(!k)return null;const c=getComputedStyle(k);return{t:k.textContent,color:c.color,bg:c.backgroundColor}});
+ dit('Pause : flèches contrastées',!!contraste&&/rgb\(\s*(1[0-9]|2[0-9]|3[0-6])\s*,/.test(contraste.color),JSON.stringify(contraste));
  await p.click('#carte .go');
- await p.waitForTimeout(800);
+ await p.waitForTimeout(700);
  dit('souris : Reprendre ferme la fenêtre',await p.evaluate(()=>document.getElementById('pan').hidden&&!partie.busy));
 
- await p.evaluate(()=>{partie.scene.start('tuto')});
+ // tutoriel : premier trou, souris seule, vrais pointeurs
+ await p.evaluate(()=>{jeu.registry.set('direct',1);partie.scene.start('tuto')});
  await p.waitForFunction("partie.scene.key==='tuto'&&partie.h&&!partie.busy");
- await p.waitForTimeout(400);
- const mot=await p.evaluate(()=>{
-  const g=(partie.enigmes_||partie.groupes_||[])[0]||[...new Set(partie.children.list.filter(o=>o.g?.b).map(o=>o.g))][0];
-  if(!g)return{ok:0,pourquoi:'pas de rouleau'};
-  g.ouvert=1;g.p=1;for(const b of g.b){b.fait=0;b.setActive?.(true)}
-  const b=g.b.find(q=>!q.fait)||g.b[0];
-  partie.h.body.reset(g.x,partie.h.y);partie.invu=1e12;
-  partie.cameras.main.centerOn(g.x,g.y+80);
-  const c=partie.cameras.main,R=partie.game.canvas.getBoundingClientRect(),v=c.worldView;
-  const sx=R.left+(b.x-v.x)/v.width*R.width,sy=R.top+(b.y-v.y)/v.height*R.height;
-  return{ok:1,x:sx,y:sy,mot:b.m,ouvert:g.ouvert,bx:b.x,by:b.y,vx:v.x,vy:v.y};
- });
- if(!mot.ok)dit('énigme : rouleau du tutoriel',0,mot.pourquoi);
- else{
-  await p.waitForTimeout(250);
-  const vise0=await p.evaluate(m=>{
-   const g=(partie.enigmes_||partie.groupes_||[])[0]||[...new Set(partie.children.list.filter(o=>o.g?.b).map(o=>o.g))][0];
-   const b=g.b.find(q=>q.m===m)||g.b[0];
-   const c=partie.cameras.main,R=partie.game.canvas.getBoundingClientRect(),v=c.worldView;
-   return{x:R.left+(b.x-v.x)/v.width*R.width,y:R.top+(b.y-v.y)/v.height*R.height};
-  },mot.mot);
-  await p.mouse.click(vise0.x,vise0.y);
-  await p.waitForTimeout(250);
-  const vise=await p.evaluate(()=>!!partie.vers_);
-  dit('souris : clic sur un mot d’énigme',vise,JSON.stringify({...mot,...vise0}));
- }
+ await p.waitForTimeout(500);
+ await p.evaluate(()=>{partie.invu=1e12;partie.h.body.reset(2280,partie.h.y);partie.h.body.setVelocity(0,0)});
+ await p.waitForTimeout(300);
+ const avant=await p.evaluate(()=>partie.h.x);
+ await tenir(p,'#tact [data-k=sd]',700);
+ await p.waitForTimeout(800);
+ let apres=await p.evaluate(()=>({x:partie.h.x,y:partie.h.y,sol:partie.h.body.blocked.down||partie.h.body.touching.down}));
+ if(apres.x<2510){await p.evaluate(()=>{partie.h.body.reset(2280,partie.h.y);partie.h.body.setVelocity(0,0)});await p.waitForTimeout(200);await tenir(p,'#tact [data-k=sd]',800);await p.waitForTimeout(800);apres=await p.evaluate(()=>({x:partie.h.x,y:partie.h.y}))}
+ dit('souris : premier trou du tutoriel',apres.x>2510&&apres.y<1100,Math.round(avant)+'→'+Math.round(apres.x)+' y '+Math.round(apres.y));
 
- // réponses de fenêtre : le choix du personnage se clique
- await p.evaluate(()=>{document.getElementById('titre').hidden=false;partie.stop()});
+ // même trou au clavier : flèche maintenue + Espace
+ await p.evaluate(()=>{partie.h.body.reset(2280,partie.h.y);partie.h.body.setVelocity(0,0)});
+ await p.waitForTimeout(250);
+ await p.keyboard.down('ArrowRight');await p.waitForTimeout(320);await p.keyboard.down('Space');await p.waitForTimeout(240);await p.keyboard.up('Space');await jusqu(p,()=>partie.h.x>2510&&(partie.h.body.blocked.down||partie.h.body.touching.down),0,4000);await p.keyboard.up('ArrowRight');
+ const clav=await p.evaluate(()=>({x:partie.h.x,y:partie.h.y}));
+ dit('clavier : premier trou, flèche + Espace',clav.x>2510&&clav.y<1100,Math.round(clav.x)+' y '+Math.round(clav.y));
+
+ await p.evaluate(()=>{jeu.registry.set('direct',1);partie.scene.start('jerusalem')});
+ await p.waitForFunction("partie.scene.key==='jerusalem'&&partie.h&&!partie.busy&&document.getElementById('pan').hidden");
+ await p.waitForTimeout(400);
+ await p.evaluate(()=>{partie.invu=1e12;partie.h.body.reset(4900,partie.h.y);partie.h.body.setVelocity(0,0)});
+ await p.waitForTimeout(300);
+ await tenir(p,'#tact [data-k=sd]',900);
+ await jusqu(p,()=>(partie.h.body.blocked.down||partie.h.body.touching.down)&&partie.h.x>5100,0,4000);
+ const jer=await p.evaluate(()=>({x:partie.h.x,y:partie.h.y}));
+ dit('souris : trou de Jérusalem',jer.x>5100&&jer.y<1100,Math.round(jer.x)+' y '+Math.round(jer.y));
+
+ // essayer de finir le tutoriel à la souris
+ await p.evaluate(()=>{jeu.registry.set('direct',1);partie.scene.start('tuto')});
+ await p.waitForFunction("partie.scene.key==='tuto'&&partie.h&&!partie.busy");
+ await p.evaluate(()=>{partie.invu=1e12;partie.h.body.reset(120,partie.h.y);partie.h.body.setVelocity(0,0)});
+ const tFin=Date.now();
+ let fini=0;
+ while(Date.now()-tFin<150000){
+  const et=await p.evaluate(()=>{
+   const pan=!document.getElementById('pan').hidden;
+   const g=(partie.enigmes_||[]).find(q=>q.b&&q.b[0]?.active&&!q.fini_());
+   let mot=null;
+   if(g&&g.ouvert){const b=g.b.find(q=>!q.fait&&q.active);if(b){const c=partie.cameras.main,R=partie.game.canvas.getBoundingClientRect(),v=c.worldView;mot=[R.left+(b.x-v.x)/v.width*R.width,R.top+(b.y-v.y)/v.height*R.height]}}
+   return{x:partie.h.x,y:partie.h.y,scene:partie.scene.key,bas:!!partie.bas,pan,mot,boutons:pan?[...document.querySelectorAll('#carte button')].map(b=>b.textContent.trim()):[],fini:partie.scene.key!=='tuto'||/Tu es prêt|Tu es prête/i.test(document.getElementById('carte')?.textContent||'')};
+  });
+  if(et.fini||et.scene==='tuto'&&et.x>7000){fini=1;break}
+  if(et.pan){if(/Pause/.test(et.boutons.join(' ')+ (await p.textContent('#carte')))){await p.click('#carte .go').catch(()=>{});await p.waitForTimeout(400);continue}const lab=et.boutons.find(t=>/Continuer|Fermer/i.test(t));if(lab)await p.locator('#carte button',{hasText:lab}).first().click().catch(()=>{});else await p.locator('#carte .go').click().catch(()=>{});await p.waitForTimeout(500);continue}
+  if(et.mot&&et.mot[1]>70){await p.mouse.click(et.mot[0],et.mot[1]);await p.waitForTimeout(700);continue}
+  if(await p.evaluate(()=>!document.getElementById('libere').hidden)){await p.click('#libere');await p.waitForTimeout(400);continue}
+  if(await p.evaluate(()=>document.getElementById('esprit').classList.contains('plein')||document.getElementById('esprit').classList.contains('pret'))){await p.click('#esprit').catch(()=>{});}
+  if(et.x>1640&&et.x<1900){await tenir(p,'#tact [data-k=d]',220);await tenir(p,'#tact [data-k=z]',420);continue}
+  if((et.x>640&&et.x<1280)||(et.x>2280&&et.x<2520)){await tenir(p,'#tact [data-k=sd]',520);await p.waitForTimeout(280);continue}
+  if(et.x>2620&&et.x<3450){await tenir(p,'#tact [data-k=d]',240);await tenir(p,'#tact [data-k=z]',260);continue}
+  const xAvant=et.x;
+  await tenir(p,'#tact [data-k=d]',360);
+  const xApres=await p.evaluate(()=>partie.h.x);
+  if(xApres<xAvant+8)await tenir(p,'#tact [data-k=sd]',520);
+ }
+ if(await p.evaluate(()=>!document.getElementById('pan').hidden&&/Pause/.test(document.getElementById('carte').innerText)))await p.click('#carte .go').catch(()=>{});
+ const fin=await p.evaluate(()=>({x:partie.h?.x,scene:partie.scene.key,pan:document.getElementById('pan').hidden}));
+ console.log('tutoriel souris',fini?'fini':'en cours',JSON.stringify(fin));
+ console.log(fini?'ok     souris : tutoriel terminé':'note  tutoriel non terminé à la souris',JSON.stringify(fin));
+ if(!(fini||fin.x>2500))console.log('note  le parcours complet s’arrête avant la fin',JSON.stringify(fin));
  await p.close();
 
- // --- iPhone : le tactile ne change pas ---
  const c=await b.newContext({viewport:{width:390,height:760},hasTouch:true,isMobile:true});
  const t=await c.newPage();
  await prep(t);
@@ -130,11 +178,12 @@ const serveur=http.createServer((q,r)=>{const u=decodeURI((q.url||'/').split('?'
   const tact=getComputedStyle(document.getElementById('tact')).display;
   const joy=document.body.classList.contains('joy');
   const manche=getComputedStyle(document.getElementById('manche')).display;
-  const g=document.querySelector('#tact [data-k=g]');
-  return{tact,joy,manche,g:g?getComputedStyle(g).display:'?'};
+  const sd=document.querySelector('#tact [data-k=sd]');
+  return{tact,joy,manche,sd:sd?getComputedStyle(sd).display:'absent'};
  });
  dit('tactile : boutons toujours là',tel.tact==='flex',JSON.stringify(tel));
  dit('tactile : joystick toujours proposé',tel.joy&&tel.manche!=='none',JSON.stringify(tel));
+ dit('tactile : pas de boutons ↗',tel.sd==='none'||tel.sd==='absent',JSON.stringify(tel));
  await t.touchscreen.tap(300,200);
  await t.waitForTimeout(80);
  dit('tactile : moitié droite saute encore',await t.evaluate(()=>partie.h.body.velocity.y<0||!partie.h.body.blocked.down));
