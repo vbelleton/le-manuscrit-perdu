@@ -380,8 +380,24 @@ function son(f,d=.18,type='triangle',v=.12,glisse=1,ret=0){
  const t=ac.currentTime+ret,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*glisse,t+d);
  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
 const vibre={on:(()=>{try{return localStorage.vibre!=='0'}catch{return true}})(),F:{mal:[45],sceau:[25],juste:[18,40,18],alarme:[90,70,90,70,220],noir:[60,50,120],chasse:[30,30,60,30,160],pouvoir:[30,60,90],gain:[20]},
- va(k){if(!this.on)return;const t=performance.now();if(t<(this.t||0)&&k!=='alarme')return;const f=this.F[k];this.t=t+350;try{if(manette.active())return manette.secoue(Math.min(420,f.reduce((a,b)=>a+b)),k);if(matchMedia('(pointer:coarse)').matches)navigator.vibrate?.(f)}catch{}},
+ journal:[],
+ declencheur:{mal:'danger (blessure)',alarme:'danger (alarme)',noir:'danger (ténèbres)',chasse:'danger (chasse)',sceau:'parchemin',juste:'mot juste ou choix',pouvoir:'pouvoir',gain:'gain'},
+ va(k,quoi){
+  const f=this.F[k]||[],moment=Date.now(),duree=f.reduce((a,b)=>a+b,0),t=performance.now();
+  const e={n:(this.total=(this.total||0)+1),temps:moment,quand:new Date(moment).toISOString(),motif:k,declencheur:quoi||this.declencheur[k]||k,duree,effectue:false,raison:null,sortie:null};
+  if(!this.on){e.raison='reglage_non';this.journal.push(e);if(this.journal.length>500)this.journal.shift();return}
+  if(t<(this.t||0)&&k!=='alarme'){e.raison='anti_repetition';this.journal.push(e);if(this.journal.length>500)this.journal.shift();return}
+  this.t=t+350;
+  try{
+   if(manette.active()){e.sortie='manette';manette.secoue(Math.min(420,duree),k);e.effectue=true}
+   else if(matchMedia('(pointer:coarse)').matches){e.sortie='navigateur';if(typeof navigator.vibrate==='function'){const ok=navigator.vibrate(f);e.effectue=ok!==false;if(ok===false)e.raison='refuse_par_navigateur'}else e.raison='pas_de_vibration'}
+   else e.raison='pas_tactile'
+  }catch(err){e.raison='erreur';e.erreur=String(err?.message||err)}
+  this.journal.push(e);if(this.journal.length>500)this.journal.shift();
+ },
+ texte(){return this.journal.map(e=>e.quand+' | '+e.motif+' | '+e.declencheur+' | '+e.duree+' ms | '+(e.effectue?'oui':('non'+(e.raison?' ('+e.raison+')':'')))+(e.sortie?' | '+e.sortie:'')).join('\n')},
  choix(){const d=el('div',null,'choix styles');d.append(el('span','Vibrations'));for(const[v,n]of[[true,'Oui'],[false,'Non']]){const b=el('button',n);b.type='button';b.setAttribute('aria-pressed',v===this.on);b.onclick=()=>{this.on=v;try{localStorage.vibre=v?'1':'0'}catch{}[...d.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));this.t=0;this.va('juste');b.blur()};d.append(b)}return d}};
+window.__journalVibrations=()=>vibre.journal;window.__vibreTexte=()=>vibre.texte();
 const S={oui:()=>{son(784,.13,'triangle',.13,1);son(1175,.34,'triangle',.13,1,.1);son(2350,.3,'sine',.035,1,.1)},saut:()=>son(300,.16,'triangle',.1,1.7),tir:()=>son(900,.2,'sine',.1,.5),mal:()=>{jeuPts.mal=(jeuPts.mal||0)+1;vibre.va('mal');son(170,.3,'sawtooth',.09,.5)},
  ok:()=>[523,659,784].forEach((f,i)=>son(f,.5,'triangle',.12,1,i*.09)),non:()=>son(200,.25,'square',.05,.7),
  gros:()=>[392,523,659,784,1047].forEach((f,i)=>son(f,.9,'triangle',.12,1,i*.12)),pare:()=>son(1200,.12,'square',.04,.8)};
@@ -3288,7 +3304,7 @@ const tresor={vus:(()=>{try{const v=localStorage.decouverts;if(v)return JSON.par
  revele(k,suite){const p=TROUPE.find(q=>q.k===k),neuf=!this.vus.includes(k);if(neuf)this.vus.push(k);try{localStorage.decouverts=JSON.stringify(this.vus)}catch{}S.gros();panneau(c=>{tete(c,'Tu es '+p.nom+' !');const d=el('div',null,'revele');if(A3){const v=el('canvas');v.width=432;v.height=456;const m=A3.bonhomme(p.q,1);m.g.rotation.y=.45;m.pose({j1:.08,p1:.08,j2:-.08,p2:.08,b1:.4,b2:2.300,c1:.5,c2:.5,q:-1.200});A3.photo(m.g,72,76,6,v.getContext('2d'));d.append(v)}const x=el('div');x.append(el('p',p.dit));if(k==='david')x.append(el('p','« '+V.choisit.t.replace('\n',' ')+' » '+V.choisit.ref));x.append(el('p',p.nom+' rejoint tes personnages. Tu peux jouer avec lui dans tous les niveaux.'));d.append(x);c.append(d);voix.lit(['Tu es '+p.nom+' !',...(k==='david'?[V.choisit]:[])]);continuer(c,suite)})},n:Math.round(+(()=>{try{return localStorage.etoiles}catch{}})()||0),qui:(()=>{try{return localStorage.heros}catch{}})()||'toi',
  uniques:new Set((()=>{try{return JSON.parse(localStorage.uniques||'[]')}catch{return[]}})()),
  // une même étoile ne compte qu'une fois, même si l'on rejoue le niveau
- plus(cle){if(this.uniques.has(cle))return false;this.uniques.add(cle);try{localStorage.uniques=JSON.stringify([...this.uniques])}catch{}this.n++;jeuPts.gagne();vibre.va('gain');try{localStorage.etoiles=this.n}catch{}if(A3&&TROUPE.some(p=>p.prix===this.n&&!ouvert_(p)))setTimeout(()=>{S.gros();$('pause').classList.add('neuf');dit('Tu as assez d’étoiles pour un nouveau personnage. Ouvre Pause, puis Personnages.',6500);partie.eclat(partie.h.x,partie.h.y-20,0xffd34d,40)},900);return true},
+ plus(cle){if(this.uniques.has(cle))return false;this.uniques.add(cle);try{localStorage.uniques=JSON.stringify([...this.uniques])}catch{}this.n++;jeuPts.gagne();vibre.va('gain','étoile');try{localStorage.etoiles=this.n}catch{}if(A3&&TROUPE.some(p=>p.prix===this.n&&!ouvert_(p)))setTimeout(()=>{S.gros();$('pause').classList.add('neuf');dit('Tu as assez d’étoiles pour un nouveau personnage. Ouvre Pause, puis Personnages.',6500);partie.eclat(partie.h.x,partie.h.y-20,0xffd34d,40)},900);return true},
  choisit(p){if(p.k==='toi'||p.k==='elle')try{localStorage.moi=p.k}catch{}this.qui=p.k;try{localStorage.heros=p.k}catch{}A3.heros=null;if(!window.partie)return;partie.hero3?.clear();if(partie.m){partie.m.file?.forEach(o=>o.e.setVisible(false));partie.m.im.destroy();partie.m=heros3d(partie)}},
  // à gauche le personnage en grand, qui tourne et bouge ; à droite toute la troupe
  ouvre(suite){$('pause').classList.remove('neuf');panneau(c=>{tete(c,'Choisis ton personnage');c.append(el('p',this.n+(this.n>1?' étoiles':' étoile')+' dans ton sac.'));
@@ -4692,7 +4708,7 @@ class Base extends Phaser.Scene{
  // une épreuve finie : sans aucune erreur, trois étoiles jaillissent et filent dans le sac
  fete_(t){if(!this.atterrit_||this.auSol_())return bravo(t);voix.tient=performance.now()+3000;setTimeout(()=>voix.tourne(),3050);this.atterrit_(()=>{voix.tient=0;const q=voix.q;voix.q=[];bravo(t);voix.q.push(...q);voix.tourne()})}
  epreuve(rate,x,y){jeuPts.ep++;if(rate)return this.fete_();jeuPts.pc++;jeuPts.plus(100);this.fete_('Du premier coup !');const h=this.h;for(let i=0;i<3;i++){tresor.plus(this.scene.key+'-e'+Math.round(x)+'-'+i);this.time.delayedCall(150+i*160,()=>{const e=this.add.image(x,y,'etoile').setDepth(12).setScale(.4);this.eclat(x,y,0xffd34d,8);son(784+i*196,.3,'triangle',.1);this.tweens.add({targets:e,x:x+(i-1)*52,y:y-46-(i===1?18:0),scale:1.150,duration:380,ease:'Back.out',onComplete:()=>{const x0=e.x,y0=e.y;this.tweens.add({targets:{p:0},p:1,delay:420,duration:520,ease:'Sine.in',onUpdate:(_,o)=>e.setPosition(x0+(h.x-x0)*o.p,y0+(h.y-y0)*o.p).setAngle(o.p*360).setScale(1.150-.8*o.p),onComplete:()=>{e.destroy();if(this.m)this.m.plein=1;son(520,.12,'sine',.12,1.500)}})}})})}}
- soigne(){if(this.coeur<3){this.coeur++;coeurs(this.coeur);vibre.va('gain')}}
+ soigne(){if(this.coeur<3){this.coeur++;coeurs(this.coeur);vibre.va('gain','cœur')}}
  seme(l,pris){this.rls=(CACHES_PS[this.scene.key]||[]).filter(q=>!psautier.vus.has(q[0])).map(([n,x,y])=>({n,x,y,lueur:0}));this.et=l.map(([x,y,c],i)=>{const e=this.add.image(x,y,'etoile').setDepth(7);if(pris?.includes(i)){e.pris=1;e.setVisible(false);return e}if(c){e.cache=1;e.setVisible(false);e.lueur=0;return e}this.tourne_(e,i*60);return e})}
  // une étoile posée sur un objet fixe remonte juste assez pour qu'on voie les deux
  centre_(){for(const[x,y,w,h]of[...(this.sols||[]),...(this.plats_||[])]){if(w<60||w>470||(h||34)>40)continue;const L=this.et.filter(e=>!e.cache&&!e.sec&&e.x>x-6&&e.x<x+w+6&&e.y<y-20&&e.y>y-130);
