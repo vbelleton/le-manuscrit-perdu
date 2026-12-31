@@ -1,0 +1,16 @@
+# ticket 218 : au boss de fin, la deuxième énigme arrive beaucoup trop tard.
+# Le verset juste s'affiche maintenant dans le texte fixe du boss pendant que la voix le lit,
+# puis, dès la deuxième manche, les mots à frapper arrivent avec la phrase du menteur (la voix continue).
+r(" apres(f){const e=()=>{if(window.partie!==this||!this.h?.body)return;ligne.vu||ligne.q.length||voix.on||voix.q.length||this.busy?this.time.delayedCall(200,e):f()};this.time.delayedCall(300,e)}",
+  " apres(f){const e=()=>{if(window.partie!==this||!this.h?.body)return;ligne.vu||ligne.q.length||voix.on||voix.q.length||this.busy?this.time.delayedCall(200,e):f()};this.time.delayedCall(300,e)}\n apresMots(f){const t=this.time.now,e=()=>{if(window.partie!==this||!this.h?.body)return;voix.on||voix.q.length||this.busy||this.time.now-t<3600?this.time.delayedCall(100,e):(ligne.vide(),f())};this.time.delayedCall(100,e)}")
+r(''' bossTouche(M){const B=this.bossU;B.vie--;B.manche++;B.t.setText('');B.choc=performance.now()+700;this.eclat(B.x-30,430,0xffe2a6,34);son(196,1.2,'sawtooth',.09,2);this.cameras.main.shake(220,.006);
+  dit('Non, je m’en souviens !',1700,'heros');this.apres(()=>{dit('« '+M.v.t.replaceAll('\\n',' ')+' » ('+M.v.ref+')',5200);voix.lit([M.v]);this.apres(()=>this.mancheBoss())})}''',
+  ''' bossTouche(M){const B=this.bossU;B.vie--;B.manche++;B.t.setText('« '+M.v.t.replaceAll('\\n',' ')+' »\\n'+M.v.ref);B.choc=performance.now()+700;this.eclat(B.x-30,430,0xffe2a6,34);son(196,1.2,'sawtooth',.09,2);this.cameras.main.shake(220,.006);
+  dit('Non, je m’en souviens !',1700,'heros');voix.lit([M.v]);this.apresMots(()=>this.mancheBoss())}''')
+r('''  const F_=M.v.t.replaceAll('\\n',' ').replace(M.vrai,M.f),T_=this.bossU.t;T_.setText('« '+F_+' »\\n'+(this.bossU.manche+1)+' sur 3. Écoute : un mot a changé…');dit(F_,4600,'menteur');if(!this.bossU.manche)this.apres(()=>voix.lit(['Un mot a changé. Frappe le vrai mot.']));
+  this.apres(()=>{T_.setText('« '+F_+' »\\n'+(this.bossU.manche+1)+' sur 3. Frappe le vrai mot !');const avant=new Set(this.children.list),X=[6965,7095,7225];this.bossG=this.blocs(menteur.melange([M.vrai,M.f,M.autre]).map((m,i)=>[m,X[i],520]),[M.vrai],()=>0,()=>this.bossTouche(M),()=>this.bossRate());
+   for(const o of this.children.list)if(!avant.has(o)&&o.type==='Text'){const b=this.bossG.b.find(b=>Math.abs(b.x-o.x)<2);if(b)b.t_=o}for(const b of this.bossG.b)this.eclat(b.x,b.y,0xc0afe6,10)})}''',
+  '''  const F_=M.v.t.replaceAll('\\n',' ').replace(M.vrai,M.f),T_=this.bossU.t,G_=()=>{T_.setText('« '+F_+' »\\n'+(this.bossU.manche+1)+' sur 3. Frappe le vrai mot !');const avant=new Set(this.children.list),X=[6965,7095,7225];this.bossG=this.blocs(menteur.melange([M.vrai,M.f,M.autre]).map((m,i)=>[m,X[i],520]),[M.vrai],()=>0,()=>this.bossTouche(M),()=>this.bossRate());
+   for(const o of this.children.list)if(!avant.has(o)&&o.type==='Text'){const b=this.bossG.b.find(b=>Math.abs(b.x-o.x)<2);if(b)b.t_=o}for(const b of this.bossG.b)this.eclat(b.x,b.y,0xc0afe6,10)};
+  T_.setText('« '+F_+' »\\n'+(this.bossU.manche+1)+' sur 3. Écoute : un mot a changé…');dit(F_,4600,'menteur');
+  if(this.bossU.manche)G_();else{this.apres(()=>voix.lit(['Un mot a changé. Frappe le vrai mot.']));this.apres(G_)}}''')

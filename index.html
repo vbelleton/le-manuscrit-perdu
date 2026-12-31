@@ -744,7 +744,7 @@ const plein={iphone:/iP(hone|od)/.test(navigator.userAgent),seul:()=>!!navigator
    c.append(l);if(this.iphone)c.append(el('p','Pour y retrouver ta partie : Parties, puis « Garder ma partie dans un fichier ».','info'));continuer(c,()=>jeu_&&partie.va())})},
  bouton(b,court){const maj=()=>{const o=this.on(),cache=this.seul()&&!o;if(!court)b.textContent=o?'Quitter le plein écran':'Plein écran';b.setAttribute('aria-label',o?'Quitter le plein écran':'Plein écran');b.setAttribute('aria-pressed',o);b.hidden=cache;if(cache)b.style.setProperty('display','none','important');else b.style.removeProperty('display')};b.onclick=()=>{b.blur();this.va()};for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,maj);maj();return b}};
 /* ---- journal d'essai : reste sur l'appareil, sans nom ; le joueur décide de l'envoyer */
-const journal=(()=>{const vide=()=>({id:Math.random().toString(36).slice(2,8),v:'2.40.1',debut:Date.now(),fin:0,ecran:innerWidth+'x'+innerHeight,doigt:+matchMedia('(pointer:coarse)').matches,pad:0,niv:{},lu:{n:0,vite:0,s:0},notes:{},avis:{}});
+const journal=(()=>{const vide=()=>({id:Math.random().toString(36).slice(2,8),v:'2.40.0',debut:Date.now(),fin:0,ecran:innerWidth+'x'+innerHeight,doigt:+matchMedia('(pointer:coarse)').matches,pad:0,niv:{},lu:{n:0,vite:0,s:0},notes:{},avis:{}});
  let J;try{J=JSON.parse(localStorage.journal)}catch{}if(!J?.niv)J=vide();
  let mort=0;const garde=()=>{if(mort)return;J.fin=Date.now();try{localStorage.journal=JSON.stringify(J)}catch{}};
  let sc=null,co=3,er=0,ouv=0,mots=0,n=0,der=0;
@@ -2452,7 +2452,7 @@ const partage={adresse:()=>document.querySelector('meta[name=adresse]')?.content
  dessin(t,dit){const q=qrcode(0,t.length>600?'L':'M');q.addData(t);q.make();const n=q.getModuleCount(),k=Math.max(4,Math.ceil(720/(n+8))),v=el('canvas',null,'qr');v.width=v.height=(n+8)*k;const x=v.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,v.width,v.height);x.fillStyle='#211a3a';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect((j+4)*k,(i+4)*k,k,k);v.setAttribute('role','img');v.setAttribute('aria-label',dit);return v},
  ouvre(suite){panneau(c=>{tete(c,'Partager le jeu');const a=this.adresse();c.append(el('p','Un ami scanne ce code avec l’appareil photo de son téléphone, et le jeu s’ouvre.','info'),this.dessin(a,'QR code pour ouvrir le jeu'));const m=el('p','','info'),b=el('button','Envoyer le lien','go'),f=el('button','Fermer'),w=el('div',null,'choix');b.onclick=async()=>{b.blur();if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:'Le manuscrit perdu',url:a});return}catch(e){if(e?.name==='AbortError')return}try{await navigator.clipboard.writeText(a);m.textContent='Le lien est copié.'}catch{m.textContent=a}};f.onclick=()=>fermer(suite);w.append(b,f);c.append(m,w)})}};
 const copie={partie:(()=>{try{return localStorage.manuscrit1}catch{}})()||null,SC:['jerusalem','desert','grotte','mer','ciel','bethesda','pains','fosse','vallee','jericho','temple'],
- texte(){const g=(()=>{try{return JSON.parse(this.partie)}catch{}})();return JSON.stringify({jeu:'le-manuscrit-perdu',version:1,jeu_version:'2.40.1',le:new Date().toISOString(),etoiles:tresor.n,perso:tresor.qui,decouverts:tresor.vus||[],uniques:[...tresor.uniques],ins:instru.vus,psa:[...psautier.vus],rl:1,reve:reve.vus,souffle:souffle.on?0:souffle.v,partie:g||null,tout:parties.photo()},null,1)},
+ texte(){const g=(()=>{try{return JSON.parse(this.partie)}catch{}})();return JSON.stringify({jeu:'le-manuscrit-perdu',version:1,jeu_version:'2.40.0',le:new Date().toISOString(),etoiles:tresor.n,perso:tresor.qui,decouverts:tresor.vus||[],uniques:[...tresor.uniques],ins:instru.vus,psa:[...psautier.vus],rl:1,reve:reve.vus,souffle:souffle.on?0:souffle.v,partie:g||null,tout:parties.photo()},null,1)},
  // l'artefact demande l'accord du joueur ; ailleurs, un téléchargement ordinaire
  async enregistre(){const nom='manuscrit-perdu-'+new Date().toLocaleDateString('sv')+'.json',data=this.texte();const d=await this.dl;if(d){await d.save({filename:nom,data});return}
   const a=el('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=nom;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
@@ -4520,6 +4520,13 @@ const retourEtoile_=({sols=[],etoiles=[],hero,double:db=0,portes=[],referme=0,mo
    if(e.x>=u.a-175&&e.x<=u.b+175&&e.y<=u.y+12&&e.y>=u.y-montee-86)return true}
   for(const v of noeuds)if(!vu.has(v)&&passe(u,v)){vu.add(v);file.push(v)}}
  return false};
+const PARCHEMIN_SEUILS={
+ DELAI_REENROULEMENT_MS:2600,
+ ZONE_MARGE_HORIZONTALE_PX:90,
+ ZONE_MARGE_VERTICALE_PX:340,
+ DESSOUS_DEMI_LARGEUR_PX:105,
+ DESSOUS_MARGE_HAUT_PX:90,
+ BORD_MARGE_PX:170};
 const parchemin_={
  petit:s=>(s.zb||9)<1.1,
  // des lignes de longueurs voisines, jamais un mot tout seul à la fin
@@ -4531,12 +4538,12 @@ const parchemin_={
   const w=s.scale.width,X_=g?.b?.map(b=>b.x),z=X_?Math.min(this.zoom(s),w/(Math.max(...X_)-Math.min(...X_)+136)):this.zoom(s),L=Math.min(560,w/z-64),f=Math.max(o.f,Math.min(o.f*1.5,24/z));q.pt_=1;q.style.wordWrapCallback=(t,T)=>{const x=T.context;x.font=T.style._font;return this.lignes(t,x,L).join('\n')};q.setFontSize(f);q.updateText();const bas=Math.min(o.y+(1-q.originY)*o.h,g?g.y-54:1e9);q.y=bas-(1-q.originY)*q.height;q.scaleY=e;return 1},
  // l'énigme proche, en entier dans l'écran : son milieu et le grossissement qu'il faut
  vise(s){if(!this.petit(s)||!$('titre').hidden)return null;const h=s.h,w=s.scale.width,E=s.en;
-  for(const g of s.enigmes_||[]){if(!g.b[0].active)continue;const n=g.n>=g.ordre.length;if(n&&!g.finie_)g.finie_=s.time.now;if(n&&(g.muette_||s.time.now-g.finie_>2500))continue;if(this.zone(h,g))return{x:g.x,z:Math.min(this.zoom(s),w/((g.bord-170)*2+136),E?.q&&Math.abs(E.x-g.x)<200?w/470:9)}}
+  for(const g of s.enigmes_||[]){if(!g.b[0].active)continue;const n=g.n>=g.ordre.length;if(n&&!g.finie_)g.finie_=s.time.now;if(n&&(g.muette_||s.time.now-g.finie_>2500))continue;if(this.zone(h,g))return{x:g.x,z:Math.min(this.zoom(s),w/((g.bord-PARCHEMIN_SEUILS.BORD_MARGE_PX)*2+136),E?.q&&Math.abs(E.x-g.x)<200?w/470:9)}}
   if(E&&!E.fini&&!E.q&&Math.abs(h.x-E.x)<330&&Math.abs(h.y-E.sol)<400)return{x:E.x,z:Math.min(this.zoom(s),w/470)};return null},
  // le grossissement visé pendant une énigme
  zoom:s=>Math.max(s.zb,Math.min(1.1,s.scale.width/390,(s.scale.height-60)/330)),
- dessous:(h,g)=>g.b.some(b=>Math.abs(h.x-b.x)<105&&h.y>g.y-90&&h.y-g.y<340),
- zone:(h,g)=>Math.abs(h.x-g.x)<=(g.bord||0)+90&&Math.abs(h.y-g.y)<=340,
+ dessous:(h,g)=>g.b.some(b=>Math.abs(h.x-b.x)<PARCHEMIN_SEUILS.DESSOUS_DEMI_LARGEUR_PX&&h.y>g.y-PARCHEMIN_SEUILS.DESSOUS_MARGE_HAUT_PX&&h.y-g.y<PARCHEMIN_SEUILS.ZONE_MARGE_VERTICALE_PX),
+ zone:(h,g)=>Math.abs(h.x-g.x)<=(g.bord||0)+PARCHEMIN_SEUILS.ZONE_MARGE_HORIZONTALE_PX&&Math.abs(h.y-g.y)<=PARCHEMIN_SEUILS.ZONE_MARGE_VERTICALE_PX,
  loin:(h,g,dt)=>parchemin_.zone(h,g)||parchemin_.dessous(h,g)?0:(g.loin||0)+dt,
  sceau:brise=>!brise};
 const cap={e:null,
@@ -4705,7 +4712,7 @@ class Base extends Phaser.Scene{
     if(m===ordre[g.n]){vibre.va('juste');g.n++;b.fait=1;this.eclat(x,y-20,0xffe2a6,12);S.oui();souffle.mot_(!g.err);g.t=g.T;this.gain(x,y-46,25);ok(g.n);if(fini()){for(const q of g.b)if(!q.fait)enroule(q);S.gros();jeuPts.plus(100);this.epreuve(g.err,x,y-60);this.soigne();fin()}}
     else{S.non();g.err=1;jeuPts.err++;b.teinte(0xffa08a);b.tremble();g.attend=b.attend=t+900;this.time.delayedCall(700,()=>{if(b.fait||!b.active)return;b.teinte()});faux?.()}});return b});
   g.x=g.b.reduce((a,b)=>a+b.x,0)/g.b.length;g.y=g.b[0].y;g.l=Math.max(64,(Math.max(...g.b.map(b=>b.x))-Math.min(...g.b.map(b=>b.x)))/(g.b.length-1||1)*.56);
-  const mil=g.b.reduce((a,b)=>Math.abs(b.x-g.x)<Math.abs(a.x-g.x)?b:a);g.q=this.question(g);g.s=g.q||{x:mil.x,y:mil.y,z:.5,sc:mil.sc,rb:mil.rb,co:mil.co};g.bord=(Math.max(...g.b.map(b=>b.x))-Math.min(...g.b.map(b=>b.x)))/2+170;
+  const mil=g.b.reduce((a,b)=>Math.abs(b.x-g.x)<Math.abs(a.x-g.x)?b:a);g.q=this.question(g);g.s=g.q||{x:mil.x,y:mil.y,z:.5,sc:mil.sc,rb:mil.rb,co:mil.co};g.bord=(Math.max(...g.b.map(b=>b.x))-Math.min(...g.b.map(b=>b.x)))/2+PARCHEMIN_SEUILS.BORD_MARGE_PX;
   // tous les parchemins portent un sceau, les petits comme le grand : on ne masque rien
   // le sceau se fend en deux, le ruban tombe ; la question et les mots se déroulent ensemble
   const deroule=()=>{if(!g.brise)vibre.va('sceau');g.ouvert=1;g.p=0;g.t=g.T;g.attend=this.time.now+520;g.mq?.destroy();froisse(.7);for(const[f,q]of[[990,0],[1480,.06],[740,.12]])son(f,.2,'triangle',.07,.7,q);g.loin=0;for(const{x,y,z,sc,rb,co,br}of[...(g.q&&g.q.t.scaleY<.5?[{...g.s,br:g.brise}]:[]),...g.b.filter(b=>!(b.fait&&b.dep>.5)).map(b=>({x:b.x,y:b.y,z:.5,sc:b.sc,rb:b.rb,co:b.co,br:b.brise}))]){co.setPosition(x,y);co.setAlpha(1);sc.setVisible(false);if(br){rb.setVisible(false);continue}for(const a of[-1,1]){const e=this.add.image(x,y+2,a<0?'sceau3':'sceau4').setDepth(23.1).setScale(z);this.tweens.add({targets:e,x:x+a*34,angle:a*70,duration:560});this.tweens.add({targets:e,y:y+120,alpha:0,duration:560,ease:'Quad.in',onComplete:()=>e.destroy()})}
@@ -4715,7 +4722,7 @@ class Base extends Phaser.Scene{
    scelle=()=>{g.ouvert=0;g.p=0;froisse(.4);g.loin=0;g.mq?.destroy();for(const b of g.b)if(!(b.fait&&b.dep>.5))b.vers(0,320,'Cubic.in');if(!(g.q&&g.q.t.scaleY>.5&&g.b.some(b=>b.fait)))g.q?.vers(0,340,'Cubic.in');for(const{x,y,z,sc,rb,co,br}of[...(g.q&&!(g.q.t.scaleY>.5&&g.b.some(b=>b.fait))?[{...g.s,br:g.brise}]:[]),...g.b.filter(b=>!(b.fait&&b.dep>.5)).map(b=>({x:b.x,y:b.y,z:.5,sc:b.sc,rb:b.rb,co:b.co,br:b.brise}))]){co.setPosition(x,y);co.setAlpha(1);this.tweens.killTweensOf([rb,sc]);if(!parchemin_.sceau(br)){sc.setVisible(false);rb.setVisible(false);continue}sc.setTexture('sceau0').setVisible(true).setAlpha(0).setScale(z);rb.setVisible(true).setAngle(0).setY(0).setAlpha(0);this.tweens.add({targets:[sc,rb],alpha:1,delay:260,duration:200})}},
    maj=(_,dt)=>{if(fini()||!g.b[0].active){g.j?.forEach(o=>o.destroy());g.j=0;g.T=0;return this.events.off('update',maj)}if(!g.vu_){g.vu_=1;if(g.q&&!/…|\?/.test(g.q.t.text)){g.n=ordre.length;g.q.co.setVisible(false);g.q.t.setScale(1);for(const b of g.b){b.fait=1}return}}if(this.busy||!h.body)return;temps(dt);
     // on s'en va sans avoir trouvé : tout se referme (les mots déjà trouvés restent acquis)
-    if(g.ouvert){g.loin=parchemin_.loin(h,g,dt);if(g.loin>2600&&g.n<=(g.n0||0))scelle();return}
+    if(g.ouvert){g.loin=parchemin_.loin(h,g,dt);if(g.loin>PARCHEMIN_SEUILS.DELAI_REENROULEMENT_MS&&g.n<=(g.n0||0))scelle();return}
     const pose=(h.body.blocked.down||h.body.touching.down)&&h.y>g.y+40&&h.y-g.y<240,d=Math.abs(h.x-g.x),la=pose&&d<g.l&&!g.gele,av=g.p;
     if(pose&&!la&&!g.gele&&g.b.some(b=>Math.abs(h.x-b.x)<52)&&Math.abs(h.body.velocity.x)<20){g.cote+=dt;if(g.cote>1400){g.cote=-6000;indice()}}
     g.p=la?Math.min(1,g.p+dt/(difficulte.k==='difficile'?1600:difficulte.k==='facile'?450:900)):Math.max(0,g.p-dt/500);if(g.p===av)return;
@@ -5489,6 +5496,7 @@ class Temple extends Monde{
   this.events.once('shutdown',()=>instru.silence());this.inscrit('temple');window.partie=this;$('hud').hidden=false;this.va();if(!q)dit('Tout est en or et en pierre blanche… Où suis-je ?',4400,'heros')}
  // attend que la dernière parole soit finie avant la suite
  apres(f){const e=()=>{if(window.partie!==this||!this.h?.body)return;ligne.vu||ligne.q.length||voix.on||voix.q.length||this.busy?this.time.delayedCall(200,e):f()};this.time.delayedCall(300,e)}
+ apresMots(f){const t=this.time.now,e=()=>{if(window.partie!==this||!this.h?.body)return;voix.on||voix.q.length||this.busy||this.time.now-t<3600?this.time.delayedCall(100,e):(ligne.vide(),f())};this.time.delayedCall(100,e)}
  bossUltime(){if(this.bossU||tenebres.reste(this).length)return;const B=this.bossU={manche:0,vie:3,fini:0,x:7420,k:0,f:[],e:[]};B.t=this.add.text(7060,434,'',{...MOTS,fontSize:'18px',wordWrap:{width:640}}).setOrigin(.5).setDepth(22);
   for(let i=0;i<26;i++)B.f.push(this.add.image(B.x,900,'fumee').setDepth(4).setAlpha(0));for(let i=0;i<3;i++)B.e.push(this.add.image(B.x,700,'regard').setDepth(5).setAlpha(0));
   this.time.delayedCall(2500,()=>{B.la=1;son(58,1.6,'sawtooth',.09,.7);this.cameras.main.shake(500,.004)});
@@ -5501,11 +5509,12 @@ class Temple extends Monde{
  mancheBoss(){const M=[{f:'marchand',vrai:'berger',autre:'roi',v:V.berger},{f:'soldats',vrai:'anges',autre:'prêtres',v:V.anges},{f:'nuages',vrai:'montagnes',autre:'étoiles',v:V.yeux}][this.bossU.manche];
   if(!M)return this.victoireBoss();
   if(this.bossG)for(const b of this.bossG.b){b.disableBody(true,true);b.t_?.destroy();for(const o of b.ch)o.destroy()}
-  const F_=M.v.t.replaceAll('\n',' ').replace(M.vrai,M.f),T_=this.bossU.t;T_.setText('« '+F_+' »\n'+(this.bossU.manche+1)+' sur 3. Écoute : un mot a changé…');dit(F_,4600,'menteur');if(!this.bossU.manche)this.apres(()=>voix.lit(['Un mot a changé. Frappe le vrai mot.']));
-  this.apres(()=>{T_.setText('« '+F_+' »\n'+(this.bossU.manche+1)+' sur 3. Frappe le vrai mot !');const avant=new Set(this.children.list),X=[6965,7095,7225];this.bossG=this.blocs(menteur.melange([M.vrai,M.f,M.autre]).map((m,i)=>[m,X[i],520]),[M.vrai],()=>0,()=>this.bossTouche(M),()=>this.bossRate());
-   for(const o of this.children.list)if(!avant.has(o)&&o.type==='Text'){const b=this.bossG.b.find(b=>Math.abs(b.x-o.x)<2);if(b)b.t_=o}for(const b of this.bossG.b)this.eclat(b.x,b.y,0xc0afe6,10)})}
- bossTouche(M){const B=this.bossU;B.vie--;B.manche++;B.t.setText('');B.choc=performance.now()+700;this.eclat(B.x-30,430,0xffe2a6,34);son(196,1.2,'sawtooth',.09,2);this.cameras.main.shake(220,.006);
-  dit('Non, je m’en souviens !',1700,'heros');this.apres(()=>{dit('« '+M.v.t.replaceAll('\n',' ')+' » ('+M.v.ref+')',5200);voix.lit([M.v]);this.apres(()=>this.mancheBoss())})}
+  const F_=M.v.t.replaceAll('\n',' ').replace(M.vrai,M.f),T_=this.bossU.t,G_=()=>{T_.setText('« '+F_+' »\n'+(this.bossU.manche+1)+' sur 3. Frappe le vrai mot !');const avant=new Set(this.children.list),X=[6965,7095,7225];this.bossG=this.blocs(menteur.melange([M.vrai,M.f,M.autre]).map((m,i)=>[m,X[i],520]),[M.vrai],()=>0,()=>this.bossTouche(M),()=>this.bossRate());
+   for(const o of this.children.list)if(!avant.has(o)&&o.type==='Text'){const b=this.bossG.b.find(b=>Math.abs(b.x-o.x)<2);if(b)b.t_=o}for(const b of this.bossG.b)this.eclat(b.x,b.y,0xc0afe6,10)};
+  T_.setText('« '+F_+' »\n'+(this.bossU.manche+1)+' sur 3. Écoute : un mot a changé…');dit(F_,4600,'menteur');
+  if(this.bossU.manche)G_();else{this.apres(()=>voix.lit(['Un mot a changé. Frappe le vrai mot.']));this.apres(G_)}}
+ bossTouche(M){const B=this.bossU;B.vie--;B.manche++;B.t.setText('« '+M.v.t.replaceAll('\n',' ')+' »\n'+M.v.ref);B.choc=performance.now()+700;this.eclat(B.x-30,430,0xffe2a6,34);son(196,1.2,'sawtooth',.09,2);this.cameras.main.shake(220,.006);
+  dit('Non, je m’en souviens !',1700,'heros');voix.lit([M.v]);this.apresMots(()=>this.mancheBoss())}
  bossRate(){dit('Même toi, tu ne sais plus.',2600,'menteur');this.blesse(7400)}
  victoireBoss(){const B=this.bossU;if(B.fini)return;B.t.setText('');dit('Non… Pas cette Parole !',2600,'menteur');B.fini=1;jeuPts.plus(300);S.gros();
   this.cameras.main.flash(800,255,250,230);for(let i=0;i<5;i++)this.time.delayedCall(i*320,()=>this.eclat(B.x,630-i*55,0xfff3b8,34));bravo('Tu as répondu par la Parole !')}
@@ -5618,7 +5627,7 @@ const commencer=()=>{window.__rejoue=0;commandes_.apprend(1);musique.joue();son(
  panneau(c=>{tete(c,'Qui part en voyage ?');const d=el('div',null,'depart');for(const k of['toi','elle']){const p=TROUPE.find(q=>q.k===k),b=el('button'),v=el('canvas');v.width=432;v.height=456;peintVivant_(v,k==='toi'?'heros':'heroine',k==='toi'?0:1,()=>vivant_(A3.bonhomme(p.q||TENUE,1),v,k==='toi'?.5:-.5,k==='toi'?0:1));b.type='button';b.setAttribute('aria-label',k==='toi'?'Un garçon':'Une fille');b.append(v,el('b',k==='toi'?'Lui':'Elle'));b.onclick=()=>{tresor.choisit(p);A3.heros=null;son(660,.2);fermer(suite)};if(moi&&(elle_()?'elle':'toi')===k)b.classList.add('moi');d.append(b)}c.append(d)})};
 $('mespsaumes').onclick=()=>{if(!window.partie?.h)return;$('mespsaumes').blur();$('mespsaumes').classList.remove('neuf');psautier.ouvre()};{let a=0;try{a=localStorage.aide}catch{}if(!a)$('aide').classList.add('neuf')}$('aide').onclick=()=>{$('aide').blur();if(!window.partie?.h||partie.busy||!$('pan').hidden)return;partie.stop();ressources(()=>partie.va())};$('persos').onclick=()=>{if(!window.partie?.h||!A3)return;$('persos').blur();tresor.ouvre()};const niveaux_=ret=>{panneau(c=>{tete(c,'Choisis un niveau');c.append(el('p',essai?'Accès de test : tout est ouvert, comme dans l’atelier.':'Les lieux que tu as déjà visités.','info'));const d=el('div',null,'choix');for(const[k,n]of[['jerusalem','Jérusalem'],['desert','Le désert'],['grotte','La grotte'],['mer','La mer'],['ciel','La montagne'],['bethesda','Béthesda'],['pains','La colline'],['fosse','Le palais bleu'],['vallee','La vallée'],['jericho','Jéricho'],['temple','Le Temple']]){const su=essai||visites.has(k),b=el('button',su?n:'?');b.disabled=!su;{let q=0;try{q=JSON.parse(localStorage.notes5||'{}')[k]||0}catch{}if(su&&q){const e=el('small','★'.repeat(q)+'☆'.repeat(5-q),'n5');e.setAttribute('aria-label',q+' étoiles sur 5');b.append(e)}}if(!su)b.setAttribute('aria-label','Niveau à découvrir');b.onclick=()=>fermer(()=>{try{partie.sauve?.()}catch{}try{const g=JSON.parse(localStorage.manuscrit1||'null');window.__rejoue=g?.sc&&numero(g.sc)>=numero(k)?1:0}catch{window.__rejoue=0}voix.coupe();ligne.vide();$('titre').hidden=true;jeuPts.raz();jeu.registry.set('direct',1);musique.joue();partie.scene.start(k)});d.append(b)}{const b=el('button','Réapprendre les commandes');b.type='button';b.onclick=()=>fermer(()=>{reveil_=null;tuto_()});d.append(b)}c.append(d);const f=el('button','Fermer','go');f.onclick=()=>fermer(ret);if(essai){const t=el('div',null,'choix'),a=(n,g)=>{const b=el('button',n);b.onclick=g;t.append(b)};a('Remplir la sphère',()=>{souffle.on=0;souffle.v=.99;souffle.plus(.02);fermer(ret)});a('Voir le film du rêve',()=>fermer(()=>reve.film(()=>ret?.())));a('Voir comme un joueur',()=>{atelierMet(0);if(location.hash==='#atelier')try{history.replaceState(null,'','#joueur')}catch{}fermer(()=>niveaux_(ret))});c.append(t)}c.append(copie.boutons(1),f)})};const tuto_=()=>{try{partie.debut&&partie.sauve?.()}catch{}voix.coupe();ligne.vide();$('titre').hidden=true;jeu.registry.set('direct',1);musique.joue();partie.scene.start('tuto')};
 $('niveaux').onclick=()=>{if(!window.partie?.h)return;$('niveaux').blur();niveaux_()};
-{const R_=reglages();R_.append(...(matchMedia('(pointer:coarse)').matches?[joy_.choix()]:[]),definition.choix(),difficulte.choix(),betes.choix(),vibre.choix(),aideEtoiles.choix(),soustitres.choix());$('styles').append(R_)}$('titre').append(el('p','Version 2.40.1','version'));jeuPts.montre();
+{const R_=reglages();R_.append(...(matchMedia('(pointer:coarse)').matches?[joy_.choix()]:[]),definition.choix(),difficulte.choix(),betes.choix(),vibre.choix(),aideEtoiles.choix(),soustitres.choix());$('styles').append(R_)}$('titre').append(el('p','Version 2.40.0','version'));jeuPts.montre();
 const reprise_=()=>{let garde=null;try{garde=JSON.parse(localStorage.manuscrit1||'null')}catch{}
 $('suite').hidden=true;if(garde&&garde.p&&garde.r>=0&&numero(garde.sc||'grotte')){$('suite').hidden=false;$('suite').textContent='Reprendre au niveau '+numero(garde.sc||'grotte');$('suite').onclick=()=>{if(!window.partie)return;window.__rejoue=0;$('titre').hidden=true;$('suite').blur();musique.joue();jeu.registry.set('charge',garde);jeu.registry.set('direct',1);partie.scene.start(garde.sc||'grotte')}}};reprise_();
 {const va=e=>{if(!$('titre').hidden&&!muet&&!e.target?.closest?.('#son')){musique.lieu='ville';musique.joue()}};addEventListener('pointerup',va);addEventListener('keydown',va)}
@@ -5655,7 +5664,7 @@ let tabul=0;addEventListener('pointerdown',()=>tabul=0,true);addEventListener('k
 /* ---- manette de jeu (Gamepad API). Bas : sauter / valider ; droite : retour ; gauche : lancer ; haut : lexique ; gâchettes : bouclier ; Start : pause */
 /* ---- pannes : les douze dernières restent sur l'appareil (localStorage.pannes), et s'ajoutent à l'avis si le joueur l'envoie */
 const pannes={l:(()=>{try{const L=JSON.parse(localStorage.pannes||'[]');return Array.isArray(L)?L:[]}catch{return[]}})(),
- ajoute(ou,e){const m=String(e?.message||e).slice(0,160),s=window.partie,q=this.l.find(x=>x.ou===ou&&x.m===m);if(q){q.n++;q.le=Date.now();if(q.n%50)return}else{console.error('panne',ou,e);this.l.push({ou,m,n:1,le:Date.now(),v:'2.40.1',lieu:s?.scene?.key||'',x:s?.h?.x|0,pile:String(e?.stack||'').split('\n').slice(1,4).map(t=>t.trim().slice(-90)).join(' < ')});this.l=this.l.slice(-12)}try{localStorage.pannes=JSON.stringify(this.l)}catch{}}},
+ ajoute(ou,e){const m=String(e?.message||e).slice(0,160),s=window.partie,q=this.l.find(x=>x.ou===ou&&x.m===m);if(q){q.n++;q.le=Date.now();if(q.n%50)return}else{console.error('panne',ou,e);this.l.push({ou,m,n:1,le:Date.now(),v:'2.40.0',lieu:s?.scene?.key||'',x:s?.h?.x|0,pile:String(e?.stack||'').split('\n').slice(1,4).map(t=>t.trim().slice(-90)).join(' < ')});this.l=this.l.slice(-12)}try{localStorage.pannes=JSON.stringify(this.l)}catch{}}},
  panne=(ou,e)=>pannes.ajoute(ou,e);
 addEventListener('error',e=>{if(e.error)panne('page',e.error)});addEventListener('unhandledrejection',e=>{if(e.reason instanceof Error&&!/^(AbortError|NotAllowedError)$/.test(e.reason.name))panne('attente',e.reason)});
 // la carte graphique a lâché le dessin : s'il ne revient pas seul, on garde la partie et on recharge la page
