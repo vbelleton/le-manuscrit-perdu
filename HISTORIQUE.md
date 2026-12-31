@@ -1,5 +1,51 @@
 # Historique des versions
 
+## 2.40.0 (31 décembre 2026)
+
+- Huit personnages refaits en 3D (modèles TRELLIS, licence MIT) : l'ange, la fillette, le professeur, Moïse, Salomon, Anne, Asaph et Goliath. Ils sont nets de profil et de dos, et leurs jambes plient au bon endroit.
+
+## 2.39.1 (31 décembre 2026)
+
+- Mains du héros et de l'héroïne : plus de pointes au poignet, et la main suit bien l'avant-bras.
+
+## 2.39.0 (31 décembre 2026)
+
+- Le désert : le vide avant le premier pupitre est moins large, et une chute ramène juste avant, plus au début du niveau.
+- La phrase du haut garde sa largeur sur un petit écran, même avec le bouclier (demande 206).
+- La mer : l'alerte sonne dès l'entrée dans le passage, et l'eau attend la fin de la voix (demande 207).
+- Les parchemins des inscriptions sont là dès le début, roulés. Rester au milieu suffit pour les ouvrir (demande 208).
+- « Béthesda » est prononcé en entier (demande 211).
+- Les étoiles sont centrées sur leurs plateformes, dans tous les niveaux (demande 212).
+- Aux pains, la personne au milieu de chaque groupe correspond à la voix entendue (demande 213).
+
+## 2.38.1 (31 décembre 2026)
+
+- En rejouant un niveau, le jeu propose aussi de montrer une étoile déjà gagnée une autre fois (demande 168).
+
+## 2.38.0 (31 décembre 2026)
+
+- Quand il manque une étoile à la fin d'un niveau, tu peux la voir contre 50 points : la caméra te la montre, puis tu choisis de la chercher ou de continuer (demande 168).
+- Nouveau réglage « Aide pour les étoiles » : jamais, à la fin du niveau, ou toujours.
+- La question de fin ne compte plus les étoiles que tu as déjà dans ton sac.
+
+## 2.37.0 (30 décembre 2026)
+
+- « Mes psaumes » montre les 150 psaumes du livre : ceux que tu as trouvés d'abord, puis ceux qui restent à trouver (demande 158, première étape).
+- Un psaume trouvé se lit en entier, quatre versets à la fois, à partir du verset rencontré.
+- Vingt-deux nouveaux psaumes sont cachés dans les niveaux. Une partie où tout était déjà trouvé garde le livre entier.
+- Accents des majuscules rétablis dans le texte des psaumes (À, É, Ô).
+
+## 2.36.1 (30 décembre 2026)
+
+- La musique se tait pendant l'explication des démons, puis elle reprend (demande 202).
+
+## 2.36.0 (30 décembre 2026)
+
+- Leçon à Jérusalem : ce que tu sais déjà faire n'est plus demandé ; le jeu te félicite et passe à la suite (demande 195).
+- La phrase des commandes à la manette n'est plus coupée après « Gâchette R1 : », et les autres phrases à deux-points non plus (demande 157).
+- Le tutoriel apprend la glissade, devant le premier serpent (demande 170, première partie).
+- Au désert, les derniers rebords qui s'effritent sont bien écartés : on voit qu'il faut sauter (demande 171, premier niveau).
+
 ## 2.35.1 (30 décembre 2026)
 
 - Les inscriptions se transforment jusqu'au bout dès qu'on arrive devant : plus besoin d'aller tout à droite (demande 191).

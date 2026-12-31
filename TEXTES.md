@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.35.1)
+# Tous les textes du jeu (version 2.40.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -66,7 +66,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `e1486` Lampe allumée ! Si tu tombes, tu repars d’ici.
 - `94997` Glisse le pouce à droite en sautant : plus tu glisses, plus il va loin.
 - `4d843` Saute par-dessus le trou.
-- `b1527` Un serpent ! Saute dessus, ou par-dessus.
+- `0b16e` Un serpent ! Baisse-toi en courant : tu glisses et tu le renverses. Ou saute dessus.
 - `9bfa3` Ta sphère est pleine. Près d’un danger, libère sa lumière.
 - `44fa9` Continue !
 - `9883d` Bravo ! Chaque mot juste remplit la sphère. Avance.
@@ -96,10 +96,10 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `0a6ea` Nos pieds s’arrêtent / Dans tes portes, Jérusalem ! Psaume 122.2
 - `44ca2` Les pèlerins chantaient ce psaume en arrivant ici. Vas-y, entre !
 - `e6915` Presque ! Par où entre-t-on dans une ville ?
-- `72512` On reste groupés ! Direction les fouilles.
-- `0bec7` Dans quelle langue était-ce écrit ?
 - `b556f` C’est de l’hébreu, la langue des Psaumes.
 - `ee07b` Regarde les lettres du mur : elles sont carrées et se lisent de droite à gauche.
+- `72512` On reste groupés ! Direction les fouilles.
+- `0bec7` Dans quelle langue était-ce écrit ?
 - `790be` La lampe s’est allumée toute seule !
 - `1b4d1` Le psaume 119 a 22 strophes, comme les 22 lettres de l’alphabet hébreu.
 - `d37d6` Appuie plus longtemps sur Saut pour sauter plus haut.
@@ -305,10 +305,14 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 
 ## Commun aux niveaux
 
+- `968c6` La voilà !
 - `85f84` Tu pars déjà ?
 - `a042e` Des étoiles restent derrière
 - `ea29c` Une étoile reste derrière
+- `bb8eb` Tu as vu où elle est. Tu peux encore aller la chercher.
+- `5372e` Tu as vu où elle est. Tu pourras la chercher en rejouant ce niveau.
 - `72bb5` On ne peut plus revenir en arrière d’ici : tu pourras
+- `0dedc` Me la montrer (−
 - `2b3f8` Reviens ici quand tu auras fini de chercher.
 - `3d2ff` Le niveau terminé
 - `9699f` La moitié des étoiles ramassées
@@ -505,6 +509,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `4ed3a` Si tu recommences l’histoire, tes étoiles, tes personnages et tes psaumes restent à toi. Pour repartir de zéro, choisis une autre partie.
 - `56f6b` Recommencer l’histoire
 - `b2a65` Tu sais l’essentiel. Le reste, tu vas le découvrir.
+- `3a611` Bravo, déjà fait !
 - `01124` Arrêter la lecture du
 - `aed97` Tout reprendre au début ? Appuie encore
 - `9710f` Gauche et droite : activé
@@ -782,9 +787,14 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `446e4` Tu as rencontré tous les psaumes du voyage. Le livre entier est à toi : 150 psaumes.
 - `142af` psaumes trouvés
 - `10c3d` psaume trouvé
+- `7029e` Aucun psaume trouvé pour le moment
+- `3c66f` . Le livre en compte 150.
 - `c9f3d` Récompense : 30 étoiles dans ton sac !
 - `afe3e` à écouter
-- `7aee1` Psaume à trouver :
+- `f014e` , à trouver
+- `c05f5` À trouver
+- `b573b` ← Page d’avant
+- `6848c` Page suivante →
 - `eada1` Le texte n’a pas pu se charger.
 
 ## Mes psaumes
@@ -1354,6 +1364,11 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `e84e3` tout près d’ici
 - `43b69` derrière toi
 - `71914` Tout près
+
+## Autres : aideEtoiles
+
+- `52fc6` Aide pour les étoiles
+- `9c57f` À la fin du niveau
 
 ## Autres : MUR
 

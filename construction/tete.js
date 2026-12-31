@@ -1,0 +1,5 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+module.exports=async(W,Hh,sc)=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const H={'access-control-allow-origin':'*'},c=await b.newContext({viewport:{width:W,height:Hh}}),p=await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:H}));await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:H,contentType:'text/javascript'}));await p.addInitScript(()=>{localStorage.sansintro=1;localStorage.sanschoix=1;localStorage.combat=1});
+await p.goto('file:///tmp/w/jeu/vite.html');await p.waitForSelector('#jouer:enabled');await p.waitForFunction('partie.m');await p.click('#jouer');await p.waitForTimeout(800);
+await p.evaluate(s=>{partie.scene.start(s)},sc);await p.waitForFunction(s=>partie.scene.key===s&&partie.h&&!partie.busy,sc);return{b,p}};
