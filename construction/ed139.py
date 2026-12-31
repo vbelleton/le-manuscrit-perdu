@@ -8,7 +8,7 @@ r(" // un parchemin : b.dep = 0 roulé",r""" dessine_grand(){if(this.textures.ex
   if(!q)return null;this.dessine_grand();q.prise_=1;const k=Math.max(.42,Math.min(.62,q.width/700)),x=q.x+(.5-q.originX)*q.width,y=q.y+(.5-q.originY)*q.height,I=(n,s)=>this.add.image(0,0,n).setScale(s),ro=I('granderoule',.5),rb=I('ruban',.62),sc=I('sceau0',.7);ro.scaleX=k;const co=this.add.container(x,y,[ro,rb,sc]).setDepth(q.depth+.2);
   q.setScale(1,.001);const o={d:0};return{x,y,z:.7,sc,rb,co,t:q,vers:(d,l,e)=>{o.w?.remove();o.w=this.tweens.add({targets:o,d,duration:l,ease:e,onUpdate:()=>o.p(),onComplete:()=>{o.d=d;o.p()}});o.p=()=>{if(!q.active)return;q.scaleY=Math.max(.001,o.d);const n=Math.min(1,Math.max(0,o.d)*2.6);ro.setScale(k,.5*(1-.6*n)).setAlpha(1-n)}}}}
  // un parchemin : b.dep = 0 roulé""")
-r("  // les sceaux se fendent en deux, les rubans tombent et tout se déroule ensemble\n","""  const mil=g.b.reduce((a,b)=>Math.abs(b.x-g.x)<Math.abs(a.x-g.x)?b:a);g.q=this.question(g);g.s=g.q||{x:mil.x,y:mil.y,z:.5,sc:mil.sc,rb:mil.rb,co:mil.co};g.bord=(Math.max(...g.b.map(b=>b.x))-Math.min(...g.b.map(b=>b.x)))/2+170;
+r("  // les sceaux se fendent en deux, les rubans tombent et tout se déroule ensemble\n","""  const mil=g.b.reduce((a,b)=>Math.abs(b.x-g.x)<Math.abs(a.x-g.x)?b:a);g.q=this.question(g);g.s=g.q||{x:mil.x,y:mil.y,z:.5,sc:mil.sc,rb:mil.rb,co:mil.co};g.bord=(Math.max(...g.b.map(b=>b.x))-Math.min(...g.b.map(b=>b.x)))/2+PARCHEMIN_SEUILS.BORD_MARGE_PX;
   for(const b of g.b)if(g.q||b!==mil){b.sc.setVisible(false);b.rb.setVisible(false)}
   // le sceau se fend en deux, le ruban tombe ; la question et les mots se déroulent ensemble
 """)
