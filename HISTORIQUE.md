@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.39.2 (31 décembre 2026)
+
+- À la mer, le panneau de l'inscription se lit en entier plus tôt (ticket 228, premier niveau).
+- Aux pains, l'enfant qui suit le héros se baisse quand il faut se baisser (ticket 220).
+
 ## 2.39.1 (31 décembre 2026)
 
 - Mains du héros et de l'héroïne : plus de pointes au poignet, et la main suit bien l'avant-bras.
