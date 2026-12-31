@@ -1,12 +1,12 @@
-# Œuvres libres — volet musiques
+# Œuvres libres — musiques, bruitages et images
 
-**Ticket #175, étape 1 (volet musiques) · relevé du 29 décembre 2026 · jeu 2.28.7**
+**Ticket #175, étape 1 — musiques (29 décembre 2026), bruitages et images (31 décembre 2026) · jeu 2.39.0**
 
 ## 1. Objet et périmètre
 
-Ce dossier recense, pour chacun des douze niveaux du Manuscrit perdu, trois morceaux de vrais musiciens qui pourraient remplacer la musique actuelle. Il est purement documentaire : **aucun fichier audio (.mp3, .ogg, .wav) n'est ajouté au dépôt**, et aucun code du jeu n'est modifié.
+Ce dossier recense, pour chacun des douze niveaux du Manuscrit perdu, trois morceaux de vrais musiciens qui pourraient remplacer la musique actuelle, ainsi que dix bruitages réels et dix images de manuscrits ou de lieux. Il est purement documentaire : **aucun fichier audio ou image n'est ajouté au dépôt**, et aucun code du jeu n'est modifié.
 
-Le ticket #175 demande aussi dix bruitages et dix images de manuscrits ou de lieux. Ce lot ne traite que le volet **musiques** ; bruitages et images sont laissés à un lot suivant.
+Le premier lot (29 décembre 2026) traitait les **musiques** (sections 3 à 9). Le présent complément (31 décembre 2026) ajoute les **bruitages** (section 10) et les **images** (section 11), conformément à l'étape 1 du ticket #175.
 
 ## 2. Règles appliquées
 
@@ -437,6 +437,7 @@ Le Temple d'or et de pierre blanche, les portes qui s'élèvent (Psaume 24), le 
 
 - **NC, ND, licences floues** : aucune œuvre de ce type n'a été retenue dans ce dossier.
 - **CC BY-SA** : aucun morceau proposé ci-dessus n'est en CC BY-SA. Les enregistrements classiques disponibles sur Wikimedia Commons sont fréquemment publiés sous CC BY-SA 3.0 ou 4.0 ; ils ont donc été écartés du tableau. Si un enregistrement précis en CC BY-SA semblait indispensable, il devrait être listé ici, hors sélection, et ne jamais être intégré sans l'accord explicite des auteurs du jeu.
+- **Image en CC BY-SA signalée (non retenue)** : pour le niveau 7 (Béthesda), la photo « Pool of Bethesda, 2019 (01).jpg » de Bahnfrend (Wikimedia Commons, 6016 × 4016, travail personnel, 24 avril 2019) est publiée sous CC BY-SA 4.0 : https://creativecommons.org/licenses/by-sa/4.0/. Page source : https://commons.wikimedia.org/wiki/File:Pool_of_Bethesda,_2019_(01).jpg. Elle montre les ruines de la piscine et pourrait illustrer le niveau, mais le partage à l'identique empêche de l'intégrer sans accord explicite des auteurs du jeu.
 
 ## 7. Points à contrôler avant toute intégration (étape 2)
 
@@ -448,11 +449,214 @@ Le Temple d'or et de pierre blanche, les portes qui s'élèvent (Psaume 24), le 
 
 ## 8. Ce qui n'a pas été testé ni fait
 
-- Aucun fichier audio ajouté au dépôt, aucun code modifié, aucun essai en jeu.
-- Aucune écoute des morceaux ; aucune vérification d'oreille de la boucle.
-- Le volet bruitages (10) et le volet images (10) du ticket #175 ne sont pas traités.
-- Les licences ont été lues à la source le 29 décembre 2026 ; elles peuvent évoluer, il faudra les revérifier au moment de l'intégration.
+- Aucun fichier audio ou image ajouté au dépôt, aucun code modifié, aucun essai en jeu.
+- Aucune écoute des morceaux ni des bruitages ; aucune vérification d'oreille des boucles, volumes ou fondus.
+- Aucune relecture visuelle des images dans une mise en page du jeu ; les licences, formats et dimensions ont été vérifiés, pas le rendu final.
+- Les licences des musiques ont été lues à la source le 29 décembre 2026, celles des bruitages et des images le 31 décembre 2026 ; elles peuvent évoluer, il faudra les revérifier au moment de l'intégration.
 
 ## 9. Exemples de crédits par niveau
 
 À titre d'exemple, si le niveau de la mer utilisait « The Great Sea » : `'The Great Sea' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au`. Si le niveau du Temple utilisait « Thaxted (Holst) » : `« Thaxted (Holst) » Gustav Holst (1921), arrangé par Kevin MacLeod (incompetech.com), sous licence Creative Commons : Attribution 4.0`. La page « Merci » reprendra ces lignes avec les liens.
+
+---
+
+## 10. Dix bruitages réels (ajout du 31 décembre 2026)
+
+### Méthode
+
+Dix prises de son réelles, aucune bibliothèque générée par IA. Chaque fiche a été vérifiée sur sa page Freesound le 31 décembre 2026 : auteur affiché, licence exacte, durée, format et poids. Neuf sont en **CC0 1.0**, une en **CC BY 3.0**. Je ne les ai pas écoutées : l'ambiance et l'usage s'appuient sur les descriptions des auteurs ; une écoute et un découpage restent à faire avant intégration. Les liens pointent vers la fiche source (le téléchargement se fait après connexion à Freesound) ; aucun fichier n'est ajouté au dépôt.
+
+### 10.1 Shofar — « medium [2018-08-01 140749]-2.aif »
+
+- **Auteur** : shogood_shofar (compte Freesound)
+- **Source** : https://freesound.org/people/shogood_shofar/sounds/435893/
+- **Licence** : CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+- **Durée / format** : 3,67 s · AIFF, 44,1 kHz, 24 bits, mono, 474 Ko
+- **Ambiance** : coup de corne de bélier isolé, sans accompagnement (description de l'auteur : « Solo recording of shofar (ram's horn) blasts »)
+- **Pourquoi / usage** : niveau 11 (Jéricho), au moment des cornes devant la muraille ; aussi niveau 12 (Temple), annonce ou victoire. C'est le seul bruitage retenu qui exige une attribution.
+
+### 10.2 Pas sur pierre — « Hiking Boot Footsteps on Stone »
+
+- **Auteur** : Fission9 (compte Freesound)
+- **Source** : https://freesound.org/people/Fission9/sounds/521590/
+- **Licence** : CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Durée / format** : 3,55 s · WAV, 48 kHz, 24 bits, mono, 499 Ko
+- **Ambiance** : six pas sur pierre avec des chaussures de randonnée, séparés d'environ 250 ms ; enregistré au Zoom H4n Pro le 6 juin 2020, monté dans Audacity
+- **Pourquoi / usage** : pas sur pierre à Jérusalem, au Temple ou dans la grotte ; découper les pas un par un. Les chaussures de randonnée peuvent être un anachronisme pour un héros en sandales : à vérifier à l'écoute.
+
+### 10.3 Parchemin déroulé — « Parchment - Unroll »
+
+- **Auteur** : Vrymaa (compte Freesound)
+- **Source** : https://freesound.org/people/Vrymaa/sounds/753282/
+- **Licence** : CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Durée / format** : 23,09 s · WAV, 48 kHz, 16 bits, mono, 2,1 Mo
+- **Ambiance** : vieux parchemin raidi que l'on déroule, sans bruit de fond ; l'auteur indique l'avoir fabriqué avec une feuille de bambou séchée et enregistré dans une collection de restauration de manuscrits
+- **Pourquoi / usage** : les parchemins du jeu, les questions et les rouleaux ; n'en garder qu'un geste court, car la prise dure 23 s.
+
+### 10.4 Eau vive — « Rushing Stream River Water »
+
+- **Auteur** : RyanKingArt (compte Freesound)
+- **Source** : https://freesound.org/people/RyanKingArt/sounds/726522/
+- **Licence** : CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Durée / format** : 1 min 0,77 s · M4a, 44,1 kHz, 149 kbit/s, stéréo, 1,1 Mo
+- **Ambiance** : ruisseau ou rivière qui coule, selon la description et l'écoute visuelle de la forme d'onde
+- **Pourquoi / usage** : eau vive pour Béthesda, les sources, les ruisseaux et la mer ; à boucler ou à couper.
+
+### 10.5 Dalle de pierre — « Stone Slab Door Grinding - Heavy Rock Scrape (Mono) »
+
+- **Auteur** : NahuelMartinez (compte Freesound)
+- **Source** : https://freesound.org/people/NahuelMartinez/sounds/844329/
+- **Licence** : CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Durée / format** : 16,85 s · WAV, 48 kHz, 24 bits, mono, 2,3 Mo
+- **Ambiance** : lourde dalle de pierre qui glisse en arrachant la roche, du type porte de donjon
+- **Pourquoi / usage** : ouverture d'une grotte ou d'une porte de pierre, bloc déplacé devant le tombeau ; convient aussi à la grotte et au Temple.
+
+### 10.6 Porte en bois — « Gate door drawbridge wooden creaky opens closes hinge.wav »
+
+- **Auteur** : WavJunction.com (compte Freesound)
+- **Source** : https://freesound.org/people/WavJunction.com/sounds/456763/
+- **Licence** : CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Durée / format** : 7,34 s · WAV, 48 kHz, 24 bits, stéréo, 2,0 Mo
+- **Ambiance** : vieille porte de ferme en bois à deux gros gonds, qui s'ouvre et se referme ; enregistrée à Cody, dans le Wyoming ; utilisable comme porte ou pont-levis
+- **Pourquoi / usage** : portes en bois des maisons, du palais ou de la ville ; ne garder qu'un seul mouvement.
+
+### 10.7 Marché et foule — « R08-42-Market Scene.wav »
+
+- **Auteur** : craigsmith (compte Freesound) ; archive de la bibliothèque d'effets de Hollywood, années 1930-1960, transférée par USC Cinema
+- **Source** : https://freesound.org/people/craigsmith/sounds/486191/
+- **Licence** : CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Durée / format** : 10,82 s · WAV, 48 kHz, 24 bits, mono, 4,2 Mo
+- **Ambiance** : groupe de femmes et d'hommes qui parlent, hommes qui crient ; l'auteur propose lui-même cette prise pour une scène de marché
+- **Pourquoi / usage** : foule de Jérusalem ou marché ; l'enregistrement d'époque a un fond de bruit et des voix probablement anglaises, à vérifier et à mixer très bas derrière les voix françaises. L'auteur d'origine n'est pas nommé dans l'archive.
+
+### 10.8 Poterie brisée — « Breaking pot short »
+
+- **Auteur** : anna_bliss (compte Freesound)
+- **Source** : https://freesound.org/people/anna_bliss/sounds/810043/
+- **Licence** : CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Durée / format** : 2,67 s · WAV, 48 kHz, 16 bits, mono, 250 Ko
+- **Ambiance** : un seul choc, une poterie qui se brise
+- **Pourquoi / usage** : jarres et poteries des maisons, niveau 8 (pains) ou niveau 9 (fosse) ; à utiliser avec parcimonie.
+
+### 10.9 Orage et pluie — « THUNDERSTORM & RAIN »
+
+- **Auteur** : SamuelGremaud (compte Freesound)
+- **Source** : https://freesound.org/people/SamuelGremaud/sounds/429189/
+- **Licence** : CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Durée / format** : 2 min 30,71 s · WAV, 48 kHz, 32 bits, stéréo, 55,2 Mo
+- **Ambiance** : gros orage avec pluie, enregistré à Monieux, dans le Vaucluse, au Zoom H4n Pro
+- **Pourquoi / usage** : mer démontée ou montagne ; c'est de loin le fichier le plus lourd et le plus long : il faudra extraire un coup de tonnerre, boucler la pluie et compresser.
+
+### 10.10 Feu de camp — « fire crackling loop.wav »
+
+- **Auteur** : soundofsong (compte Freesound)
+- **Source** : https://freesound.org/people/soundofsong/sounds/650574/
+- **Licence** : CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Durée / format** : 5,03 s · WAV, 44,1 kHz, 16 bits, stéréo, 867 Ko
+- **Ambiance** : feu de camp extérieur la nuit, bouclé par l'auteur dans REAPER, avec un léger égaliseur
+- **Pourquoi / usage** : halte nocturne, torche ou feu de camp ; boucle courte à tester pour vérifier l'absence de clic.
+
+### Crédit à afficher pour les bruitages
+
+- **CC0** : aucune attribution exigée ; par respect et pour la page « Merci », créditer « Auteur (Freesound), CC0 ».
+- **Shofar (CC BY 3.0)** : « medium [2018-08-01 140749]-2.aif » par shogood_shofar, Freesound, sous licence CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/ (modifié : extrait, si le jeu le coupe).
+
+## 11. Dix images de manuscrits ou de lieux (ajout du 31 décembre 2026)
+
+### Méthode
+
+Quatre manuscrits du Metropolitan Museum of Art (Open Access, CC0 1.0), deux photos Wikimedia Commons en CC0, trois en domaine public et une en CC BY 4.0. Toutes les licences et les métadonnées ont été relevées le 31 décembre 2026 sur la page officielle du Met ou la page du fichier Commons. Aucune image générée par IA, aucune image en CC BY-SA dans la sélection ; la photo de Béthesda en CC BY-SA 4.0 est signalée au point 6. Les images ne sont pas dans le dépôt.
+
+### 11.1 Bible — Metropolitan Museum of Art, 31.134.9
+
+- **Titre / origine** : « Bible », France, vers 1235 ; tempera, encre et feuille de métal sur parchemin ; reliure de cuir ; 16,5 × 24,1 cm ouverte
+- **Auteur** : atelier français anonyme ; don « Bequest of Gwynne M. Andrews, 1930 »
+- **Source** : https://www.metmuseum.org/art/collection/search/467422 · image directe : https://images.metmuseum.org/CRDImages/md/original/sf31-134-9s8.JPG
+- **Licence** : Open Access, CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Pourquoi / usage** : petit manuscrit portable richement enluminé ; pour le lexique et la récompense du niveau 12 (Temple) ou du niveau 2 (Jérusalem).
+
+### 11.2 Bible hébraïque — Metropolitan Museum of Art, 2018.59
+
+- **Titre / origine** : « Hebrew Bible », Espagne, 1300-1350 (avant 1366) ; encre, tempera et or sur parchemin ; reliure de cuir ; 476 folios, 23,7 × 20,1 cm
+- **Auteur** : atelier espagnol anonyme ; The Cloisters Collection, 2018
+- **Source** : https://www.metmuseum.org/art/collection/search/773026 · image directe : https://images.metmuseum.org/CRDImages/cl/original/DP-15507-001.jpg
+- **Licence** : Open Access, CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Pourquoi / usage** : texte hébreu enluminé ; pour le niveau 1 (le rêve et les lettres hébraïques) et le lexique.
+
+### 11.3 Feuille de Bible — Metropolitan Museum of Art, 1994.539
+
+- **Titre / origine** : « Manuscript Leaf from a Bible », France du Nord, vers 1280-1300 ; tempera et or sur parchemin ; 43,3 × 27 cm
+- **Auteur** : atelier français anonyme ; don de Mr. et Mrs. William D. Wixom, 1994
+- **Source** : https://www.metmuseum.org/art/collection/search/466281 · image directe : https://images.metmuseum.org/CRDImages/md/original/sf1994-539s1.jpg
+- **Licence** : Open Access, CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Pourquoi / usage** : grande feuille enluminée lisible en vignette ; pour la récompense de fin de niveau ou le lexique.
+
+### 11.4 Épître aux Éphésiens — Metropolitan Museum of Art, 1998.538.2
+
+- **Titre / origine** : « Manuscript Leaf with the Opening of the Epistle of Saint Paul to the Ephesians, from a Bible », France, vers 1300 ; tempera et or sur parchemin ; 40,3 × 26,7 cm
+- **Auteur** : atelier français anonyme ; don de Mr. et Mrs. William D. Wixom, 1998
+- **Source** : https://www.metmuseum.org/art/collection/search/470122 · image directe : https://images.metmuseum.org/CRDImages/md/original/sf1998-538-2s1.jpg
+- **Licence** : Open Access, CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Pourquoi / usage** : ouverture de l'épître avec une grande lettrine ; pour la récompense de Jérusalem ou du Temple et pour le lexique.
+
+### 11.5 Qumrân — Bukvoed, CC BY 4.0
+
+- **Titre / origine** : « Qumran-2-37.jpg », parc national de Qumrân, Israël, 1er octobre 2010 ; 2355 × 1577 px, 525 Ko
+- **Auteur** : Bukvoed (Wikimedia Commons, travail personnel)
+- **Source** : https://commons.wikimedia.org/wiki/File:Kumran-2-37.jpg · image directe : https://upload.wikimedia.org/wikipedia/commons/d/dc/Kumran-2-37.jpg
+- **Licence** : CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+- **Pourquoi / usage** : falaises et grottes du désert de Qumrân ; pour situer le niveau 3 (désert) et le niveau 4 (grotte des manuscrits). Attribution obligatoire : « Bukvoed, CC BY 4.0 ».
+
+### 11.6 Mont Sinaï — Mabdalla, domaine public
+
+- **Titre / origine** : « MtSinaiJune2006.JPG », lever de soleil sur le mont Sinaï, Égypte, juin 2006 ; 2048 × 1536 px, 770 Ko
+- **Auteur** : Mabdalla (Wikimedia Commons, travail personnel)
+- **Source** : https://commons.wikimedia.org/wiki/File:MtSinaiJune2006.JPG · image directe : https://upload.wikimedia.org/wikipedia/commons/8/8a/MtSinaiJune2006.JPG
+- **Licence** : domaine public (œuvre déposée par son auteur sur Wikimedia Commons) — https://creativecommons.org/publicdomain/mark/1.0/
+- **Pourquoi / usage** : montée vers Dieu et lumière du sommet ; pour le niveau 6 (montagne).
+
+### 11.7 Vallée d'Éla — Wilson44691, CC0
+
+- **Titre / origine** : « Valley of Elah from Tel Azeka.jpg », vallée d'Éla vue du sommet de Tel Azéqa, 13 avril 2014 ; 3872 × 2208 px, 6,6 Mo
+- **Auteur** : Wilson44691 (Wikimedia Commons, travail personnel)
+- **Source** : https://commons.wikimedia.org/wiki/File:Valley_of_Elah_from_Tel_Azeka.jpg · image directe : https://upload.wikimedia.org/wikipedia/commons/9/9e/Valley_of_Elah_from_Tel_Azeka.jpg
+- **Licence** : CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Pourquoi / usage** : paysage du combat de David et Goliath ; pour le niveau 10 (vallée).
+
+### 11.8 Tell es-Sultan (Jéricho) — Fullo88, domaine public
+
+- **Titre / origine** : « Tell es-sultan.jpg », vue aérienne du site archéologique de Jéricho, 5 mars 2008 ; 2995 × 1891 px, 1,8 Mo
+- **Auteur** : Fullo88 (Wikipédia italien, travail personnel, transféré sur Wikimedia Commons)
+- **Source** : https://commons.wikimedia.org/wiki/File:Tell_es-sultan.jpg · image directe : https://upload.wikimedia.org/wikipedia/commons/f/f4/Tell_es-sultan.jpg
+- **Licence** : domaine public (œuvre déposée par son auteur) — https://creativecommons.org/publicdomain/mark/1.0/
+- **Pourquoi / usage** : la colline de Jéricho et ses remparts ; pour le niveau 11 (Jéricho).
+
+### 11.9 Mur occidental — Berthold Werner, domaine public
+
+- **Titre / origine** : « Jerusalem Western Wall BW 1.JPG », mur occidental, Jérusalem, 11 novembre 2008 ; 3752 × 2476 px, 4,3 Mo
+- **Auteur** : Berthold Werner (Wikimedia Commons, travail personnel)
+- **Source** : https://commons.wikimedia.org/wiki/File:Jerusalem_Western_Wall_BW_1.JPG · image directe : https://upload.wikimedia.org/wikipedia/commons/c/cd/Jerusalem_Western_Wall_BW_1.JPG
+- **Licence** : domaine public (œuvre déposée par son auteur) — https://creativecommons.org/publicdomain/mark/1.0/
+- **Pourquoi / usage** : le mur de Jérusalem ; pour le niveau 2 (Jérusalem) et le niveau 12 (Temple).
+
+### 11.10 Mont du Temple — Rudko, CC0
+
+- **Titre / origine** : « Jerusalem 08.08.2011 14-04-17.JPG », esplanade du Temple, Jérusalem, 8 août 2011 ; 4288 × 2848 px, 6,1 Mo
+- **Auteur** : Rudko (Wikimedia Commons, travail personnel)
+- **Source** : https://commons.wikimedia.org/wiki/File:Jerusalem_08.08.2011_14-04-17.JPG · image directe : https://upload.wikimedia.org/wikipedia/commons/d/d3/Jerusalem_08.08.2011_14-04-17.JPG
+- **Licence** : CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+- **Pourquoi / usage** : l'esplanade du Temple et ses bassins de purification ; pour le niveau 12 (Temple).
+
+### Crédit à afficher pour les images
+
+- **Met Open Access** : « Nom du manuscrit, Metropolitan Museum of Art, domaine public (CC0) — lien ».
+- **Photos domaine public / CC0** : « Auteur, titre, Wikimedia Commons, domaine public (ou CC0) — lien ».
+- **Qumrân (CC BY 4.0)** : « Qumran-2-37.jpg, Bukvoed, Wikimedia Commons, CC BY 4.0 — lien » (obligatoire, modification signalée si recadrage).
+
+## 12. Points à contrôler avant toute intégration (étape 2) — bruitages et images
+
+- **Écoute** : aucun bruitage n'a été écouté ; vérifier le fond, les voix anglaises du marché, l'anachronisme des chaussures de randonnée et la boucle du feu.
+- **Poids** : l'orage pèse 55,2 Mo et dure 2 min 30 ; le parchemin 23 s et 2,1 Mo ; un découpage et un réencodage seront nécessaires.
+- **Recadrage et lisibilité** : les photos de lieux font 2048 à 4288 px de large ; les manuscrits du Met sont des fichiers d'exposition lourds, à produire en vignettes légères. Aucun rendu dans le jeu n'a été contrôlé.
+- **Attributions** : le shofar (CC BY 3.0) et Qumrân (CC BY 4.0) exigent un crédit visible et un lien ; toutes les autres images et sons peuvent être crédités par courtoisie.
+- **Licences à revérifier** : le 31 décembre 2026, sur les pages sources, juste avant l'étape 2.
