@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 2.41.1 (31 décembre 2026)
+
+- Versets et énigmes : le cadre glisse pour les garder entiers dans l'écran, aussi sur ordinateur (ticket 251).
+- Les annonces « Esprit Saint » et « Psaume » ne cachent plus les compteurs. Sur ordinateur, « Parler » et « Libérer » s'affichent sous le héros (ticket 255).
+- Une phrase ne s'étire plus en grand rectangle beige quand l'une de ces touches s'affiche (ticket 267).
+
 ## 2.41.0 (31 décembre 2026)
 
 - Cinématiques : un bouton « Enchaîner » enlève les attentes entre les répliques parlées. Les questions attendent toujours une réponse (ticket 166).

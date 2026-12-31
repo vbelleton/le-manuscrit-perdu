@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.41.0)
+# Tous les textes du jeu (version 2.41.1)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
