@@ -1,9 +1,13 @@
 # Historique des versions
 
-## 2.39.2 (31 décembre 2026)
+## 2.40.1 (31 décembre 2026)
 
 - À la mer, le panneau de l'inscription se lit en entier plus tôt (ticket 228, premier niveau).
 - Aux pains, l'enfant qui suit le héros se baisse quand il faut se baisser (ticket 220).
+
+## 2.40.0 (31 décembre 2026)
+
+- Huit personnages refaits en 3D (modèles TRELLIS, licence MIT) : l'ange, la fillette, le professeur, Moïse, Salomon, Anne, Asaph et Goliath. Ils sont nets de profil et de dos, et leurs jambes plient au bon endroit.
 
 ## 2.39.1 (31 décembre 2026)
 

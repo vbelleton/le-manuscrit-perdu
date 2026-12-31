@@ -1,4 +1,2 @@
-# ticket 228, premier niveau : à la mer, le panneau est déjà entier dans l'écran
-# alors que la traduction ne finit qu'après avoir encore avancé. On la termine plus tôt.
-r("if(!E.lu){const f=Phaser.Math.Clamp((h.x-(E.x-250))/300,0,1);",
-  "if(!E.lu){const mer_=this.scene.key==='mer',f=Phaser.Math.Clamp((h.x-(E.x-(mer_?300:250)))/(mer_?170:300),0,1);")
+# écart des bras propre à un modèle (champ `large`, en radians) : personnage à l'habit large
+r("?.15:.07):0,ey0={}","?.15:.07):PEINTS3[k].large||0,ey0={}")

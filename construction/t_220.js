@@ -16,8 +16,7 @@ const serveur=http.createServer((q,r)=>{const u=decodeURI((q.url||'/').split('?'
  await p.waitForTimeout(400);
  await p.evaluate(()=>{setTimeout(()=>partie.scene.start('pains'),0)});
  await p.waitForFunction("partie.scene.key==='pains'&&partie.h&&!partie.busy");
- await p.evaluate(()=>{partie.pris=7;partie.enfant.x=partie.h.x-70;partie.bas=1;partie.suit_(16)});
- const e=await p.evaluate(()=>({tex:partie.enfant.texture.key, sy:+partie.enfant.scaleY.toFixed(2), bas:partie.bas}));
+ const e=await p.evaluate(()=>{partie.pris=7;partie.enfant.x=partie.h.x-70;partie.bas=1;partie.suit_(16);return {tex:partie.enfant.texture.key, sy:+partie.enfant.scaleY.toFixed(2), bas:partie.bas}});
  console.log('pains enfant', JSON.stringify(e));
  const ok=e.bas===1&&(e.tex==='gaminbas'||e.sy<0.28);
  console.log(ok?'OK':'ECHEC');
