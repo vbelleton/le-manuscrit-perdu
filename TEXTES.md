@@ -1,4 +1,4 @@
-# Tous les textes du jeu (version 2.40.0)
+# Tous les textes du jeu (version 2.41.0)
 
 Liste faite automatiquement à partir du jeu. Chaque texte a un code : cite-le pour proposer une correction. « […] » marque un passage calculé par le jeu, et « / » un retour à la ligne. Les versets viennent de la Bible Louis Segond 1910 : ils ne se modifient pas.
 
@@ -293,9 +293,9 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `dfd0b` et avec des danses ! / Louez-le avec les instruments à cordes et le
 - `6384b` Tout est en or et en pierre blanche… Où suis-je ?
 - `454aa` Je connais les paroles, moi aussi. Je vais juste en changer un mot.
+- `b0150` sur 3. Frappe le vrai mot !
 - `bcec3` sur 3. Écoute : un mot a changé…
 - `47b3e` Un mot a changé. Frappe le vrai mot.
-- `b0150` sur 3. Frappe le vrai mot !
 - `57611` Même toi, tu ne sais plus.
 - `49e87` Tu as répondu par la Parole !
 - `feb47` « Ne faites pas de la maison de mon Père une maison de trafic. » (Jean 2.16)
@@ -514,6 +514,223 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 - `aed97` Tout reprendre au début ? Appuie encore
 - `9710f` Gauche et droite : activé
 - `16369` Scènes vues
+- `c5711` 0|autant l orient est éloigné de l occident autant il éloigne de nous nos transgressions
+- `7d459` Autant l'orientation est éloignée de l'Occident, autant il éloigne de nos transressions.
+- `c8193` Autant le rien t'éloigné de l'Occident, autant qu'éloigne de nos transgressions.
+- `c163f` Autant l'Orient est éloigné de l'Occident, autant il est loin de nous nos transgressions.
+- `25f59` 0|cette lampe est allumée si tu tombes tu repars d ici
+- `41df5` Cette lamp est allumée si tu tombes tu repards d'ici.
+- `d7f30` Cette lamp est allumée, si tu tompes tu repards d'ici.
+- `bfd80` Cette lampe est allumée. Si tu tombes, tu repas d'ici.
+- `0420a` 0|et toi qui nous écoutes qu est ce qui est le plus dur pour toi
+- `62c17` Est-ce que toi qui nous écoute, qu'est-ce qui est le plus dur pour toi ?
+- `8c8ad` 0|l éternel est miséricordieux et compatissant lent à la colère et riche en bonté
+- `3ec86` L'éternel et miséricordieux est compatissant, lent à la colère et riche enbondeté.
+- `6baea` 2|dernière un psaume c est
+- `ceb21` Dernière, en pssôme c'est.
+- `591b0` Dernière, un psom c.
+- `806bb` dernière, en pssoum c'est
+- `b68b2` 6 heures, mais c'est encore la nuit.
+- `6c418` Six heures, mais c'est encore la nuit.
+- `497d6` Six heures ! Mais c'est encore la nuit !
+- `cdc86` Ma bandre rôle a perdu un mot. Il est dans un de ses par chemins. Cognule par dessous.
+- `555dd` 4|on chante en marchant c est une très vieille habitude
+- `6c68d` On chante en marchant. C'est une très vieille habitude.
+- `45c9f` Qu'est-ce que l'homme pour que tu te souviendres de lui ?
+- `e85d7` ange2|c est ça aimer ne pas attendre que l autre revienne partir le chercher
+- `78a5c` C'est ça, et mère, ne pas attendre que l'autre revienne partir le chercher.
+- `26082` C'est ça, aimé. Ne pas attendre que l'autre revienne, partir le chercher.
+- `488b9` C'est ça, aimé. Ne pas attendre que l'autre revienne. Partir le chercher.
+- `cb305` N'aie pas peur, approche, nous parlions de ceux que l'on va chercher.
+- `64197` ange2|un jour l un d eux s est perdu il a tout laissé pour aller le chercher
+- `caceb` Un jour, l'un deux s'est perdu. Il a tous laissé pour aller le chercher.
+- `26d22` Un jour, l'un de ses perdus, il a tous laissé pour aller le chercher.
+- `c2c28` Un jour, l'un de ses perdues, il a tous laissé pour aller le chercher.
+- `c6c0a` après la mort de moïse c est josué qui a conduit le peuple dans son pays jéricho était la première grande ville sur la route
+- `32ba9` Après la mort de Moïse, c'est Josué qui a conduit le peuple dans son pays. Jérichot était la première grande ville sur la route.
+- `07b45` Après la mort de Moïse, ces jossuets qui a conduit le peuple dans son pays, Jérichot était la première grande ville sur la route.
+- `d7baf` Après la mort de Moïse, c'est Jeux-Ué qui a conduit le peuple dans son pays. Jericho était la première grande ville sur la route.
+- `ab411` au bord du lac de galilée à tabgha une mosaïque vieille de mille cinq cents ans montre deux poissons autour d un panier de pains on n y compte que quatre pains à toi d imaginer où est le cinquième
+- `508e2` Au bord du lac de Galilée, à Tabgat, une mosaïque vieille de 1500 ans montre deux poissons autour d'un panier de pain. On y compte que quatre pains à toi d'imaginer où est le 5e.
+- `da11f` c est lui qui pardonne toutes tes iniquités qui guérit toutes tes maladies
+- `45e6a` C'est lui qui perdone toutes tes iniquités, qui guérit toutes tes maladies.
+- `efbb3` c est une parole vraie mais elle ne répond pas à ce mensonge
+- `269c1` C'est une parole vraie, mais elle ne répond pas à ce mensonge.
+- `9432e` car auprès de toi est la source de la vie par ta lumière nous voyons la lumière
+- `8881b` Car, reprêt de toi et la source de la vie, part à lumière nous voyons la lumière.
+- `a11cf` Car après de toi est la source de la vie, part à lumière nous voyons la lumière.
+- `c9256` Car après de toi est la source de la vie. Part à lumière nous voyons la lumière.
+- `645b7` Car, auprès de toi, est la source de la vie. Part à lumière nous voyons la lumière.
+- `e6e30` Ce sont des esprits mauvais. Ils veulent de faire peur et de faire croire que Dieu est loin.
+- `ac67c` Ce sont des esprits mauvais, ils veulent de faire peur et de faire croire que Dieu est loin.
+- `bf7a4` Ce sont des esprits mauvais, ils veulent te faire peur et te faire croire que Dieu est loin.
+- `783b6` dans la bible la mer en furie est souvent une image du danger et du désordre plusieurs psaumes chantent celui qui la fait taire 65 89 93 et 107
+- `0ebce` dans la Bible, la mère en furie est souvent une image du danger et du désordre. Plusieurs somme chante celui qu'il a fait air, 175, 459, 451, 53 et 17.
+- `c7a96` Dans la Bible, la mère en furie est souvent une image du danger et du désordre. Plusieurs psalms chantent celui qu'il a fait terre, 65, 89, 93 et 17.
+- `95ef8` dans le désert jésus a répondu trois fois à l ennemi il est écrit relis les paroles de ce lieu avant d avancer
+- `e9b7f` Dans le désert, Jésus a répondu trois fois à l'ennemi. Il était écrit. Relis les paroles de ce lieu avant d'avancer.
+- `5230e` eleve|dernière question un psaume qu est ce que c est
+- `02f4c` dernière question, un psem, qu'est ce que c'est ?
+- `3aa4f` eleve|dernière un psaume c est
+- `0ec6f` dernière, "un pssoum" c c
+- `14f6e` On devait rester ensemble, c'est à faute.
+- `91cf1` On devait rester ensemble, c'est à faute !
+- `3a069` eleve|que c est pardonné c est loin très loin viens on cherche ensemble
+- `d5fbb` Que s'est pardonné ? C'est loin très loin. Viens on cherche ensemble.
+- `464cd` que c'est pardonné, c'est loin très loin, viens en cherchant ensemble.
+- `7dc72` que c'est pardonné. C'est loin, très loin. Viens, on cherche ensemble.
+- `6e648` que c'est pardonné, c'est loin, très loin, vient en cherchant ensemble.
+- `8c453` enfant|mon panier s est renversé cinq pains et deux poissons ils ont roulé partout
+- `c6da2` Mon panier s'est renversé, cinq pain et deux poissons, ils ont roulé partout.
+- `2a55f` Tenez, c'est tout ce que j'ai.
+- `3bbf0` Aci est toi avec nous, on attend, on a confiance !
+- `98a0c` Attends, qui est tu ?
+- `8bc07` Attends, qui es-tu?
+- `ab08e` C'est encore plus beau que sur les photos.
+- `83b8d` heroine|c est joli mais je ne comprends jamais vraiment ce que ça veut dire
+- `3bc56` C'est joli mais je ne comprends jamais vraiment ce que ça veut dire.
+- `46ddb` heroine|cinq pains et j en ai déjà donné douze le panier est encore plein
+- `f8f94` 5 pin et j'en ai déjà donné 12. Le panier est encore plein.
+- `5cfdf` heroine|euh où est passée jérusalem
+- `6dfe2` Euh... où est passé Jérusalem ?
+- `e843b` heroine|il est écrit
+- `9ea7e` Il est écrit
+- `d49e4` heroine|j ai rêvé de quelqu un qu est ce qu il m a dit déjà
+- `aab9d` J'ai rêvé de quelqu'un qu'est-ce qu'il m'a dit
+- `75cd7` J'ai rêvé de quelqu'un. Qu'est-ce qu'il m'a dit
+- `bef50` heroine|l éternel est ma force
+- `4761b` L'éternel est ma force.
+- `66c79` heroine|tout est en or et en pierre blanche où suis je
+- `524d3` Tout est en or et en pierre blanche ou suive.
+- `46d9b` heroine|toute cette foule si loin de tout et rien à manger
+- `66869` Toutes cette foule, si loin de tout, est rien à manger.
+- `9749c` Un simple berger et il est devenu roi.
+- `9622b` Attends qui est tu ?
+- `860b3` Attends, qui es-tu ?
+- `8c0a9` heros|c est joli mais je ne comprends jamais vraiment ce que ça veut dire
+- `76aff` C'est joli, mais je ne comprends jamais vraiment ce que ça veut dire.
+- `9f3d7` C'est homme attendé depuis 38 ans.
+- `3db88` Cet homme attendait depuis 38 ans.
+- `18d9a` heros|cinq pains et j en ai déjà donné douze le panier est encore plein
+- `4fd8a` 5 pas et j'en ai déjà donné 12 le panier est encore plein
+- `87dcc` heros|euh où est passée jérusalem
+- `b4268` Où est passé Jérusalem ?
+- `3a3d3` Euh... où est passé, Jérusalem ?
+- `775e4` heros|il est écrit
+- `fb9cf` heros|j ai rêvé de quelqu un qu est ce qu il m a dit déjà
+- `0071a` J'ai rêvé de quelqu'un. Qu'est-ce qui m'a dit déjà ?
+- `98533` J'ai rêvé de quelqu'un, qu'est-ce qui m'a dit déjà
+- `b9b2d` J'ai rêvé de quelqu'un. Qu'est-ce qu'il m'a dit déjà
+- `9f56c` heros|l éternel est ma force
+- `813a0` heros|tout est en or et en pierre blanche où suis je
+- `ae984` heros|toute cette foule si loin de tout et rien à manger
+- `7c830` Toutes cette foule si loin de tout est rien à manger.
+- `0ac33` il est le dieu vivant et il subsiste éternellement
+- `73793` Il a lieu vivant et il subsiste éternellement.
+- `05d6f` Il est le Dieu vivant, et il subsiste éternalement.
+- `6b23c` Il est le Dieu vivant et il subsiste éternellement.
+- `13a42` il te couvrira de ses plumes et tu trouveras un refuge sous ses ailes sa fidélité est un bouclier et une cuirasse
+- `27b9a` Il te couvrira de ses plumes et tu trouveras un refuge sous ses ailes. Sa fidélité est un bouclier et une curace.
+- `dc237` Il te couvrira de ses plumes et tu trouveras un refuge sous ses ailes. Sa fidélité est un bouclier et une cuirasse.
+- `af5b0` jéricho est l une des plus anciennes villes du monde on y a retrouvé une tour de pierre vieille d environ dix mille ans
+- `39582` Jérichot est l'une des plus anciennes villes du monde. On y a retrouvé une tour de pierres vieilles d'environ 10.000 ans.
+- `8b1b9` Jérichot est l'une des plus anciennes villes du monde. On y a retrouvé une tour de pierres vieilles d'environ 10 000 ans.
+- `ed76f` Jérico est l'une des plus anciennes villes du monde. On y a retrouvé une tour de pierres vieilles d'environ 10.000 ans.
+- `8a8f0` jesus|il fallait que s accomplît tout ce qui est écrit de moi dans la loi de moïse dans les prophètes et dans les psaumes
+- `8e7f4` Il fallait que ça complète tout ce qui était écrit de moi dans la loi de Moïse, dans les prophètes et dans les psoms.
+- `7c27d` Il fallait que ça complète tout ce qui est écrit de moi dans la loi de Moïse, dans les prophètes et dans les psoms.
+- `7dfab` Il fallait que ça complète tout ce qui était écrit de moi dans la loi de Moïse, dans les prophètes et dans les pseômes.
+- `50962` Il fallait que ça complique tout ce qui était écrit de moi dans la loi de Moïse, dans les prophètes et dans les pseômes.
+- `5d6b3` jesus|le fils de l homme est venu chercher et sauver ce qui était perdu
+- `73f42` Le fils de l'homme est venu chercher et sauver ce qui était perdu.
+- `bfca9` jesus|quand tu pries entre dans ta chambre ferme ta porte et prie ton père qui est là dans le lieu secret
+- `a3403` Quand tu prises entre dans ta chambre, ferme ta porte et prit ton père qui est là dans le lieu secret.
+- `d3097` Quand tu prises entre dans ta chambre ferme ta porte et prie ton père qui est là dans le lieu secret.
+- `15f37` jesus|quand vous priez dites père que ton nom soit sanctifié que ton règne vienne
+- `63bcc` Quand vous priez, dites, père, que ton nom soit sanctifié, que ton règne vienne.
+- `30195` Quand vous prier, dites « Père » que ton nom soit sanctifié, que ton règne est vienne.
+- `298e2` Quand vous prier, dites "Père que ton nom soit sanctifié, que ton règne vienne".
+- `00847` Rassurez-vous, c'est moi, ne y es pas peur.
+- `15cbe` Rassurez-vous c'est moi, n'ayez pas peur.
+- `08c5f` jesus|toutes les fois que vous avez fait ces choses à l un de ces plus petits de mes frères c est à moi que vous les avez faites
+- `bb197` Toutes les fois que vous avez fait, c'est chose, à l'un de ses plus petits de mes frères, c'est à moi que vous les avez faites.
+- `36973` Toutes les fois que vous avez fait ces choses à l'âme de ses plus petites de mes frères, c'est à moi que vous les avez faites.
+- `c2ac9` Toutes les fois que vous avez fait ces choses à l'un de ses plus petits de mes frères, c'est à moi que vous les avez faites.
+- `4ac40` l éternel est ma lumière et mon salut de qui aurais je crainte l éternel est le soutien de ma vie de qui aurais je peur
+- `21c6e` L'éternel est ma lumière et mon salut de qui aurait-je crainte ? L'éternel est le soutien de ma vie de qui aurait-je peur.
+- `c05f0` L'éternel est malumière et mon salut de qui au réage crainte. L'éternel est le soutien de ma vie de qui au réage peur.
+- `74706` L'éternel est malumière et mensalue, de qui aurait-je crainte ? L'éternel est le soutien de ma vie, de qui aurait-je peur ?
+- `02b0a` l éternel est miséricordieux et compatissant lent à la colère et riche en bonté
+- `8dc8f` L'éternel est miséricordieux et compâtissant, lent à la colère et riche enbondeté.
+- `426f6` L'éternel est miséricordieux et compatissant, loin la colère, et riche enbondeté.
+- `39f6c` l éternel est mon berger je ne manquerai de rien
+- `4ad02` L'éternet les monbergères je ne manquerai de rien.
+- `dff6a` L'éternel est mon berger, je ne m'en crée de rien.
+- `22ab4` L'éternel est mon berger. Je ne m'en crée de rien.
+- `5ca42` L'Eternel est mon berger. Je ne manquerai de rien.
+- `76ddb` la bible est une bibliothèque beaucoup d auteurs l ont écrite pendant environ mille ans on la recopiait à la main sur des rouleaux
+- `4d1dc` La Bible est une bibliothèque. Beaucoup d'auteurs l'ont écrite pendant environ 1000 ans. On la recopye à la main sur des rouleaux.
+- `545f6` la lumière est semée pour le juste et la joie pour ceux dont le cœur est droit
+- `cffc2` La lumière est semée pour le juste et la joie pour ceux dont le cœur est droit.
+- `1627f` La lumière est semée pour le juste et la joie pour ceux dans le cœur et droit.
+- `ed049` la mer le vit et s enfuit le jourdain retourna en arrière
+- `4c23d` La mer le vie est s'en fuit, le jour d'un retournant en arrière.
+- `47f8a` La mère le vit est s'en fuit, le jour d'un retourna en arrière.
+- `42a8b` La mère le vit et s'en fuit le jour d'un retourner en arrière.
+- `e317a` la pierre qu ont rejetée ceux qui bâtissaient est devenue la principale de l angle
+- `2bfd6` La pierre qu'on rejetait, ceux qui bâtissaient, est devenu la principale de l'angle.
+- `0219c` La pierre qu'on rejette et ceux qui baptissaient est devenu la principale de l'angle.
+- `5fff6` La pierre qu'on rejette et ceux qui bâtissaient est devenue la principale de l'angle.
+- `6a4a1` le panier est à toi donne du pain à chaque groupe
+- `10d3c` Le panier est à toi, donne du pain à chaque groupe.
+- `98bf6` malade|je n ai personne pour me porter dans la piscine quand l eau est agitée
+- `e3550` Je n'ai personne pour me porter dans la piscine quand l'eau est agité.
+- `9b2fd` menteur|l éternel est mon marchand je ne manquerai de rien
+- `d9397` Les ternels et mon marchand je ne manquerait de rien.
+- `6154b` mere|réveille toi c est l heure le car part bientôt
+- `2a62b` Réveille-toi, c'est l'heure, le quart par bientôt !
+- `7b8bc` mon âme est parmi des lions
+- `ce08a` Mon âme est parmi des liens.
+- `98095` noemi|alors marchons bethléhem est juste derrière la colline
+- `1842b` Alors marchon, Bethlehem est juste derrière la colline.
+- `28116` Alors marchons. Béthème est juste derrière la colline.
+- `fcbf0` Alors marchons. Béthlèm est juste derrière la colline.
+- `b3745` Alors marchons. Bethléem est juste derrière la colline.
+- `9729a` oh qu il est agréable qu il est doux pour des frères de demeurer ensemble
+- `40f3c` Oh ! qu'il est agréable ! qu'il est doux pour des frères de demeurer ensemble !
+- `e7cda` Oh ! qu'il est agréable, qu'il est doux doux pour des frères de demeurer ensemble !
+- `4602c` Oh, qu'il est agréable, qu'il est doux pour des frères de demeurer ensemble.
+- `97ccf` on en a gardé cent cinquante c est le livre des psaumes pendant des siècles on les recopie à la main sur des rouleaux
+- `480f6` On en a gardé 150 c'est le livre des psomes pendant des siècles. On les recopie à la main sur des rouleaux.
+- `7ab55` On en a gardé 150 c'est le livre des pssômes. Pendant des siècles, on les recopie à la main sur des rouleaux.
+- `2a882` on se bat avec la parole de dieu et la prière c est cette parole qui remplit ta sphère de lumière
+- `185cc` On se bat avec la parole de Dieu et la prière. C'est cette parole qui remplit ta sphère de lumière.
+- `da92c` On se bat avec la parole de Dieu et la prière. C'est cette parole qui remplit à se faire de lumière.
+- `9e59a` oui tu fais briller ma lumière l éternel mon dieu éclaire mes ténèbres
+- `157c3` Oui, tu fais briller ma lumière. L'éternel, mon Dieu, est clair, met t'inèbre.
+- `2e7e8` Oui, tu fais briller ma lumière, l'éternel mon Dieu est clair méténebre.
+- `b0ba3` Oui, tu fais briller ma lumière, l'éternel, mon Dieu, et clair mes ténèbres.
+- `80bb9` ruth|dis moi qui reste à tes côtés quand la route est longue
+- `873e0` Dis-moi qui reste à tes côtés quand la route est longue.
+- `0a7f6` ruth|oh qu il est agréable qu il est doux pour des frères de demeurer ensemble
+- `723fc` Oh qu'il est agréable, qu'il est doux pour des frères de demeurer ensemble.
+- `ca4c2` C'est encore.
+- `d9615` Cette corps.
+- `0d1cd` C'est encore !
+- `02199` ta parole est une lampe à mes pieds et une lumière sur mon sentier
+- `10ec4` Ta parole est une lampe à mes pieds et une lumière sur mon sentier.
+- `48987` Ton ennemi n'est donc jamais une personne et on ne se bat pas avec les points.
+- `e2723` un psaume est une prière que l on chante la bible en garde cent cinquante on y trouve de la joie de la colère de la peur et des mercis
+- `000ee` Un psaume est une prière que l'on chante. La Bible en garde 150. On y trouve de la joie, de la colère, de la peur et des mercies.
+- `5f4a1` Un psalm est une prière que l'on chante. La Bible en garde 150. On y trouve de la joie, de la colère, de la peur et des mercies.
+- `d9c4e` une fronde c est une bande de cuir avec une pierre au milieu on la fait tourner on lâche un bout et la pierre s envole
+- `7628b` Une fronte, c'est une bande de cuir avec une pierre au milieu. On l'a fait tourner, on lâche un bout et la pierre s'envole.
+- `12e2b` Une fronte, c'est une bande de cuire avec une pierre au milieu. On la fait tourner, on lâche un bout et la pierre s'en vol.
+- `a0343` Une fronte, c'est une bande de cuire avec une pierre au milieu. On l'a fait tourner, on lâche un bout et la pierre s'envole.
+- `3154b` Prises contenant « est/c’est » :
+- `5f8cc` première voix fermée et alerte posée
+- `f535e` silence détecté après 1000 ms
+- `20960` manquant et illisible signalés
 
 ## Versets dits à voix haute
 
@@ -642,6 +859,15 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 ## L’avis du joueur
 
 - `b95fe` Journal des événements
+- `8d6ca` Jeu non lancé
+- `564a9` Le niveau ne démarre pas
+- `1ce33` caractères relue sans perte
+- `729fc` aucune sauvegarde écrite
+- `50b2f` une seule réponse conservée, aucune réponse inventée
+- `c4269` deux étoiles conservées sur le niveau, la manquante n’est pas inventée
+- `b828b` lumière et courage
+- `0a35a` lumière gardée, courage ajouté, les deux relus
+- `9e35f` scénarios réussis
 - `14c4b` Mon avis sur « Le manuscrit perdu »
 - `1e767` Niveaux terminés :
 - `33565` Ce que j’ai préféré :
@@ -774,6 +1000,7 @@ Voir aussi : [les images et les modèles 3D, niveau par niveau](https://vbelleto
 
 ## Autres : souffle
 
+- `4585c` Le coup a baissé ta sphère : lis le rouleau près des démons pour la remplir et les chasser.
 - `18acd` Rien ne te menace ici : ta sphère garde sa lumière.
 - `d92a3` Ta sphère est vide. Chaque mot juste la remplit.
 - `cde4d` « Ce n’est pas un esprit de timidité que Dieu nous a donné, mais un esprit de force, d’amour et de sagesse. » (2 Timothée 1.7)

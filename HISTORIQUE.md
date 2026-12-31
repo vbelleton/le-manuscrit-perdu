@@ -1,5 +1,19 @@
 # Historique des versions
 
+## 2.41.0 (31 décembre 2026)
+
+- Cinématiques : un bouton « Enchaîner » enlève les attentes entre les répliques parlées. Les questions attendent toujours une réponse (ticket 166).
+- Boss de fin : la deuxième énigme arrive plus tôt (ticket 218).
+- Sphère : quand un coup la fait baisser sous la lumière nécessaire, le jeu explique comment la remplir (ticket 214).
+- Aux pains, l'enfant se baisse quand il faut se baisser (ticket 220) ; à la mer, le panneau se lit en entier plus tôt (ticket 228).
+- Grotte : les passerelles trop proches forment un escalier (ticket 226).
+- Le serpent écrasé s'aplatit et rebondit (ticket 227) ; le héros lève la main pour toucher un sceau (ticket 223).
+- Fenêtres : elles prennent la largeur de leur contenu, dans tous les niveaux (ticket 269), et les touches s'y lisent mieux (ticket 252).
+- Grotte : la pierre posée sur la plaque se franchit d'un simple saut (ticket 256), et le bouclier levé protège de tout (ticket 257).
+- Étoiles de Jérusalem : plus légères, avec une lueur (ticket 225). Attaque baissée : un geste plus net (ticket 224).
+- Le héros peint du menu ne se fige plus au premier chargement (ticket 250). Un camarade qui se remet à marcher répond quand même (ticket 253). Les messages déjà lus ne reviennent plus après une fenêtre (ticket 262).
+- Mode test seulement : état complet, saut direct, journaux des vibrations et du son, contrôle de la sauvegarde (tickets 138, 139, 140, 143).
+
 ## 2.40.0 (31 décembre 2026)
 
 - Huit personnages refaits en 3D (modèles TRELLIS, licence MIT) : l'ange, la fillette, le professeur, Moïse, Salomon, Anne, Asaph et Goliath. Ils sont nets de profil et de dos, et leurs jambes plient au bon endroit.
