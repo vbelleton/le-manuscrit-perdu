@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 2.40.0 (31 décembre 2026)
+
+- Huit personnages refaits en 3D (modèles TRELLIS, licence MIT) : l'ange, la fillette, le professeur, Moïse, Salomon, Anne, Asaph et Goliath. Ils sont nets de profil et de dos, et leurs jambes plient au bon endroit.
+
+## 2.39.1 (31 décembre 2026)
+
+- Mains du héros et de l'héroïne : plus de pointes au poignet, et la main suit bien l'avant-bras.
+
 ## 2.39.0 (31 décembre 2026)
 
 - Le désert : le vide avant le premier pupitre est moins large, et une chute ramène juste avant, plus au début du niveau.
