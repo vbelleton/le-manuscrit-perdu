@@ -34,18 +34,17 @@ r("this.inscrit('mer',q?.r>=1);if(q?.r>=3){this.apaise(1);e1(2)}",
 r("this.inscrit('bethesda');window.partie=this;",
   "for(const[x,y,l,hh]of BS){if(hh!==60)continue;for(const zx of[x-44,x+l]){const z=this.zone(this.murs,zx,y,44,hh);z.body.checkCollision.up=false;z.body.checkCollision.down=false}}this.inscrit('bethesda');window.partie=this;")
 
-# #277 : les lions restent dans la fosse, sur les plateformes. Le sol reste libre.
-# Les rochers baissent pour qu'un saut suffise, sans monter sur un lion.
+# #277 : les lions gardent leur place au sol, mais ils font demi-tour et s'endorment loin des rochers, du mur et des mots :
+# il reste toujours au moins 150 px libres pour se poser et passer (demande de Victor, 1er janvier 2027).
+# Les rochers baissent pour qu'un saut suffise, sans être obligé de monter sur un lion.
 r("[3900,660,190,340],[5000,650,220,350]","[3900,900,190,100],[5000,900,220,100]")
-r("FP=[[770,290,180],[1000,190,190],[3180,880,150],[4400,880,150],[5290,870,110]]",
-  "FP=[[770,290,180],[1000,190,190],[3180,880,150],[3560,820,130],[4400,880,150],[4680,820,130],[5520,820,130]]")
 r("FR=[[80,420],[1950,420],[2790,1000],[4050,660],[5170,650],[6330,420]]",
   "FR=[[80,420],[1950,420],[2790,1000],[4050,900],[5170,900],[6330,420]]")
 r("[3965,600],[4030,600]","[3965,840],[4030,840]")
 r("[5080,590],[5150,590]","[5080,840],[5150,840]")
 r("[5110,470,1]","[5110,820,1]")
 r("this.lion_(3440,3840,1000,3830);this.lion_(4260,4560,1000,4300);this.lion_(4560,4920,1000,4930);this.lion_(5400,5650,1000,5420);this.lion_(5700,5960,1000,5930);",
-  "this.lion_(3192,3318,880,3250);this.lion_(3572,3678,820,3625);this.lion_(4414,4536,880,4475);this.lion_(4692,4798,820,4745);this.lion_(5532,5638,820,5585);")
+  "this.lion_(3440,3680,1000,3560);this.lion_(4350,4520,1000,4400);this.lion_(4640,4790,1000,4740);this.lion_(5440,5610,1000,5450);this.lion_(5760,5960,1000,5950);")
 r("this.une('mur',this.tombe_&&h.x>3780&&h.x<3900&&h.y>880&&this.lions[0].e!==2,()=>dit('Ce rocher est trop haut, même en sautant deux fois. Il faudrait un appui… vivant ?',5600));","")
 
 # #261 : un appui suffit ; le maintien n'est pas la commande réelle. Textes courts, selon clavier, manette, souris et toucher.
