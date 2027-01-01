@@ -26,7 +26,6 @@ async function ouvre(browser, w, h, mobile) {
 async function prepareBoss(p) {
   await p.evaluate(() => { jeu.registry.set('direct', 1); partie.scene.start('temple'); });
   await p.waitForFunction(() => partie.scene.key === 'temple' && partie.h && !partie.busy);
-  await p.waitForFunction(() => partie.tnb && partie.tnb.length);
   await p.evaluate(() => {
     const s = partie;
     for (const o of s.tnb || []) { o.v = 0; o.m = 0; if (o.f) o.f.forEach(f => f.setVisible(false)); if (o.e) o.e.forEach(e => e.setVisible(false)); }
