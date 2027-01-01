@@ -1,5 +1,5 @@
 // ticket 262 : à La mer, les bandeaux de consigne et le bandeau d'entrée disparaissent dès que l'étape est finie.
-require('./pilote')('mer',0,async g=>{
+require('../pilote')('mer',0,async g=>{
  const pause=ms=>g.dodo(ms),j=code=>g.js('__jeu('+JSON.stringify(code)+')');
  const etat=()=>j("({t:ligne.vu?.t||null,q:ligne.q.map(e=>e.t),off:document.getElementById('dit').classList.contains('off'),txt:document.getElementById('dit').textContent})");
  const reste=(e,m)=>{if(e.t===m||e.q.includes(m)||(e.txt===m&&!e.off)){console.log('RESTE',JSON.stringify(m));process.exitCode=1}};
