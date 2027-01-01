@@ -33,7 +33,8 @@ self.addEventListener('fetch', e => {
   if (q.method !== 'GET' || !u.protocol.startsWith('http')) return;
   const ici = u.origin === location.origin, page = q.mode === 'navigate';
   if (!ici && !/^(cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com)$/.test(u.hostname)) return;
-  const cle = page ? './' : q.url;
+  // un dessin obtenu au deuxième essai (x.webp?1) est rangé sous son vrai nom
+  const cle = page ? './' : ici ? u.origin + u.pathname : q.url;
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     // un lecteur audio demande parfois un morceau du fichier : on va chercher le fichier entier
