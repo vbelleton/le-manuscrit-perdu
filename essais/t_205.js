@@ -165,6 +165,96 @@ const serveur=http.createServer((q,r)=>{const u=decodeURI((q.url||'/').split('?'
  if(!(fini||fin.x>2500))console.log('note  le parcours complet s’arrête avant la fin',JSON.stringify(fin));
  await p.close();
 
+ // clic réel sur le bon mot du rouleau, page construite
+ const p2=await b.newPage({viewport:{width:1100,height:680}});
+ await prep(p2);
+ await p2.goto(PAGE);
+ await p2.waitForSelector('#jouer:enabled');
+ await p2.click('#jouer');
+ await p2.waitForFunction("window.partie?.h&&!partie.busy&&document.getElementById('pan').hidden");
+ await p2.evaluate(()=>{jeu.registry.set('direct',1);partie.scene.start('tuto')});
+ await p2.waitForFunction("partie.scene.key==='tuto'&&partie.h&&!partie.busy");
+ await p2.evaluate(()=>{partie.invu=1e12;partie.h.body.reset(1700,partie.h.y);partie.h.body.setVelocity(0,0)});
+ await p2.waitForTimeout(400);
+ const rocher=await p2.evaluate(()=>document.getElementById('consigne')?.innerText||'');
+ dit('souris : consigne du rocher',/▼/.test(rocher)&&/▶/.test(rocher),rocher);
+ await p2.evaluate(()=>{const g=partie.g1;g.ouvert=1;g.attend=0;for(const b of g.b){b.fait=0;try{b.vers(1,1)}catch(e){}}partie.h.body.reset(g.x,partie.h.y);partie.h.body.setVelocity(0,0)});
+ let mot=null;
+ for(let i=0;i<16;i++){
+  await p2.evaluate(()=>partie.cameras.main.centerOn(partie.g1.x,900));
+  await p2.waitForTimeout(120);
+  mot=await p2.evaluate(()=>{const b=partie.g1.b.find(q=>q.m===partie.g1.ordre[0]),cam=partie.cameras.main,can=partie.game.canvas.getBoundingClientRect();return{m:b.m,x:can.left+(b.x-cam.worldView.x)/cam.worldView.width*can.width,y:can.top+(b.y-cam.worldView.y)/cam.worldView.height*can.height}});
+  if(mot.x>40&&mot.x<1060)break;
+ }
+ let frappe=0;
+ for(let essai=0;essai<3&&!frappe;essai++){
+  for(let i=0;i<12;i++){
+   await p2.evaluate(()=>partie.cameras.main.centerOn(partie.g1.x,900));
+   await p2.waitForTimeout(120);
+   mot=await p2.evaluate(()=>{const b=partie.g1.b.find(q=>q.m===partie.g1.ordre[partie.g1.n]),cam=partie.cameras.main,can=partie.game.canvas.getBoundingClientRect();return{m:b.m,x:can.left+(b.x-cam.worldView.x)/cam.worldView.width*can.width,y:can.top+(b.y-cam.worldView.y)/cam.worldView.height*can.height}});
+   if(mot.x>40&&mot.x<1060)break;
+  }
+  await p2.mouse.click(mot.x,mot.y);
+  for(let i=0;i<36;i++){await p2.waitForTimeout(150);if(await p2.evaluate(()=>partie.g1.n>0)){frappe=1;break}}
+ }
+ dit('souris : clic sur le mot '+mot.m,frappe,JSON.stringify(mot));
+ const mots=await p2.evaluate(()=>document.documentElement.innerHTML.includes('Clique-les dans l’ordre du verset.')&&document.documentElement.innerHTML.includes('À toi : clique le bon mot.')&&document.documentElement.innerHTML.includes('Clique ▼, avance avec ▶'));
+ dit('souris : consignes des mots et du serpent',mots);
+
+ // Jérusalem : Parler au clic, dialogue écrit
+ await p2.evaluate(()=>{jeu.registry.set('direct',1);partie.scene.start('jerusalem')});
+ await p2.waitForFunction("partie.scene.key==='jerusalem'&&partie.h&&!partie.busy");
+ await p2.evaluate(()=>{if(!document.getElementById('pan').hidden)document.getElementById('pan').hidden=true});
+ let parle=null;
+ for(let i=0;i<80;i++){
+  parle=await p2.evaluate(()=>{
+   if(partie.texte?.visible)return null;
+   const e=(partie.classe||[]).find(c=>c.n===4)||(partie.classe||[]).find(c=>(+c.va_||0)<=0.02&&c.visible&&c.dit_===undefined);
+   if(e){e.va_=0;partie.h.body.reset(e.x+8,966);partie.h.body.setVelocity(0,0)}
+   const el=document.getElementById('parle');if(el.hidden)return null;
+   const r=el.getBoundingClientRect();return r.width?{x:r.x+r.width/2,y:r.y+r.height/2,t:el.innerText}:null;
+  });
+  if(parle)break;
+  await p2.waitForTimeout(400);
+ }
+ if(!parle)console.log('parle absent',await p2.evaluate(()=>({pan:document.getElementById('pan').hidden,hidden:document.getElementById('parle').hidden,w:document.getElementById('parle').getBoundingClientRect().width,bulle:!!partie.texte?.visible,va:(partie.classe||[]).map(c=>+(+c.va_||0).toFixed(2))})));
+ dit('souris : bouton Parler visible',!!parle,parle&&parle.t);
+ if(parle){
+  for(let i=0;i<40;i++){if(!(await p2.evaluate(()=>partie.texte?.visible)))break;await p2.waitForTimeout(250)}
+  await p2.waitForTimeout(600);
+  const box=await p2.evaluate(()=>{const e=partie.classe.find(c=>c.n===4);if(e){e.va_=0;partie.h.body.reset(e.x+8,966)}const el=document.getElementById('parle');if(el.hidden)return null;const r=el.getBoundingClientRect();return r.width?{x:r.x+r.width/2,y:r.y+r.height/2}:null});
+  if(box)await p2.mouse.click(box.x,box.y);
+  let bulle='';
+  for(let i=0;i<30;i++){await p2.waitForTimeout(250);bulle=await p2.evaluate(()=>partie.texte?.visible?partie.texte.text:'');if(bulle&&!/fouilles|Saut|groupés/.test(bulle))break}
+  dit('souris : Parler montre le dialogue écrit',!!bulle&&!/fouilles|Saut|groupés/.test(bulle),bulle);
+ }
+ const lecon=await p2.evaluate(()=>document.documentElement.innerHTML.includes("['Clique','Parler'"));
+ dit('souris : leçon Parler dit Clique',lecon);
+ await p2.evaluate(()=>{window.__cam=setInterval(()=>{const c=partie.cameras.main;c.stopFollow();c.centerOn(partie.h.x,400)},40)});
+ await p2.waitForTimeout(3600);
+ await p2.evaluate(()=>clearInterval(window.__cam));
+ const barre=await p2.evaluate(()=>({derriere:document.getElementById('tact').classList.contains('derriere'),op:getComputedStyle(document.querySelector('#tact [data-k=d]')).opacity}));
+ dit('souris : barre transparente si le héros est derrière',barre.derriere&&+barre.op<0.6,JSON.stringify(barre));
+
+ // Passer l'intro : deux clics espacés de plus d'une seconde
+ const introP=await b.newPage({viewport:{width:1100,height:680}});
+ await prep(introP);
+ await introP.addInitScript(()=>{localStorage.removeItem('sansintro')});
+ await introP.goto(PAGE);
+ await introP.waitForSelector('#jouer:enabled');
+ await introP.click('#jouer',{force:true});
+ await introP.waitForSelector('#introp',{timeout:60000});
+ await introP.waitForTimeout(1000);
+ await introP.locator('#introp').click({force:true});
+ const conf=await introP.locator('#introp').innerText();
+ await introP.waitForTimeout(1600);
+ await introP.locator('#introp').click({force:true});
+ let introOk=0;
+ try{await introP.waitForFunction("document.getElementById('intro').hidden",{timeout:8000});introOk=1}catch{}
+ dit('souris : Passer l’intro après deux clics',introOk&&/encore/.test(conf),conf);
+ await introP.close();
+ await p2.close();
+
  const c=await b.newContext({viewport:{width:390,height:760},hasTouch:true,isMobile:true});
  const t=await c.newPage();
  await prep(t);
