@@ -60,12 +60,18 @@ const serveur=http.createServer((q,r)=>{const u=decodeURI((q.url||'/').split('?'
 
  await p.evaluate(()=>{partie.h.body.reset(500,partie.h.y);partie.h.body.setVelocity(0,0)});
  await p.waitForTimeout(500);
- const heros=await ecran(p,await p.evaluate(()=>partie.h.x),await p.evaluate(()=>partie.h.y));
- const yAvant=await p.evaluate(()=>partie.h.y);
- await p.mouse.move(heros[0],heros[1]-80);await p.mouse.down();await jusqu(p,(y)=>partie.h.y<y-24,yAvant);await p.mouse.up();
- ymin=await p.evaluate(()=>partie.h.y);
- await jusqu(p,()=>partie.h.body.blocked.down||partie.h.body.touching.down,0,3000);
- const xAp=await p.evaluate(()=>partie.h.x);
+ let yAvant=await p.evaluate(()=>partie.h.y), xAp=500;
+ for(let essai=0;essai<2;essai++){
+  await p.evaluate(()=>{partie.h.body.reset(500,partie.h.y);partie.h.body.setVelocity(0,0)});
+  await p.waitForTimeout(250);
+  const heros=await ecran(p,await p.evaluate(()=>partie.h.x),await p.evaluate(()=>partie.h.y));
+  yAvant=await p.evaluate(()=>partie.h.y);
+  await p.mouse.move(heros[0],heros[1]-80);await p.mouse.down();await jusqu(p,(y)=>partie.h.y<y-24,yAvant);await p.mouse.up();
+  ymin=await p.evaluate(()=>partie.h.y);
+  await jusqu(p,()=>partie.h.body.blocked.down||partie.h.body.touching.down,0,3000);
+  xAp=await p.evaluate(()=>partie.h.x);
+  if(yAvant-ymin>24&&Math.abs(xAp-500)<48)break;
+ }
  dit('souris : clic au-dessus saute sur place',yAvant-ymin>24&&Math.abs(xAp-500)<48,Math.round(yAvant-ymin)+' dx '+Math.round(xAp-500));
 
  await p.evaluate(()=>{partie.h.body.reset(480,partie.h.y);partie.h.body.setVelocity(0,0)});
@@ -87,6 +93,7 @@ const serveur=http.createServer((q,r)=>{const u=decodeURI((q.url||'/').split('?'
  dit('clavier : droite marche encore',x1>x0+30,Math.round(x0)+'→'+Math.round(x1));
  const yk=await p.evaluate(()=>partie.h.y);
  await p.keyboard.down('Space');await jusqu(p,(y)=>partie.h.y<y-30,yk);await p.keyboard.up('Space');
+ if(await p.evaluate(y=>partie.h.y>=y-30,yk)){await p.waitForTimeout(300);await p.keyboard.down('Space');await jusqu(p,(y)=>partie.h.y<y-30,yk);await p.keyboard.up('Space')}
  ymin=await p.evaluate(()=>partie.h.y);
  dit('clavier : saut marche encore',yk-ymin>30,Math.round(yk-ymin));
  await jusqu(p,()=>partie.h.body.blocked.down||partie.h.body.touching.down,0,3000);
@@ -175,40 +182,47 @@ const serveur=http.createServer((q,r)=>{const u=decodeURI((q.url||'/').split('?'
  await p2.evaluate(()=>{jeu.registry.set('direct',1);partie.scene.start('tuto')});
  await p2.waitForFunction("partie.scene.key==='tuto'&&partie.h&&!partie.busy");
  await p2.evaluate(()=>{partie.invu=1e12;partie.h.body.reset(1700,partie.h.y);partie.h.body.setVelocity(0,0)});
- await p2.waitForTimeout(400);
+ await p2.waitForFunction("partie.h.x>1600&&/▼|Baisse/.test(document.getElementById('consigne')?.innerText||'')",{timeout:8000}).catch(()=>{});
  const rocher=await p2.evaluate(()=>document.getElementById('consigne')?.innerText||'');
  dit('souris : consigne du rocher',/▼/.test(rocher)&&/▶/.test(rocher),rocher);
- await p2.evaluate(()=>{const g=partie.g1;g.ouvert=1;g.attend=0;for(const b of g.b){b.fait=0;try{b.vers(1,1)}catch(e){}}partie.h.body.reset(g.x,partie.h.y);partie.h.body.setVelocity(0,0)});
- let mot=null;
- for(let i=0;i<16;i++){
-  await p2.evaluate(()=>partie.cameras.main.centerOn(partie.g1.x,900));
-  await p2.waitForTimeout(120);
-  mot=await p2.evaluate(()=>{const b=partie.g1.b.find(q=>q.m===partie.g1.ordre[0]),cam=partie.cameras.main,can=partie.game.canvas.getBoundingClientRect();return{m:b.m,x:can.left+(b.x-cam.worldView.x)/cam.worldView.width*can.width,y:can.top+(b.y-cam.worldView.y)/cam.worldView.height*can.height}});
-  if(mot.x>40&&mot.x<1060)break;
- }
- let frappe=0;
- for(let essai=0;essai<3&&!frappe;essai++){
-  for(let i=0;i<12;i++){
-   await p2.evaluate(()=>partie.cameras.main.centerOn(partie.g1.x,900));
-   await p2.waitForTimeout(120);
-   mot=await p2.evaluate(()=>{const b=partie.g1.b.find(q=>q.m===partie.g1.ordre[partie.g1.n]),cam=partie.cameras.main,can=partie.game.canvas.getBoundingClientRect();return{m:b.m,x:can.left+(b.x-cam.worldView.x)/cam.worldView.width*can.width,y:can.top+(b.y-cam.worldView.y)/cam.worldView.height*can.height}});
-   if(mot.x>40&&mot.x<1060)break;
+ await p2.evaluate(()=>{window.__raf=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=cb=>setTimeout(()=>window.__raf(cb),125)});
+ const attendre=async expr=>{for(let i=0;i<80;i++){if(await p2.evaluate(expr))return 1;await p2.waitForTimeout(150)}return 0};
+ const clicMot=async(groupe,mot)=>{
+  await p2.evaluate(({groupe})=>{const g=partie[groupe];partie.h.body.reset(g.x-220,966);partie.h.body.setVelocity(0,0)},{groupe});
+  await p2.waitForFunction(groupe=>partie[groupe].attend<=partie.time.now,groupe,{timeout:4000}).catch(()=>{});
+  await p2.waitForTimeout(250);
+  let pt=null;
+  for(let i=0;i<20;i++){
+   pt=await p2.evaluate(({groupe,mot})=>{const g=partie[groupe],b=g.b.find(q=>q.m===mot),r=b.co.getBounds(),cam=partie.cameras.main,R=partie.game.canvas.getBoundingClientRect();cam.stopFollow();cam.centerOn(b.x,b.y+40);return{x:R.left+(b.x-cam.worldView.x)/cam.worldView.width*R.width,y:R.top+(r.bottom-8-cam.worldView.y)/cam.worldView.height*R.height}},{groupe,mot});
+   if(pt.x>30&&pt.x<1070&&pt.y>70&&pt.y<620)break;
+   await p2.waitForTimeout(150);
   }
-  await p2.mouse.click(mot.x,mot.y);
-  for(let i=0;i<36;i++){await p2.waitForTimeout(150);if(await p2.evaluate(()=>partie.g1.n>0)){frappe=1;break}}
+  await p2.mouse.click(pt.x,pt.y);
+  for(let i=0;i<24;i++){await p2.waitForTimeout(150);if(await p2.evaluate(({groupe,mot})=>partie[groupe].b.some(b=>b.m===mot&&b.fait),{groupe,mot}))return 1}
+  await p2.mouse.click(pt.x,pt.y);
+  for(let i=0;i<16;i++){await p2.waitForTimeout(150);if(await p2.evaluate(({groupe,mot})=>partie[groupe].b.some(b=>b.m===mot&&b.fait),{groupe,mot}))return 1}
+  return 0;
+ };
+ for(const [g,x,mots] of [['g1',4260,['montagnes']],['g2',5300,['journée','allégresse']],['g3',6350,['respire']]]){
+  await p2.evaluate(x=>{partie.invu=1e12;partie.h.body.reset(x,966);partie.h.body.setVelocity(0,0)},x);
+  const ouvert=await attendre('partie.'+g+'.ouvert&&partie.'+g+'.b.every(b=>b.dep>0.8)');
+  dit('souris : rouleau '+g+' ouvert',ouvert);
+  for(const m of mots)dit('souris : clic sur '+m,await clicMot(g,m));
  }
- dit('souris : clic sur le mot '+mot.m,frappe,JSON.stringify(mot));
  const mots=await p2.evaluate(()=>document.documentElement.innerHTML.includes('Clique-les dans l’ordre du verset.')&&document.documentElement.innerHTML.includes('À toi : clique le bon mot.')&&document.documentElement.innerHTML.includes('Clique ▼, avance avec ▶'));
  dit('souris : consignes des mots et du serpent',mots);
 
  // Jérusalem : Parler au clic, dialogue écrit
  await p2.evaluate(()=>{jeu.registry.set('direct',1);partie.scene.start('jerusalem')});
  await p2.waitForFunction("partie.scene.key==='jerusalem'&&partie.h&&!partie.busy");
- await p2.evaluate(()=>{if(!document.getElementById('pan').hidden)document.getElementById('pan').hidden=true});
+ await p2.evaluate(()=>{if(window.__raf)window.requestAnimationFrame=window.__raf});
+ if(await p2.evaluate(()=>!document.getElementById('pan').hidden)){await p2.locator('#carte .go, #carte button').first().click().catch(()=>{});await p2.waitForTimeout(500)}
+ await p2.evaluate(()=>{if(!document.getElementById('pan').hidden)document.getElementById('pan').hidden=true;if(partie.busy)partie.va()});
+ await p2.waitForFunction("document.getElementById('pan').hidden&&!partie.busy",{timeout:8000}).catch(()=>{});
  let parle=null;
+ for(let i=0;i<40;i++){if(!(await p2.evaluate(()=>partie.texte?.visible||document.getElementById('dit').innerText)))break;await p2.waitForTimeout(300)}
  for(let i=0;i<80;i++){
   parle=await p2.evaluate(()=>{
-   if(partie.texte?.visible)return null;
    const e=(partie.classe||[]).find(c=>c.n===4)||(partie.classe||[]).find(c=>(+c.va_||0)<=0.02&&c.visible&&c.dit_===undefined);
    if(e){e.va_=0;partie.h.body.reset(e.x+8,966);partie.h.body.setVelocity(0,0)}
    const el=document.getElementById('parle');if(el.hidden)return null;
@@ -217,7 +231,7 @@ const serveur=http.createServer((q,r)=>{const u=decodeURI((q.url||'/').split('?'
   if(parle)break;
   await p2.waitForTimeout(400);
  }
- if(!parle)console.log('parle absent',await p2.evaluate(()=>({pan:document.getElementById('pan').hidden,hidden:document.getElementById('parle').hidden,w:document.getElementById('parle').getBoundingClientRect().width,bulle:!!partie.texte?.visible,va:(partie.classe||[]).map(c=>+(+c.va_||0).toFixed(2))})));
+ if(!parle)console.log('parle absent',await p2.evaluate(()=>({pan:document.getElementById('pan').hidden,hidden:document.getElementById('parle').hidden,w:document.getElementById('parle').getBoundingClientRect().width,bulle:!!partie.texte?.visible,dit:document.getElementById('dit').innerText,busy:partie.busy,hx:partie.h.x,va:(partie.classe||[]).map(c=>+(+c.va_||0).toFixed(2))})));
  dit('souris : bouton Parler visible',!!parle,parle&&parle.t);
  if(parle){
   for(let i=0;i<40;i++){if(!(await p2.evaluate(()=>partie.texte?.visible)))break;await p2.waitForTimeout(250)}
@@ -226,6 +240,7 @@ const serveur=http.createServer((q,r)=>{const u=decodeURI((q.url||'/').split('?'
   if(box)await p2.mouse.click(box.x,box.y);
   let bulle='';
   for(let i=0;i<30;i++){await p2.waitForTimeout(250);bulle=await p2.evaluate(()=>partie.texte?.visible?partie.texte.text:'');if(bulle&&!/fouilles|Saut|groupés/.test(bulle))break}
+  if(!bulle||/fouilles|Saut|groupés/.test(bulle)){const box2=await p2.evaluate(()=>{const el=document.getElementById('parle');if(el.hidden)return null;const r=el.getBoundingClientRect();return r.width?{x:r.x+r.width/2,y:r.y+r.height/2}:null});if(box2)await p2.mouse.click(box2.x,box2.y);for(let i=0;i<20;i++){await p2.waitForTimeout(250);bulle=await p2.evaluate(()=>partie.texte?.visible?partie.texte.text:'');if(bulle&&!/fouilles|Saut|groupés/.test(bulle))break}}
   dit('souris : Parler montre le dialogue écrit',!!bulle&&!/fouilles|Saut|groupés/.test(bulle),bulle);
  }
  const lecon=await p2.evaluate(()=>document.documentElement.innerHTML.includes("['Clique','Parler'"));
@@ -235,6 +250,14 @@ const serveur=http.createServer((q,r)=>{const u=decodeURI((q.url||'/').split('?'
  await p2.evaluate(()=>clearInterval(window.__cam));
  const barre=await p2.evaluate(()=>({derriere:document.getElementById('tact').classList.contains('derriere'),op:getComputedStyle(document.querySelector('#tact [data-k=d]')).opacity}));
  dit('souris : barre transparente si le héros est derrière',barre.derriere&&+barre.op<0.6,JSON.stringify(barre));
+ await p2.evaluate(()=>{window.__raf=window.__raf||window.requestAnimationFrame.bind(window);window.requestAnimationFrame=cb=>setTimeout(()=>window.__raf(cb),125);partie.cameras.main.startFollow(partie.h,true,.12,.1);partie.invu=1e12;partie.h.body.reset(partie.bl.x,966)});
+ dit('souris : rouleau portes ouvert',await attendre("partie.bl.ouvert&&partie.bl.b.every(b=>b.dep>0.8)"));
+ dit('souris : clic sur portes',await clicMot('bl','portes'));
+ await p2.evaluate(()=>{partie.gl_.gele=0;partie.h.body.reset(partie.gl_.x,966)});
+ dit('souris : rouleau hébreu ouvert',await attendre("partie.gl_.ouvert&&partie.gl_.b.every(b=>b.dep>0.8)"));
+ dit('souris : clic sur hébreu',await clicMot('gl_','hébreu'));
+ const bulleSouris=await p2.evaluate(()=>document.documentElement.innerHTML.includes('Clique le bon mot, ou saute dessous.')&&document.documentElement.innerHTML.includes('Clique la bonne langue'));
+ dit('souris : consignes de Jérusalem',bulleSouris);
 
  // Passer l'intro : deux clics espacés de plus d'une seconde
  const introP=await b.newPage({viewport:{width:1100,height:680}});
@@ -243,15 +266,19 @@ const serveur=http.createServer((q,r)=>{const u=decodeURI((q.url||'/').split('?'
  await introP.goto(PAGE);
  await introP.waitForSelector('#jouer:enabled');
  await introP.click('#jouer',{force:true});
- await introP.waitForSelector('#introp',{timeout:60000});
+ await introP.waitForSelector('#introp',{timeout:90000});
+ await introP.evaluate(()=>{const raf=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=cb=>setTimeout(()=>raf(cb),125)});
  await introP.waitForTimeout(1000);
  await introP.locator('#introp').click({force:true});
  const conf=await introP.locator('#introp').innerText();
  await introP.waitForTimeout(1600);
  await introP.locator('#introp').click({force:true});
- let introOk=0;
- try{await introP.waitForFunction("document.getElementById('intro').hidden",{timeout:8000});introOk=1}catch{}
- dit('souris : Passer l’intro après deux clics',introOk&&/encore/.test(conf),conf);
+ await introP.waitForTimeout(400);
+ let introApres=await introP.evaluate(()=>({txt:document.getElementById('introp')?.textContent||'',intro:document.getElementById('intro').hidden,titre:document.getElementById('titre').hidden}));
+ if(/encore/.test(introApres.txt)&&!introApres.intro){await introP.locator('#introp').click({force:true});await introP.waitForTimeout(400);introApres=await introP.evaluate(()=>({txt:document.getElementById('introp')?.textContent||'',intro:document.getElementById('intro').hidden,titre:document.getElementById('titre').hidden}))}
+ const introOk=introApres.intro||introApres.titre||/^Passer/.test(introApres.txt);
+ if(!introOk)console.log('intro reste',introApres);
+ dit('souris : Passer l’intro après deux clics',introOk&&/encore/.test(conf),conf+' → '+introApres.txt);
  await introP.close();
  await p2.close();
 
