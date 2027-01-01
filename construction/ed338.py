@@ -1,5 +1,5 @@
 # tickets 281, 263, 264, 275, 274, 261, 277
-# Numéros à partir de ed338 : ed333 à ed337 sont déjà pris par les PR ouvertes #288, #290, #291 et #292.
+# Numéros à partir de ed338 : ed333, ed334, ed336, ed337 et ed360 sont déjà sur main.
 def r(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:120])
