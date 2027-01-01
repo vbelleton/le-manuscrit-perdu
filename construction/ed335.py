@@ -24,7 +24,9 @@ r("majBoss(t,dt){const B=this.bossU,c=this.cameras.main;if(!B)return;c.followOff
   if(!B.la)return;
   if(B.fini){if(!B.rendu){B.rendu=1;this.zf=c.zoom/this.zb}c.followOffset.x*=B.k>0?Math.exp(-dt/350):0;return}
   const debout=this.bossDebout_(),X=this.bossX_(B),hud=$('hud').getBoundingClientRect().bottom-this.game.canvas.getBoundingClientRect().top,
-   pieds=debout?.62:.8,g=Math.min(6893,h.x-50),d=X+(debout?100:140),haut=370,but=Math.max(.42,Math.min(this.zb,W/(d-g),(pieds*H-hud-6)/(670-haut)));
+   pieds=debout?.62:.8,g=Math.min(6893,h.x-50);let d=X+(debout?100:140),haut=370;
+  for(const o of[...B.f,...B.e]){if(!o.active||o.alpha<.04)continue;const b=o.getBounds();d=Math.max(d,b.right+16);haut=Math.min(haut,b.y)}
+  const but=Math.max(.42,Math.min(this.zb,W/(d-g),(pieds*H-hud-6)/(670-haut)));
   B.z=B.z?B.z+(but-B.z)*(1-Math.exp(-dt/300)):c.zoom;if(Math.abs(but-B.z)<.002)B.z=but;const z=B.z;
   c.setZoom(z);this.zf=z/this.zb;this.ciel.setDisplaySize(W/z+4,H/z+4).setPosition(W/2-W/z/2-2,H/2-H/z/2-2);
   const cx=Math.min((g+d)/2,7700-W/z/2),cy=670-(pieds-.5)*H/z;c.followOffset.set(h.x-cx,h.y-cy);

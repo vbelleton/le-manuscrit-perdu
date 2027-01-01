@@ -1,6 +1,6 @@
 // niveau 11, Le Temple : le boss tient dans l'écran, et reprendre la sauvegarde le fait revenir.
 // Les trois mots restent visibles, et le verset lisible sans les recouvrir, pendant la question.
-// Captures en 1365×1072, 900×560, 390×844 portrait et 844×390 paysage, sur dist/index.html.
+// Captures en 1365×1072, 400×800 portrait et 800×400 paysage, plus 900×560, 390×844 et 844×390, sur dist/index.html.
 // Usage : node essais/niveau11/boss.js
 const {chromium} = require('/opt/node22/lib/node_modules/playwright');
 const fs = require('fs');
@@ -45,8 +45,8 @@ function cadre() {
   let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
   for (const o of [...B.f, ...B.e]) {
     if (o.alpha < 0.05) continue;
-    // le bord d'une volute est transparent : on mesure la partie qui se voit (la moitié de l'image)
-    const b = o.getBounds(), dx = b.width / 4, dy = b.height / 4;
+    // le bord d'une volute est transparent : on mesure la partie qui se voit
+    const b = o.getBounds(), dx = b.width / 8, dy = b.height / 8;
     minX = Math.min(minX, b.x + dx); maxX = Math.max(maxX, b.right - dx); minY = Math.min(minY, b.y + dy); maxY = Math.max(maxY, b.bottom - dy);
   }
   const tb = B.t.getBounds();
@@ -82,13 +82,13 @@ function question() {
   fs.mkdirSync(OUT, {recursive: true});
   const browser = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   let echec = 0;
-  for (const [w, h, mobile, tag] of [[1365, 1072, false, '1365'], [900, 560, false, '900'], [390, 844, true, '390p'], [844, 390, true, '844l']]) {
+  for (const [w, h, mobile, tag] of [[1365, 1072, false, '1365'], [400, 800, true, '400p'], [800, 400, true, '800l'], [900, 560, false, '900'], [390, 844, true, '390p'], [844, 390, true, '844l']]) {
     const {ctx, p} = await ouvre(browser, w, h, mobile);
     await prepareBoss(p);
     const info = await p.evaluate(cadre);
     console.log('BOSS', tag, JSON.stringify(info));
     await p.screenshot({path: path.join(OUT, 'boss-' + tag + '.png')});
-    const marge = 30;
+    const marge = 8;
     const dedans = info.ecran.minX >= info.toile.g - marge && info.ecran.maxX <= info.toile.d + marge && info.ecran.minY >= info.hud - 2 && info.ecran.maxY <= info.toile.h + 40;
     const yeux = info.yeux.length === 3 && info.yeux.every(y => y >= info.hud - 2);
     const verset = info.verset.x >= info.toile.g - 4 && info.verset.r - info.verset.x > 120 && info.recouvre < 80;
