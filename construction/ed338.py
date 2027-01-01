@@ -14,9 +14,9 @@ if s.count("addEventListener('pointerdown',passe);bravo.passe=passe")==1:
 elif s.count("addEventListener('pointerdown',passe,true);bravo.passe=passe")!=1:
     raise SystemExit('félicitation : écoute du pointeur introuvable')
 
-# #263 : le minuteur est annoncé à l'ouverture, et la fin du temps dit pourquoi les mots s'effacent.
-r("g.q?.vers(1,620,'Back.out');for(const b of g.b)b.vers(1,560,'Back.out')},",
-  "g.q?.vers(1,620,'Back.out');for(const b of g.b)b.vers(1,560,'Back.out');if(g.T)dit('Les mots s’effacent dans '+Math.round(g.T/1000)+' s.',4200)},")
+# #263 : le temps ne court que si l'on s'écarte des mots : l'annonce d'ed334 le dit, et la fin du temps dit pourquoi ils s'effacent.
+r("indice('Les mots s’effacent à la fin du temps affiché.',5200)",
+  "indice('Si tu t’écartes, les mots s’effacent en '+Math.round(g.T/1000)+' s.',5200)")
 r("indice('Trop tard ! Reviens au milieu')",
   "indice('Temps écoulé : les mots s’effacent.')")
 

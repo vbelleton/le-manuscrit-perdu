@@ -38,13 +38,19 @@ const {ouvre,echec}=require('../aide-dist');
   let ouvert=0, msg='';
   for(let i=0;i<40;i++){
     await g.p.waitForTimeout(200);
-    const s=await g.p.evaluate(()=>({ouvert:!!partie.enigmes_?.some(q=>q.ouvert&&Math.abs(q.x-1610)<50),dit:document.getElementById('dit').textContent||''}));
-    ouvert=s.ouvert; if(/s’effacent|s'effacent/.test(s.dit)) msg=s.dit;
+    const s=await g.p.evaluate(()=>({ouvert:!!partie.enigmes_?.some(q=>q.ouvert&&Math.abs(q.x-1610)<50),dit:partie.enigmes_?.find(q=>Math.abs(q.x-1610)<50)?.mq?.text||''}));
+    ouvert=s.ouvert; if(/^Si tu t’écartes, les mots s’effacent en 30 s/.test(s.dit)) msg=s.dit;
     if(ouvert&&msg) break;
   }
   if(!ouvert) echec('béthesda : l’énigme maladies ne s’ouvre pas');
   if(!msg) echec('béthesda : le minuteur n’est pas annoncé');
   await g.p.screenshot({path:'/opt/cursor/artifacts/essai-263-minuteur.png'});
+  // l'annonce est vraie : dessous, le temps ne bouge pas ; à côté, il court
+  const temps=()=>g.p.evaluate(()=>partie.enigmes_.find(q=>Math.abs(q.x-1610)<50).t);
+  await g.p.waitForTimeout(1500);
+  if(await temps()!==30000) echec('béthesda : le temps court sous les mots');
+  await g.p.evaluate(()=>partie.h.body.reset(1860,960));
+  await g.p.waitForFunction(()=>partie.enigmes_.find(q=>Math.abs(q.x-1610)<50).t<29500,null,{timeout:20000});
   // sous le parchemin, le temps s'arrête : on s'écarte un peu pour le laisser finir
   await g.p.evaluate(()=>{const q=partie.enigmes_.find(q=>Math.abs(q.x-1610)<50);q.t=500;partie.h.body.reset(q.x+280,960)});
   let finTemps='';
