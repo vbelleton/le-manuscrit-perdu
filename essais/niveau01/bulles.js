@@ -1,5 +1,5 @@
 // niveau 1, Jérusalem : la bulle d'un camarade ne recouvre ni le panneau du verset ni un parchemin.
-// Captures en 1365×1072 et 400×800, sur dist/index.html.
+// Elle reste aussi sous le bandeau du haut. Captures en 1365×1072, 400×800 et 844×390 paysage, sur dist/index.html.
 // Usage : node essais/niveau01/bulles.js
 const {chromium} = require('/opt/node22/lib/node_modules/playwright');
 const fs = require('fs');
@@ -38,6 +38,7 @@ function mesure() {
     if (o.type === 'Text' && o.visible && o.alpha > 0.2 && o.scaleY > 0.35 && /Dans tes portes|Psaume 122/i.test(o.text || '')) check('verset', scr(o.getBounds()));
   }
   for (const g of s.groupes_ || []) for (const b of g.b || []) if (b.co && b.dep > 0.2 && b.co.visible) check('parche:' + b.m, scr(b.co.getBounds()));
+  if (bubble && bubble.y < document.getElementById('hud').getBoundingClientRect().bottom - 1) hits.push({name: 'bandeau', a: 1});
   return {text: s.texte && s.texte.visible ? s.texte.text : '', bubble, hits};
 }
 
@@ -45,7 +46,7 @@ function mesure() {
   fs.mkdirSync(OUT, {recursive: true});
   const browser = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   let echec = 0;
-  for (const [w, h, mobile, tag] of [[1365, 1072, false, '1365'], [400, 800, true, '400']]) {
+  for (const [w, h, mobile, tag] of [[1365, 1072, false, '1365'], [400, 800, true, '400'], [844, 390, true, '844l']]) {
     const {ctx, p} = await ouvre(browser, w, h, mobile);
     await p.evaluate(() => { jeu.registry.set('direct', 1); partie.scene.start('jerusalem'); });
     await p.waitForFunction(() => partie.scene.key === 'jerusalem' && partie.h);

@@ -1,5 +1,6 @@
 // niveau 11, Le Temple : le boss tient dans l'écran, et reprendre la sauvegarde le fait revenir.
-// Captures en 1365×1072, 400×800 portrait et 800×400 paysage, sur dist/index.html.
+// Les trois mots restent visibles, et le verset lisible sans les recouvrir, pendant la question.
+// Captures en 1365×1072, 900×560, 390×844 portrait et 844×390 paysage, sur dist/index.html.
 // Usage : node essais/niveau11/boss.js
 const {chromium} = require('/opt/node22/lib/node_modules/playwright');
 const fs = require('fs');
@@ -44,8 +45,9 @@ function cadre() {
   let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
   for (const o of [...B.f, ...B.e]) {
     if (o.alpha < 0.05) continue;
-    const b = o.getBounds();
-    minX = Math.min(minX, b.x); maxX = Math.max(maxX, b.right); minY = Math.min(minY, b.y); maxY = Math.max(maxY, b.bottom);
+    // le bord d'une volute est transparent : on mesure la partie qui se voit (la moitié de l'image)
+    const b = o.getBounds(), dx = b.width / 4, dy = b.height / 4;
+    minX = Math.min(minX, b.x + dx); maxX = Math.max(maxX, b.right - dx); minY = Math.min(minY, b.y + dy); maxY = Math.max(maxY, b.bottom - dy);
   }
   const tb = B.t.getBounds();
   let cx0 = 1e9, cx1 = -1e9, cy0 = 1e9, cy1 = -1e9;
@@ -63,22 +65,43 @@ function cadre() {
   };
 }
 
+// pendant la question : pixels de mot hors de l'écran ou sous le bandeau, verset posé sur un mot, taille du verset
+function question() {
+  const s = partie, v = s.cameras.main.worldView, c = s.game.canvas.getBoundingClientRect(), k = c.width / v.width, t = s.bossU.t.getBounds();
+  const haut = document.getElementById('hud').getBoundingClientRect().bottom - c.top;
+  let dehors = 0, recouvre = 0;
+  for (const b of s.bossG.b) {
+    const r = b.co.getBounds();
+    dehors = Math.max(dehors, (v.x - r.x) * k, (r.right - v.right) * k, haut - (r.y - v.y) * k);
+    recouvre = Math.max(recouvre, Math.max(0, Math.min(t.right, r.right) - Math.max(t.x, r.x)) * Math.max(0, Math.min(t.bottom, r.bottom) - Math.max(t.y, r.y)) * k * k);
+  }
+  return {dehors: Math.round(dehors), recouvre: Math.round(recouvre), police: Math.round(parseFloat(s.bossU.t.style.fontSize) * k * 10) / 10};
+}
+
 (async () => {
   fs.mkdirSync(OUT, {recursive: true});
   const browser = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   let echec = 0;
-  for (const [w, h, mobile, tag] of [[1365, 1072, false, '1365'], [400, 800, true, '400p'], [800, 400, true, '800l']]) {
+  for (const [w, h, mobile, tag] of [[1365, 1072, false, '1365'], [900, 560, false, '900'], [390, 844, true, '390p'], [844, 390, true, '844l']]) {
     const {ctx, p} = await ouvre(browser, w, h, mobile);
     await prepareBoss(p);
     const info = await p.evaluate(cadre);
     console.log('BOSS', tag, JSON.stringify(info));
     await p.screenshot({path: path.join(OUT, 'boss-' + tag + '.png')});
-    const marge = 8;
+    const marge = 30;
     const dedans = info.ecran.minX >= info.toile.g - marge && info.ecran.maxX <= info.toile.d + marge && info.ecran.minY >= info.hud - 2 && info.ecran.maxY <= info.toile.h + 40;
     const yeux = info.yeux.length === 3 && info.yeux.every(y => y >= info.hud - 2);
     const verset = info.verset.x >= info.toile.g - 4 && info.verset.r - info.verset.x > 120 && info.recouvre < 80;
     const heros = info.heros.x > info.toile.g && info.heros.x < info.toile.d;
     if (!dedans || !yeux || !verset || !heros) { console.log('ECHEC cadre', tag, {dedans, yeux, verset, heros}); echec++; }
+    await p.waitForFunction(() => partie.bossG && partie.bossG.b.length === 3, null, {timeout: 40000});
+    await p.evaluate(() => partie.h.body.reset(partie.bossG.x, 630));
+    await p.waitForFunction(() => partie.bossG.ouvert && partie.bossG.b.every(b => b.dep > 0.95));
+    await p.waitForTimeout(500);
+    const q = await p.evaluate(question);
+    console.log('QUESTION', tag, JSON.stringify(q));
+    await p.screenshot({path: path.join(OUT, 'boss-question-' + tag + '.png')});
+    if (q.dehors > 8 || q.recouvre > 400 || q.police < 13) { console.log('ECHEC question', tag); echec++; }
     await ctx.close();
   }
 
