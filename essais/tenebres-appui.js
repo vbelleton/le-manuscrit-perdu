@@ -71,4 +71,19 @@ const niveaux=[
     await g.ferme();
   }
   console.log('tenebres',JSON.stringify(out));
+
+  const m=await ouvre('mer',{w:400,h:800,touch:true});
+  await m.p.evaluate(()=>{if(!document.getElementById('pan').hidden){try{fermer(()=>partie.va())}catch(e){}}});
+  await m.p.waitForFunction(()=>document.getElementById('pan').hidden && !partie.busy);
+  await m.p.evaluate(()=>{partie.invu=1e12;__jeu('souffle').charge(1);partie.h.body.reset(6680,960)});
+  await m.p.waitForTimeout(900);
+  await m.p.evaluate(()=>{if(!document.getElementById('pan').hidden){try{fermer(()=>partie.va())}catch(e){}} partie.busy=false;__jeu('souffle').charge(1);partie.h.body.reset(6680,960)});
+  await m.p.waitForTimeout(800);
+  const pret=await m.p.evaluate(()=>({txt:document.getElementById('libere').innerText,touche:document.getElementById('touche2').textContent,dit:document.getElementById('dit').textContent||''}));
+  const vu=pret.txt+' '+pret.touche+' '+pret.dit;
+  if(!/Touche : un appui/i.test(vu)) echec('tactile : le texte ne dit pas « Touche : un appui » '+JSON.stringify(pret));
+  await m.p.screenshot({path:'/opt/cursor/artifacts/essai-261-mobile.png'});
+  if(m.err.length) echec('tactile : '+m.err.join(' | '));
+  await m.ferme();
+  console.log('tactile',JSON.stringify(pret));
 })().catch(e=>{console.log('ECHEC',e.message);process.exit(1)});

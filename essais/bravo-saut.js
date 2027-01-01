@@ -5,8 +5,9 @@ const {ouvre,echec}=require('./aide-dist');
   await g.p.evaluate(()=>{partie.invu=1e12;partie.h.body.reset(400,960)});
   await g.p.waitForTimeout(500);
   const saute=async()=>{
+    // le rendu logiciel avance parfois à quelques images par seconde : on attend le saut, sans le rater
     let vy=0;
-    for(let i=0;i<8;i++){await g.p.waitForTimeout(30);vy=await g.p.evaluate(()=>partie.h.body.velocity.y);if(vy<-200)return vy}
+    for(let i=0;i<40;i++){await g.p.waitForTimeout(40);vy=await g.p.evaluate(()=>partie.h.body.velocity.y);if(vy<-200)return vy}
     return vy;
   };
   await g.p.mouse.click(770,370);
