@@ -184,7 +184,7 @@ async function attendJeu(p) {
     await pret(p, port);
     const bouton = async (i, down) => {
       await p.evaluate(([i, d]) => { GP.buttons[i].pressed = d; GP.buttons[i].value = d ? 1 : 0; }, [i, down]);
-      await p.waitForTimeout(280);
+      await p.waitForTimeout(520);
     };
     await bouton(0, true); await bouton(0, false);
     await bouton(9, true);
