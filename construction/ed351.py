@@ -1,7 +1,7 @@
 # Le Temple : le boss se fait d'abord passer pour un bon ange, puis la peur monte et son masque tombe (2 Corinthiens 11.14).
 # 1. Plus aucun autre démon avant lui : la fumée qui attendait au fond du Temple est retirée, le combat s'ouvre dès l'arrivée.
 # 2. Quatre manches au lieu de trois, une voix chacune : « lumiere » (douce), « froid » (inquiétante), « sombre » (menaçante), « dragon ».
-#    Il ne trompe que tant qu'il a l'air d'un ange : dès que le masque se fissure (3e), il menace à découvert ; le dragon vient à la 4e.
+#    Il ne trompe que tant qu'il a l'air d'un ange : dès que le masque se fissure (3e), il menace à découvert et dit ce qui arrive si l'on perd ; le dragon vient à la 4e.
 # 3. Vaincu, il crie, s'abat au sol dans un fracas, puis s'enfonce. Les félicitations attendent la fin de la chute.
 # Les étoiles que l'on gagnait en répondant à cette fumée du premier coup se gagnent maintenant face au boss.
 def r(a,b,n=1):
@@ -23,7 +23,7 @@ r(" mancheBoss(){const B_=this.bossU;",
   """ tonBoss(){return[{q:'lumiere',non:'Ce n’est rien. Fais-moi confiance, je ne te veux que du bien.'},
   {q:'froid',d:'Tiens… Tu me corriges ? Écoute encore. Et cette fois, obéis.',non:'Tu vois ? Sans moi, tu te perds.'},
   {q:'sombre',d:'Tu m’as démasqué. Tant pis pour toi.',non:'J’ai volé cette parole de ton cœur.'},
-  {q:'dragon',d:'Regarde qui je suis vraiment. Je vais te dévorer !',non:'Tu as peur. Je le sens.'}][Math.min(3,this.bossU.manche)]}
+  {q:'dragon',d:'Regarde qui je suis vraiment. Si tu perds, mes ténèbres se refermeront sur toi. Pour toujours !',non:'Tu as peur. Je le sens.'}][Math.min(3,this.bossU.manche)]}
  mancheBoss(){const B_=this.bossU;B_.faute=0;""")
 r("' sur 3. Écoute : un mot a changé…');dit(F_,4600,'menteur');",
   "' sur 4. '+(this.bossU.manche?'Écoute : un mot a changé…':'Écoute bien…'));{const q=this.tonBoss();if(this.bossU.manche===1)son(49,3.4,'sine',.16,.9);if(this.bossU.manche===2){son(41,3.2,'sawtooth',.08,.8);son(61,2.8,'sine',.14,.7,.2)}if(q.d)dit(q.d,3000,q.q);dit(F_,4600,q.q)}")
