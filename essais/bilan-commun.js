@@ -99,7 +99,8 @@ function attendu(snap) {
 async function litBilan(p) {
   return p.evaluate(() => {
     const rows = [...document.querySelectorAll('#pan .comptes > div')].map(d => [d.querySelector('dt').textContent, d.querySelector('dd').textContent]);
-    return {rows, hidden: document.getElementById('pan').hidden, J: partie.J_ ? {n: partie.J_.n, cat: JSON.parse(JSON.stringify(partie.J_.cat))} : null};
+    const J = window.partie && partie.J_;
+    return {rows, hidden: document.getElementById('pan').hidden, J: J ? {n: J.n, cat: JSON.parse(JSON.stringify(J.cat))} : null};
   });
 }
 
@@ -128,7 +129,7 @@ async function montreBilan(p, N) {
   // Le parchemin met 1,5 s à se dérouler : on attend que les lignes soient vraiment visibles.
   await p.waitForFunction(() => {
     const c = document.getElementById('carte'), d = document.querySelector('#pan .comptes');
-    if (!c || !d) return false;
+    if (!c || !d || !window.partie || !partie.J_) return false;
     const r = d.getBoundingClientRect();
     return c.getBoundingClientRect().height > 200 && r.height > 20 && r.width > 40;
   });

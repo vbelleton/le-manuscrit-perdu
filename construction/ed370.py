@@ -1,49 +1,35 @@
-# ticket #285 : détail des points par source sur l'écran de fin (bilan), 5 lignes, lignes à 0 masquées, total = somme des lignes ; règles de calcul inchangées
+# cinématiques toujours peintes, même hors ligne (Victor, 01/01/2027) :
+# - le jeu installé range les dessins en premier, saute un fichier qui échoue, le reprend ensuite, et complète ce qui manque à chaque lancement ;
+# - une scène à qui il manque des dessins reste peinte avec ceux qui sont là, et se complète dès que les autres arrivent. L'ancien décor en 3D ne revient plus.
+# Avec construction/sw.js : un dessin obtenu au deuxième essai (x.webp?1) est rangé sous son vrai nom.
 def r(a,b,n=1):
     global s
-    assert s.count(a)==n,(s.count(a),a[:100]);s=s.replace(a,b)
-# 1) compteurs par catégorie, remis à zéro à chaque niveau (raz) ; reprise : cat gardée, anciennes sauvegardes = tout en Bonus
-r("const jeuPts={n:0,et:0,",
-  "const CAT0_=()=>({et:{p:0,k:0},tr:{p:0,k:0},en:{p:0,k:0},ch:{p:0,k:0},bo:{p:0,k:0}});\n"
-  "const CATL_=q=>{const C=CAT0_(),n=q&&q.n||0;if(q&&q.cat&&typeof q.cat==='object'){let t=0;for(const k of['et','tr','en','ch','bo']){const x=q.cat[k]||{},p=Math.floor(+x.p||0),a=Math.max(0,Math.floor(+x.k||0));C[k].p=p;C[k].k=a;t+=p}if(t===n)return C}C.bo.p=n;C.bo.k=n?1:0;return C};\n"
-  "const jeuPts={cat:CAT0_(),n:0,et:0,")
-r("raz(){Object.assign(this,",
-  "raz(){this.cat=CAT0_();Object.assign(this,")
-r("this.t0=Date.now()-(q.t||0);this.montre()}",
-  "this.cat=CATL_(q);this.t0=Date.now()-(q.t||0);this.montre()}")
-# plus(k,c) : catégorie inconnue ou absente = Bonus, donc la somme des lignes égale toujours jeuPts.n
-r("plus(k){this.n+=k}",
-  "plus(k,c){if(!this.cat)this.cat=CAT0_();const b=this.cat[c]?c:'bo';this.cat[b].p+=k;if(k>0)this.cat[b].k++;this.n+=k}")
-r("const garde_=o=>{if(window.__testSansSauve)return;",
-  "window.jeuPts=jeuPts;const garde_=o=>{if(window.__testSansSauve)return;")
-r("jeuPts.n-=COUT_AIDE_ETOILE;jeuPts.montre()",
-  "jeuPts.plus(-COUT_AIDE_ETOILE,'bo');jeuPts.montre()")
-# 2) sauvegarde : la répartition part avec les points
-r("const{n,et,err,chasse,ca,fa,pc,ep,mal,t0}=jeuPts;let anc=null;",
-  "const{n,et,err,chasse,ca,fa,pc,ep,mal,t0,cat}=jeuPts;let anc=null;")
-r("n,et,err,chasse,ca,fa,pc,ep,mal,t:Date.now()-t0}",
-  "n,et,err,chasse,ca,fa,pc,ep,mal,cat,t:Date.now()-t0}")
-r("for(const k of['n','et','err','chasse','ca','fa','pc','ep','mal'])q[k]=N(g[k],1e7);",
-  "for(const k of['n','et','err','chasse','ca','fa','pc','ep','mal'])q[k]=N(g[k],1e7);if(g.cat&&typeof g.cat==='object'){q.cat={};for(const c of['et','tr','en','ch','bo']){const x=g.cat[c]||{},p=Math.floor(+x.p||0);q.cat[c]={p:Math.max(-1e7,Math.min(1e7,p||0)),k:N(x.k,1e7)}}}")
-# 3) catégories à chaque appel ; le reste tombe dans Bonus
-r("jeuPts.plus(pc?200:100);", "jeuPts.plus(pc?200:100,'en');")
-r("jeuPts.plus(200);bravo('Magnifique !')", "jeuPts.plus(200,'en');bravo('Magnifique !')")
-r("jeuPts.plus(100);this.fete_('Du premier coup !')", "jeuPts.plus(100,'en');this.fete_('Du premier coup !')")
-r("S.gros();jeuPts.plus(100);this.epreuve(g.err,x,y-60)", "S.gros();jeuPts.plus(100,'en');this.epreuve(g.err,x,y-60)")
-r("S.gros();jeuPts.plus(200);this.epreuve(E.err,5290,790)", "S.gros();jeuPts.plus(200,'en');this.epreuve(E.err,5290,790)")
-r("jeuPts.chasse++;jeuPts.plus(300);bravo('Une seule pierre !')", "jeuPts.chasse++;jeuPts.plus(300,'ch');bravo('Une seule pierre !')")
-r("this.gain(x,y-46,25)", "this.gain(x,y-46,25,'en')")
-r("this.gain(x,y-60,50);this.epreuve(", "this.gain(x,y-60,50,'en');this.epreuve(")
-r("gain(x,y,n){jeuPts.plus(n)}", "gain(x,y,n,c){jeuPts.plus(n,c)}")
-r("this.gain(e.x,e.y,e.sec?25:10)", "this.gain(e.x,e.y,e.sec?25:10,'et')")
-r("this.gain(x,y-40,100)", "this.gain(x,y-40,100,'tr')")
-r("this.gain(jx,600,100)", "this.gain(jx,600,100,'tr')")
-r("this.gain(x,y-60,100)", "this.gain(x,y-60,100,'tr')")
-r("this.gain(o.x,o.y-30,50)", "this.gain(o.x,o.y-30,50,'ch')", 3)
-r("this.gain(o.x,o.y,50)", "this.gain(o.x,o.y,50,'ch')", 5)
-r("this.gain(z.x,z.y,50)", "this.gain(z.x,z.y,50,'ch')")
-# 4) lignes de l'écran de fin : 5 catégories, lignes à 0 masquées, total = somme = J.n
-r("const BILANS={1:",
-  "const ventil_=J=>{const C=J.cat||CAT0_(),L=[['Étoiles',C.et],['Trouvailles',C.tr],['Énigmes et versets',C.en],['Méchants chassés',C.ch],['Bonus',C.bo]],o=[];let t=0;for(const[a,c]of L)if(c.p){o.push([a,c.k+' · '+c.p+' pts']);t+=c.p}o.push(['Total',t+' pts']);return o};\nconst BILANS={1:")
-r("for(const[a,b]of[[N===1?'Étoiles depuis Jérusalem':'Étoiles',J.et+' sur '+tot],['Étoiles cachées',J.ca+' sur '+sec],...(J.ep?[['Réussi du premier coup',J.pc+' sur '+J.ep]]:[]),['Méchants chassés',J.chasse],['Trouvailles',J.fa+' sur '+(N>1?1:4)],['Temps',(s/60|0)+' min '+String(s%60).padStart(2,'0')]]){",
-  "for(const[a,b]of ventil_(J)){")
+    assert s.count(a)==n,(s.count(a),a[:120])
+    s=s.replace(a,b)
+r("// jeu installé : on range aussi tous les décors et tous les psaumes, un par un, une fois par version\n",
+  "// jeu installé : on range tous les fichiers, quatre à la fois, les dessins d'abord. Un échec n'arrête pas les suivants ; ce qui manque est repris plus tard\n")
+r("const tout=async()=>{try{const v=await(await fetch('VERSION')).text();if(localStorage.horsligne===v)return;for(const f of await(await fetch('fichiers.json')).json())if(!(await fetch(f)).ok)return;localStorage.horsligne=v}catch{}};",
+  """let inst=seul,range_=0;const manque=async F=>{const K=new Set((await(await caches.open('manuscrit-perdu-v1')).keys()).map(q=>{const u=new URL(q.url);return u.search?'':u.href}));return F.filter(f=>!K.has(new URL(f,location.href).href))},
+ tout=async()=>{if(range_)return;range_=1;inst=true;try{navigator.storage?.persist?.().catch(()=>{});const v=await(await fetch('VERSION')).text(),F=await(await fetch('fichiers.json')).json(),rang=f=>['peints/','persos/','voix','ps/','musique/'].findIndex(p=>f.startsWith(p));
+  F.sort((a,b)=>rang(a)-rang(b));let R=localStorage.horsligne===v?await manque(F):F;
+  for(let k=0;R.length&&k<6;k++){if(k)await new Promise(f=>setTimeout(f,2500*2**k));const E=new Set;let i=0;await Promise.all([1,2,3,4].map(async()=>{while(i<R.length&&navigator.onLine){const f=R[i++];try{const q=await fetch(f);q.ok?await q.arrayBuffer():E.add(f)}catch{E.add(f)}}}));if(!navigator.onLine)return;const M=new Set(await manque(F));R=F.filter(f=>E.has(f)||M.has(f))}
+  if(!R.length)localStorage.horsligne=v}catch{}finally{range_=0}};addEventListener('online',()=>{if(inst)setTimeout(tout,3000)});""")
+# la scène peinte se contente des dessins arrivés
+r("I=n=>peints.im.get(n).i,scene=el('canvas')","la=n=>!!peints.im.get(n)?.ok,I=n=>la(n)?peints.im.get(n).i:n.startsWith('fond_')?peints.brume():peints.rien,scene=el('canvas')")
+r(" const gens=Object.entries(L.gens).map(([cle,p],i)=>({cle,...p,g0:p.g?1:0,n:peints.nom(cle),i,pose:'',t:-1e9,clin:1500+i*900}));let t0=0",
+  " const poses=n=>Object.keys(PEINTS).filter(k=>k.length===n.length+1&&k.startsWith(n)&&la(k)).map(k=>k.slice(-1)),gens=Object.entries(L.gens).map(([cle,p],i)=>({cle,...p,g0:p.g?1:0,n:peints.nom(cle),i,pose:'',t:-1e9,clin:1500+i*900})).filter(g=>poses(g.n).length);let t0=0")
+r("const il=(g,s)=>[...s].filter(q=>PEINTS[g.n+q])||[],","const il=(g,s)=>{const l=[...s].filter(q=>PEINTS[g.n+q]&&la(g.n+q));return l.length?l:poses(g.n)},")
+r("const visage=(X,r,g,q,f,clin)=>{if(!r.P.at)return;","const visage=(X,r,g,q,f,clin)=>{if(!r.P.at||!la(g.n+q+'_b'))return;")
+r(" // qui parle devient un nom de dessin\n",
+  """ // dessin absent : rien ; fond absent : la peinture de Jérusalem très adoucie, ou à défaut un ciel du soir
+ rien:(()=>{const c=el('canvas');c.width=c.height=8;return c})(),
+ brume(){const e=this.charge('fond_jerusalem'),k=e.ok?'b1':'b0';if(this[k])return this[k];const c=this[k]=el('canvas'),x=c.getContext('2d');c.width=32;c.height=18;x.imageSmoothingQuality='high';const g=x.createLinearGradient(0,0,0,18);g.addColorStop(0,'#3a2a5e');g.addColorStop(.7,'#9a5a6a');g.addColorStop(1,'#5a3348');x.fillStyle=g;x.fillRect(0,0,32,18);if(e.ok){x.globalAlpha=.75;x.drawImage(e.i,0,0,32,18)}return c},
+ // combien de dessins de ce lieu sont là
+ combien(d){return(this.liste(d)||[]).filter(n=>this.im.get(n)?.ok).length},
+ // qui parle devient un nom de dessin
+""")
+r("new Promise(f=>setTimeout(f,40000))]).then(()=>{attend=0;","new Promise(f=>setTimeout(f,navigator.onLine?40000:4000))]).then(()=>{attend=0;")
+r("D=(peints.pret(li.d)?decorPeint:decor)(li.d,{f:li.f,f0:li.f0,vus:li.vus});","const nb_=peints.combien(li.d);D=(LIEUXP[li.d]?decorPeint:decor)(li.d,{f:li.f,f0:li.f0,vus:li.vus});if(!peints.pret(li.d))complete(li.d,D,nb_);")
+r(" let attend=0;const avance=()=>{",""" // il manque des dessins : on les redemande, et la scène se redessine quand ils arrivent
+ const complete=(d,D0,nb)=>peints.prepare([d]).then(()=>{if(fini||D!==D0)return;const m=peints.combien(d),p=peints.pret(d);if(m>nb){D=decorPeint(d,D0.o);D.cv.className=D0.cv.className;D0.cv.replaceWith(D.cv)}if(!p){const D1=D;setTimeout(()=>{if(!fini&&D===D1)complete(d,D1,m)},2500)}});
+ let attend=0;const avance=()=>{""")
