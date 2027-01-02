@@ -34,11 +34,11 @@ const {ouvre,echec}=require('../aide-dist');
   await g.p.keyboard.up('Space');
   if(traverse) echec('béthesda : le saut traverse encore la caisse');
 
-  await g.p.evaluate(()=>{partie.invu=1e12;partie.h.body.reset(1610,960)});
+  await g.p.evaluate(()=>{partie.invu=1e12;partie.h.body.reset(1525,960)});
   let ouvert=0, msg='';
   for(let i=0;i<40;i++){
     await g.p.waitForTimeout(200);
-    const s=await g.p.evaluate(()=>({ouvert:!!partie.enigmes_?.some(q=>q.ouvert&&Math.abs(q.x-1610)<50),dit:partie.enigmes_?.find(q=>Math.abs(q.x-1610)<50)?.mq?.text||''}));
+    const s=await g.p.evaluate(()=>({ouvert:!!partie.enigmes_?.some(q=>q.ouvert&&Math.abs(q.x-1525)<50),dit:partie.enigmes_?.find(q=>Math.abs(q.x-1525)<50)?.mq?.text||''}));
     ouvert=s.ouvert; if(/^Si tu t’écartes, les mots s’effacent en 30 s/.test(s.dit)) msg=s.dit;
     if(ouvert&&msg) break;
   }
@@ -46,31 +46,31 @@ const {ouvre,echec}=require('../aide-dist');
   if(!msg) echec('béthesda : le minuteur n’est pas annoncé');
   await g.p.screenshot({path:'/opt/cursor/artifacts/essai-263-minuteur.png'});
   // l'annonce est vraie : dessous, le temps ne bouge pas ; à côté, il court
-  const temps=()=>g.p.evaluate(()=>partie.enigmes_.find(q=>Math.abs(q.x-1610)<50).t);
+  const temps=()=>g.p.evaluate(()=>partie.enigmes_.find(q=>Math.abs(q.x-1525)<50).t);
   await g.p.waitForTimeout(1500);
   if(await temps()!==30000) echec('béthesda : le temps court sous les mots');
   await g.p.evaluate(()=>partie.h.body.reset(1860,960));
-  await g.p.waitForFunction(()=>partie.enigmes_.find(q=>Math.abs(q.x-1610)<50).t<29500,null,{timeout:20000});
+  await g.p.waitForFunction(()=>partie.enigmes_.find(q=>Math.abs(q.x-1525)<50).t<29500,null,{timeout:20000});
   // sous le parchemin, le temps s'arrête : on s'écarte un peu pour le laisser finir
-  await g.p.evaluate(()=>{const q=partie.enigmes_.find(q=>Math.abs(q.x-1610)<50);q.t=500;partie.h.body.reset(q.x+280,960)});
+  await g.p.evaluate(()=>{const q=partie.enigmes_.find(q=>Math.abs(q.x-1525)<50);q.t=500;partie.h.body.reset(q.x+280,960)});
   let finTemps='';
   for(let i=0;i<20;i++){
     await g.p.waitForTimeout(200);
-    finTemps=await g.p.evaluate(()=>{const q=partie.enigmes_.find(q=>Math.abs(q.x-1610)<50);return (q?.mq?.text||'')+' '+(document.getElementById('dit').textContent||'')});
+    finTemps=await g.p.evaluate(()=>{const q=partie.enigmes_.find(q=>Math.abs(q.x-1525)<50);return (q?.mq?.text||'')+' '+(document.getElementById('dit').textContent||'')});
     if(/Temps écoulé/.test(finTemps)) break;
   }
   if(!/Temps écoulé/.test(finTemps)) echec('béthesda : la fin du temps n’explique pas l’effacement : '+finTemps);
   await g.p.screenshot({path:'/opt/cursor/artifacts/essai-263-fin.png'});
 
-  await g.p.evaluate(()=>{partie.invu=1e12;partie.h.body.reset(1610,960)});
+  await g.p.evaluate(()=>{partie.invu=1e12;partie.h.body.reset(1525,960)});
   let rouvert=0;
-  for(let i=0;i<40;i++){await g.p.waitForTimeout(200);rouvert=await g.p.evaluate(()=>!!partie.enigmes_?.some(q=>q.ouvert&&Math.abs(q.x-1610)<50));if(rouvert)break}
+  for(let i=0;i<40;i++){await g.p.waitForTimeout(200);rouvert=await g.p.evaluate(()=>!!partie.enigmes_?.some(q=>q.ouvert&&Math.abs(q.x-1525)<50));if(rouvert)break}
   if(!rouvert) echec('béthesda : l’énigme ne se rouvre pas');
   await g.p.evaluate(()=>{partie.invu=0;partie.coeur=1;partie.blesse(1500)});
   let referme='';
   for(let i=0;i<40;i++){
     await g.p.waitForTimeout(250);
-    const s=await g.p.evaluate(()=>{const q=partie.enigmes_?.find(q=>Math.abs(q.x-1610)<50);return {ouvert:q?.ouvert,dit:document.getElementById('dit').textContent||'',x:partie.h.x|0}});
+    const s=await g.p.evaluate(()=>{const q=partie.enigmes_?.find(q=>Math.abs(q.x-1525)<50);return {ouvert:q?.ouvert,dit:document.getElementById('dit').textContent||'',x:partie.h.x|0}});
     if(s.ouvert===0&&/referme|éloigné|eloigne/.test(s.dit)){referme=s.dit;break}
     if(s.ouvert===0&&s.x<400&&!referme) referme=s.dit;
   }
