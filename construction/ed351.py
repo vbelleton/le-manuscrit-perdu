@@ -52,10 +52,10 @@ r(".49*q*(1+.02*Math.sin(t*.0017+.6)))",".49*q*(1+.02*Math.sin(t*.0017+.6))*(1-.
 r("hy=670+(o.y+Math.cos(w*1.23)*10-G.coup*26+lance*40)*q+tombe*(.8+o.i*.06),","hy=670+(o.y+Math.cos(w*1.23)*10*(1-terre)+Math.cos(w2*1.3)*26*dl*(1-mo)-G.coup*26+lance*40)*q*(1-.78*Math.max(terre,mo*.8))+tombe*(.8+o.i*.06),")
 r("B.fini?-dt/(B.G?2400:1600)","B.fini?(t<B.cri?0:-dt/(B.G?4600:1600))")
 i=s.index(" victoireBoss(){");j=s.index("\n finale(){",i)
-s=s[:i]+r""" victoireBoss(){const B=this.bossU;if(B.fini)return;B.t.setText('');dit('Non… Pas cette Parole !',2600,'dragon');dit('La lumière… Elle me brûle ! Non… Non !',4200,'dragon');B.fini=1;B.mal=performance.now();B.cri=B.mal+7600;jeuPts.plus(300);
+s=s[:i]+r""" victoireBoss(){const B=this.bossU;if(B.fini)return;B.t.setText('');dit('Non… Pas cette Parole !',2600,'dragon');dit('La lumière… Elle me brûle ! Non… Non !',4200,'dragon');B.fini=1;B.mal=performance.now();B.cri=B.mal+8000;jeuPts.plus(300);
   // les secousses se rapprochent et grandissent ; à chacune, un râle et la lumière qui perce
-  [200,1700,3000,4100,5100,5900,6600,7200].forEach((d,i)=>this.time.delayedCall(d,()=>{if(B.bas_)return;this.cameras.main.shake(520+i*40,.007+i*.0022);if(i)fracas_(2,i);for(let n=0;n<2;n++)this.eclat((B.X||7478)-120+Math.random()*240,640-Math.random()*300*(B.K||1),0xfff3b8,16)}));
-  this.time.delayedCall(7500,()=>fracas_(0));if(!B.G)this.time.delayedCall(9300,()=>this.chuteBoss())}
+  [200,1700,3000,4100,5100,5900,6600,7200].forEach((d,i)=>this.time.delayedCall(d,()=>{if(B.bas_)return;this.cameras.main.shake(520+i*40,.007+i*.0022);if(i==2||i==3)fracas_(2,i);for(let n=0;n<2;n++)this.eclat((B.X||7478)-120+Math.random()*240,640-Math.random()*300*(B.K||1),0xfff3b8,16)}));
+  this.time.delayedCall(7950,()=>fracas_(0));if(!B.G)this.time.delayedCall(9700,()=>this.chuteBoss())}
  // l'instant où il touche le sol
  chuteBoss(){const B=this.bossU;if(B.bas_)return;B.bas_=1;const X=B.X||7478;fracas_(1);vibre.va('chasse');this.cameras.main.shake(2200,.028);for(let i=0;i<7;i++)this.eclat(X-190+i*62,655,i%2?0xcbb89a:0x8d785b,26);
   this.time.delayedCall(900,()=>{if(B.t.active)B.t.setText('« Et il fut précipité, le grand dragon, le serpent ancien… »\nApocalypse 12.9')});
