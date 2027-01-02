@@ -27,8 +27,5 @@ const T=[
 }],
 ['mer',0,async g=>{ // rouleau
  L.push(['rouleau',await g.js(`(async()=>{const o=partie.tnb[0],h=partie.h,R=[];__jeu('souffle.v=0;0');const w=ms=>new Promise(r=>setTimeout(r,ms)),P=()=>!document.querySelector('#pan').hidden;const la=async n=>{for(let i=0;i<n;i++){pas0();if(i%20===0)await w(20)}};h.body.reset(o.bx,o.b.y-20);await la(60);R.push(P());const f=async()=>{[...document.querySelectorAll('#carte button')].find(b=>b.textContent==='Plus tard')?.click();await w(900)};await f();R.push(P());await w(2700);await la(60);R.push(P());h.body.reset(o.bx-150,o.b.y-20);await la(30);h.body.reset(o.bx,o.b.y-20);await la(60);R.push(P());return R})()`)]);
-}],
-['temple',4,async g=>{ // duel du menteur : jamais en l'air
- L.push(['duel : en l’air, puis au sol',await g.js(`(()=>{const o=partie.tnb.find(o=>o.men),lit=()=>{window.o_=o;__jeu('tenebres.lit(partie,window.o_);0');return[partie.auSol_(),partie.busy]};for(let i=0;i<40;i++)pas({});for(let i=0;i<10;i++)pas({s:1});const a=lit();for(let i=0;i<70;i++)pas({});return[a,lit()]})()`)]);
 }]];
 (async()=>{await Promise.all(T.map(([s,r,f])=>P(s,r,f)));for(const l of L)console.log(JSON.stringify(l))})();

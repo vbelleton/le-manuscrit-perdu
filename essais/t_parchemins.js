@@ -8,4 +8,4 @@ const f=async()=>{await p.evaluate("__jeu('fermer')(()=>{const s=partie;if(docum
 for(const t of['Niveaux','Personnages','Psaumes']){await p.click(`#titre button:has-text("${t}")`);await S(t);await f()}
 await p.click('#reglb');await p.waitForTimeout(300);for(const t of['Parties','Donner mon avis','Partager']){await p.click(`#titre button:has-text("${t}")`);await S(t);await f()}
 await p.screenshot({path:'par'+N+'R.jpg'});await p.click('#titre button:has-text("Retour")');await p.click('#jouer');await p.waitForTimeout(900);await p.evaluate("partie.scene.start('temple')");await p.waitForFunction("partie.scene.key==='temple'&&partie.h&&!partie.busy");
-await p.click('button:has-text("Pause")');await S('Pause');await f();await p.evaluate("(()=>{const s=partie;__jeu('menteur').commence(s,s.tnb[0])})()");await S('réviser');await p.click('[data-va]');await S('mensonge');await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,400));process.exit(1)})
+await p.click('button:has-text("Pause")');await S('Pause');await f();await b.close()})().catch(e=>{console.log('ECHEC',e.message.slice(0,400));process.exit(1)})

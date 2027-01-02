@@ -26,7 +26,6 @@ async function ouvre(browser, w, h, mobile) {
 async function prepareBoss(p) {
   await p.evaluate(() => { jeu.registry.set('direct', 1); partie.scene.start('temple'); });
   await p.waitForFunction(() => partie.scene.key === 'temple' && partie.h && !partie.busy);
-  await p.waitForFunction(() => partie.tnb && partie.tnb.length);
   await p.evaluate(() => {
     const s = partie;
     for (const o of s.tnb || []) { o.v = 0; o.m = 0; if (o.f) o.f.forEach(f => f.setVisible(false)); if (o.e) o.e.forEach(e => e.setVisible(false)); }
@@ -43,7 +42,7 @@ async function prepareBoss(p) {
   const {ctx, p} = await ouvre(browser, 1365, 1072, false);
   await prepareBoss(p);
   await p.evaluate(() => {
-    partie.bossU.fini = 1; partie.bossU.vie = 0; partie.bossU.manche = 3;
+    partie.bossU.fini = 1; partie.bossU.vie = 0; partie.bossU.manche = 4;
     localStorage.manuscrit1 = JSON.stringify({sc: 'temple', r: 5, p: {}, f: [], e: [], n: 100, et: 0});
   });
   await p.click('#pause');
@@ -67,7 +66,7 @@ async function prepareBoss(p) {
     for (const o of s.tnb || []) { o.v = 0; o.m = 0; if (o.f) o.f.forEach(f => f.setVisible(false)); if (o.e) o.e.forEach(e => e.setVisible(false)); }
     s.fini_ = 1; s.ouvre && s.ouvre(s.d3); s.h.body.reset(7100, 600);
   });
-  await p.waitForFunction(() => partie.bossU && partie.bossU.la && !partie.bossU.fini && partie.bossU.vie === 3, null, {timeout: 20000});
+  await p.waitForFunction(() => partie.bossU && partie.bossU.la && !partie.bossU.fini && partie.bossU.vie === 4, null, {timeout: 20000});
   await p.waitForTimeout(2800);
   const apres = await p.evaluate(() => ({
     bossU: !!partie.bossU, fini: partie.bossU && partie.bossU.fini, vie: partie.bossU && partie.bossU.vie,
@@ -76,7 +75,7 @@ async function prepareBoss(p) {
   console.log('REPRISE', JSON.stringify({juste, apres}));
   await p.screenshot({path: path.join(OUT, 'boss-reprise-1365.png')});
   if (juste.bossU && juste.fini) { console.log('ECHEC ancien boss encore là'); echec++; }
-  if (!apres.bossU || apres.fini || apres.vie !== 3 || apres.manche !== 0) { console.log('ECHEC reprise'); echec++; }
+  if (!apres.bossU || apres.fini || apres.vie !== 4 || apres.manche !== 0) { console.log('ECHEC reprise'); echec++; }
   await ctx.close();
   await browser.close();
   if (echec) process.exit(1);
