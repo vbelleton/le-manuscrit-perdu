@@ -1,3 +1,4 @@
+# (ancien ed333 de la PR 288, numéro déjà pris)
 # Difficultés : Facile vraiment facile partout, Normal inchangé (référence),
 # Difficile vraiment difficile partout — pas seulement les mots.
 # Un choix manuel Animaux / Nombre d'animaux reste respecté : la difficulté
@@ -37,3 +38,10 @@ r("l.body.setSize(70,10);l.body.setVelocityX(-470);",
 # vallée : la lance enlève 1 cœur comme tout le reste (blesse gère bouclier et invincibilité)
 r("if(!souffle.on&&this.time.now>=this.invu&&this.coeur>1){this.coeur--;this.eclat(this.h.x,this.h.y,0xff6b4a,20)}this.blesse(x)",
   "this.eclat(this.h.x,this.h.y,0xff6b4a,20);this.blesse(x)")
+# réglages : les boutons « Animaux » et « Nombre d'animaux » suivent la difficulté choisie
+# tant que le joueur n'a rien choisi lui-même (avant, ils restaient sur l'ancienne valeur)
+r("document.querySelectorAll('[data-diff]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.diff===k));b.blur()",
+  "document.querySelectorAll('[data-diff]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.diff===k));for(const[c,v]of[['force',betes.f],['nombre',betes.n]])document.querySelectorAll('[data-'+c+']').forEach(x=>x.setAttribute('aria-pressed',x.dataset[c]===v));b.blur()")
+# bouclier levé au-delà de x = 4070 hors de la grotte : this.decouvre n'existe que dans la grotte,
+# l'erreur arrêtait tout le niveau tant que le bouclier restait levé (vu face au géant)
+r("if(this.garde&&h.x>4070)this.decouvre('bouclier')","if(this.garde&&h.x>4070)this.decouvre?.('bouclier')")
