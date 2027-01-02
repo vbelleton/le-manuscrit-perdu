@@ -9,7 +9,7 @@ const echec=m=>{console.log('ECHEC',W+'x'+H,m);process.exit(1)};
   fs.mkdirSync(OUT,{recursive:true});
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const p=await(await b.newContext({viewport:{width:+W,height:+H},hasTouch:!!TEL,isMobile:!!TEL})).newPage(),err=[],h={'access-control-allow-origin':'*'};
-  p.setDefaultTimeout(40000);p.on('pageerror',e=>err.push(e.message));
+  p.setDefaultTimeout(90000);p.on('pageerror',e=>err.push(e.message));
   await p.route('**/phaser.min.js',r=>r.fulfill({path:'/tmp/npmph/package/dist/phaser.min.js',headers:h}));
   await p.route('**/three@*/**',r=>r.fulfill({path:'/tmp/npm3/package/build/'+r.request().url().split('/').pop(),headers:h,contentType:'text/javascript'}));
   await p.addInitScript(()=>{for(const k of['sansintro','sanschoix','combat','lecon','appris'])localStorage[k]=1;localStorage.chaines=9;localStorage.definition='basse'});

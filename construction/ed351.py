@@ -42,7 +42,7 @@ r(".49*q*(1+.02*Math.sin(t*.0017+.6)))",".49*q*(1+.02*Math.sin(t*.0017+.6))*(1-.
 r("hy=670+(o.y+Math.cos(w*1.23)*10-G.coup*26+lance*40)*q+tombe*(.8+o.i*.06),","hy=670+(o.y+Math.cos(w*1.23)*10*(1-terre)-G.coup*26+lance*40)*q*(1-.78*terre)+tombe*(.8+o.i*.06),")
 r("B.fini?-dt/(B.G?2400:1600)","B.fini?(t<B.cri?0:-dt/(B.G?4600:1600))")
 i=s.index(" victoireBoss(){");j=s.index("\n finale(){",i)
-s=s[:i]+r""" victoireBoss(){const B=this.bossU;if(B.fini)return;B.t.setText('');dit('Non… Pas cette Parole !',2600,'dragon');B.fini=1;B.cri=performance.now()+2000;jeuPts.plus(300);this.time.delayedCall(1500,()=>fracas_(0));if(!B.G)this.time.delayedCall(3300,()=>this.chuteBoss())}
+s=s[:i]+r""" victoireBoss(){const B=this.bossU;if(B.fini)return;B.t.setText('');dit('Non… Pas cette Parole !',2600,'dragon');B.fini=1;B.cri=performance.now()+2900;jeuPts.plus(300);this.time.delayedCall(2800,()=>fracas_(0));if(!B.G)this.time.delayedCall(4600,()=>this.chuteBoss())}
  // l'instant où il touche le sol
  chuteBoss(){const B=this.bossU;if(B.bas_)return;B.bas_=1;const X=B.X||7478;fracas_(1);vibre.va('chasse');this.cameras.main.shake(1500,.02);for(let i=0;i<7;i++)this.eclat(X-190+i*62,655,i%2?0xcbb89a:0x8d785b,26);
   this.time.delayedCall(900,()=>{if(B.t.active)B.t.setText('« Et il fut précipité, le grand dragon, le serpent ancien… »\nApocalypse 12.9')});
