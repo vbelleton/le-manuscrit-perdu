@@ -24,17 +24,19 @@ r(" mancheBoss(){const B_=this.bossU;",
   {q:'froid',d:'Tiens… Tu me corriges ? Écoute encore. Et cette fois, obéis.',non:'Tu vois ? Sans moi, tu te perds.'},
   {q:'sombre',d:'Tu m’as démasqué. Tant pis pour toi.',non:'J’ai volé cette parole de ton cœur.'},
   {q:'dragon',d:'Regarde qui je suis vraiment. Si tu perds, mes ténèbres se refermeront sur toi. Pour toujours !',non:'Tu as peur. Je le sens.'}][Math.min(3,this.bossU.manche)]}
- mancheBoss(){const B_=this.bossU;B_.faute=0;""")
+ mancheBoss(){const B_=this.bossU;B_.faute=0;B_.etape=Math.min(3,B_.manche);""")
 r("' sur 3. Écoute : un mot a changé…');dit(F_,4600,'menteur');",
   "' sur 4. '+(this.bossU.manche?'Écoute : un mot a changé…':'Écoute bien…'));{const q=this.tonBoss();if(this.bossU.manche===1)son(49,3.4,'sine',.16,.9);if(this.bossU.manche===2){son(41,3.2,'sawtooth',.08,.8);son(61,2.8,'sine',.14,.7,.2)}if(q.d)dit(q.d,3000,q.q);dit(F_,4600,q.q)}")
 r("dit('Même toi, tu ne sais plus.',2600,'menteur');this.blesse(7400)","const q=this.tonBoss();this.bossU.faute=1;dit(q.non,2600,q.q);this.blesse(7400)")
 # dès la bonne réponse, il se tait : une phrase trompeuse en retard ne doit pas tomber après que son masque a craqué
 r("bossTouche(M){const B=this.bossU;","bossTouche(M){const B=this.bossU,lui=o=>['lumiere','froid','sombre','dragon'].includes(o?.qui);ligne.q=ligne.q.filter(o=>!lui(o));if(lui(ligne.vu)){voix.laisse_();ligne.vide()}if(!B.faute)tresor.plus('temple-mensonge-'+B.manche);")
 # l'allure : 1re et 2e manches, l'ange intact (à la 2e sa lumière baisse) ; 3e, le masque fissuré ; 4e, le dragon
-r("k=B.k,e=B.manche,D=dt/1000","k=B.k,e=Math.max(0,B.manche-1),D=dt/1000")
-r("G.fis=va(G.fis||0,e>0?1:0,3.2);","G.fis=va(G.fis||0,e>0?1:0,3.2);G.dou=va(G.dou||0,B.manche===1?1:0,.8);")
+r("k=B.k,e=B.manche,D=dt/1000","k=B.k,n_=B.etape??B.manche,e=Math.max(0,n_-1),D=dt/1000")
+r("G.fis=va(G.fis||0,e>0?1:0,3.2);","G.fis=va(G.fis||0,e>0?1:0,3.2);G.dou=va(G.dou||0,n_===1?1:0,.8);")
 r("setAlpha(L*(.12+.5*G.fis+.33*m))","setAlpha(L*(.62*G.fis+.33*m+.5*G.dou*(1-G.fis)))")
 r("setAlpha(L*.5*(1-G.fis))","setAlpha(L*.5*(1-G.fis)*(1-.7*G.dou))")
+# l'allure change quand il reprend la parole, pas pendant la réplique du joueur : aucun grondement ne couvre « Non, je m'en souviens ! »
+r("son(196,1.2,'sawtooth',.09,2);this.cameras","this.cameras")
 # la chute : il se dresse, s'abat, reste à terre, puis s'enfonce
 r("L=Math.min(1,k*1.4);","L=Math.min(1,k*(B.fini?4:1.4));")
 r("const ch=B.fini?1-k:0,tombe=ch*ch*620,","""const ch=B.fini?1-k:0,sol=Math.min(1,ch/.38),terre=Math.max(0,Math.min(1,(ch-.36)/.05)),fond=Math.max(0,(ch-.68)/.32),tombe=-90*K*Math.sin(Math.PI*sol)+fond*fond*560;if(ch>=.38)this.chuteBoss();const """)

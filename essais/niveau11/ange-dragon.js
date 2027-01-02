@@ -27,7 +27,7 @@ const echec=m=>{console.log('ECHEC',W+'x'+H,m);process.exit(1)};
       hors:Math.round(Math.max(v.x-6900,7290-v.right,v.x-s.h.x+20,bas-Math.min(...G.T.map(o=>o.im.getBounds().y)),bas-t.y,0)),verset:Math.round(t.bottom)};
   });
   const verifie=(e,m)=>{if(e.manche!==m.manche||e.tetes!==7||Object.keys(m).some(k=>typeof m[k]==='function'&&!m[k](e[k])))echec('étape '+m.manche+' '+JSON.stringify(e));if(e.hors>12||e.verset>484)echec('cadre '+JSON.stringify(e))};
-  const passe=n=>p.evaluate(n=>{partie.bossU.manche=n;partie.bossU.vie=4-n},n),photo=n=>p.screenshot({path:path.join(OUT,`boss-${W}x${H}-${n}.png`)});
+  const passe=n=>p.evaluate(n=>{partie.bossU.manche=partie.bossU.etape=n;partie.bossU.vie=4-n},n),photo=n=>p.screenshot({path:path.join(OUT,`boss-${W}x${H}-${n}.png`)});
   await entre();verifie(await etat(),{manche:0,voix:q=>q==='lumiere',ange:a=>a>.9,noir:a=>a<.05,dragon:a=>a<.05});await photo('ange');
   await passe(1);await p.waitForTimeout(1500);verifie(await etat(),{manche:1,voix:q=>q==='froid',ange:a=>a>.9,noir:a=>a<.05,dragon:a=>a<.05});await photo('ombre');
   await passe(2);await p.waitForTimeout(4000);verifie(await etat(),{manche:2,voix:q=>q==='sombre',noir:a=>a>.9,dragon:a=>a>.5,rouge:r=>!r});await photo('fissure');
