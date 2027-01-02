@@ -9,5 +9,5 @@ def r(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:100])
     s=s.replace(a,b)
-r("const c=$('consigne'),k=this.consigne_(),l=typeof k==='string'?[]:commandes_.liste()[k[0]][1],q=l.join()+k;if(c.hidden)c.hidden=false;if(c.cle_!==q){c.cle_=q;c.replaceChildren(...(l.length?[...touche_c(...l),' ']:[]),typeof k==='string'?k:k[1])}",
+r("const c=$('consigne'),k=this.consigne_(),l=typeof k==='string'?[]:Array.isArray(k[0])?k[0]:commandes_.liste()[k[0]][1],q=l.join()+k;if(c.hidden)c.hidden=false;if(c.cle_!==q){c.cle_=q;c.replaceChildren(...(l.length?[...touche_c(...l),' ']:[]),typeof k==='string'?k:k[1])}",
   "this.consigne_();$('consigne').hidden=true")
