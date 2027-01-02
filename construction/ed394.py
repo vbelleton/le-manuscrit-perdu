@@ -4,6 +4,10 @@
 # une petite animation montre le geste, et le joueur fait l'action pour continuer.
 # Bouton « Passer le cours » ; mémorisé localement pour ne pas répéter le cours
 # à chaque recommencement, sauf en mode atelier.
+# Enchaînement cours par cours (confirmation de Jonathan, 2 janvier 2027) :
+# après chaque cours, un vrai temps de jeu libre est garanti avant le suivant
+# (au moins 8 s ET au moins 220 px parcourus depuis la fin du cours), même si
+# le héros est déjà au-delà du seuil du cours suivant.
 JS = r"""
 /* ---- didacticiel interactif du premier niveau ---- */
 (()=>{const CLE='didacticielReve';let fait=0;try{fait=+localStorage[CLE]||0}catch{}
@@ -14,7 +18,8 @@ const ETAPES=[
  {t:'Sauter',d:'Pour sauter par-dessus un trou, appuie sur la touche de saut. Appuie deux fois pour sauter plus haut !',k:'Espace ou ↑',tac:'le bouton de saut',man:'le bouton de saut',anim:'saut',ok:e=>e.key===' '||e.key==='ArrowUp'||e.key.toLowerCase()==='z',poll:()=>typeof T!=='undefined'&&T.s},
  {t:'Parler',d:'Approche-toi d’un personnage et reste près de lui : il te parlera tout seul. Essaie avec tes camarades !',k:'→ pour t’approcher',tac:'avance vers lui',man:'avance vers lui',anim:'droite',ok:e=>e.key==='ArrowRight'||e.key.toLowerCase()==='d',poll:()=>typeof T!=='undefined'&&T.d},
  {t:'Les parchemins',d:'Marche sur un parchemin pour le ramasser : il contient des mots du psaume à retrouver. Bonne route !',k:'→ pour avancer',tac:'avance dessus',man:'avance dessus',anim:'droite',ok:e=>e.key==='ArrowRight'||e.key.toLowerCase()==='d',poll:()=>typeof T!=='undefined'&&T.d}];
-let etape=0,x0=null,pan=null,attente=null;
+let etape=0,x0=null,pan=null,attente=null,libreDepuis=0,xLibre=null;
+const LIBRE_MS=8000,LIBRE_PX=220;
 const style=document.createElement('style');style.textContent=
 '#didac{position:fixed;left:50%;bottom:4%;transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);background:rgba(24,18,48,.94);color:#fff6dc;border:2px solid #e8b64c;border-radius:18px;padding:16px 20px;text-align:center;font-family:inherit;box-shadow:0 8px 32px rgba(0,0,0,.5)}'+
 '#didac h2{margin:0 0 6px;font-size:1.25rem}#didac p{margin:0 0 10px;line-height:1.4}'+
@@ -31,7 +36,9 @@ const manette=()=>{try{return[...navigator.getGamepads()].some(p=>p&&p.connected
 const termine=()=>{try{localStorage[CLE]=1}catch{}ferme();};
 const ferme=()=>{if(pan){pan.remove();pan=null}if(attente){clearInterval(attente);attente=null}removeEventListener('keydown',touche,true);
  if(window.partie&&partie.busy&&partie.scene.key==='jerusalem')partie.va();};
-const suivante=()=>{ferme();etape++;if(etape>=ETAPES.length)termine();};
+const suivante=()=>{ferme();etape++;libreDepuis=Date.now();
+ xLibre=(window.partie&&partie.h)?partie.h.x:null;
+ if(etape>=ETAPES.length)termine();};
 function touche(e){const E=ETAPES[etape];if(E&&E.ok(e)){e.preventDefault();suivante();}}
 const montre=()=>{const E=ETAPES[etape];if(!E)return;partie.stop();
  pan=document.createElement('div');pan.id='didac';pan.setAttribute('role','dialog');pan.setAttribute('aria-label','Cours : '+E.t);
@@ -48,6 +55,9 @@ const montre=()=>{const E=ETAPES[etape];if(!E)return;partie.stop();
    if(g&&(g.buttons.some(x=>x.pressed)||Math.abs(g.axes[0]||0)>.6))suivante();}},150);};
 const guet=setInterval(()=>{if(!window.partie||!partie.h||partie.scene.key!=='jerusalem'||partie.busy||pan)return;
  if(x0===null)x0=partie.h.x;
+ /* temps de jeu libre garanti entre deux cours */
+ if(etape>0&&(Date.now()-libreDepuis<LIBRE_MS||
+   (xLibre!==null&&partie.h.x-xLibre<LIBRE_PX)))return;
  const dx=partie.h.x-x0;
  if(etape===0&&dx<40)montre();
  else if(etape===1&&dx>260)montre();
