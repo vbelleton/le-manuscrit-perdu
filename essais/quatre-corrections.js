@@ -2,7 +2,7 @@
 // Usage : node essais/quatre-corrections.js reglages|plein|milieu [L H] [touch] [scène x]
 // RACINE=dossier pour comparer avec une autre construction, NOM=suffixe et SORTIE=dossier des captures.
 const {ouvre}=require('./aide-dist'),fs=require('fs');
-const [quoi,L=1365,H=800,touch='',scene='bethesda',cx='1610']=process.argv.slice(2),NOM=process.env.NOM||'apres',OUT=process.env.SORTIE||'/tmp/captures';
+const [quoi,L=1365,H=800,touch='',scene='bethesda',cx='1525']=process.argv.slice(2),NOM=process.env.NOM||'apres',OUT=process.env.SORTIE||'/tmp/captures';
 fs.mkdirSync(OUT,{recursive:true});let mal=0;
 const dit=(n,ok,x='')=>{if(!ok)mal++;console.log(ok?'ok ':'MAL',n,typeof x==='string'?x:JSON.stringify(x))};
 (async()=>{
@@ -30,12 +30,12 @@ const dit=(n,ok,x='')=>{if(!ok)mal++;console.log(ok?'ok ':'MAL',n,typeof x==='st
  }
  if(quoi==='milieu'){
   // on avance la partie de 1/60 s en 1/60 s, sans redessiner : même résultat quelle que soit la vitesse de l'ordinateur
-  await p.evaluate(x=>{jeu.loop.sleep();window.T_=partie.time.now;
+  await p.evaluate(x=>{const cx_=x;jeu.loop.sleep();window.T_=partie.time.now;
    window.pas=()=>{T_+=16.667;const a=[T_,16.667];for(const e of['prestep','step'])jeu.events.emit(e,...a);jeu.scene.update(...a);jeu.events.emit('poststep',...a)};
    window.va=(ms,f)=>{for(let i=Math.round(ms/16.667);i>0;i--){pas();if(f?.())return 1}};
    window.k=(on,c='ArrowRight',n=39)=>document.body.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code:c,key:c,keyCode:n,which:n,bubbles:true,cancelable:true}));
    window.photo_=()=>jeu.step(T_+=16.667,16.667);
-   partie.invu=1e12;window.G=partie.groupes_.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a);window.g0=Math.min(...G.b.map(b=>b.x));window.__jeu('ligne').vide();partie.h.body.reset(g0-(partie.scene.key==='grotte'?75:160),G.y+100);va(300)},+cx);
+   partie.invu=1e12;window.G=partie.groupes_.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a);window.g0=Math.min(...G.b.map(b=>b.x));window.__jeu('ligne').vide();partie.h.body.reset(g0-(partie.scene.key==='grotte'||cx_===1525?75:160),G.y+100);va(300)},+cx);
   const dep=await p.evaluate(()=>({x:Math.round(partie.h.x-G.x),y:Math.round(partie.h.y-G.y),busy:partie.busy,mots:G.b.length,d:Math.round(G.bord)}));console.log('départ',dep);
   // le héros marche vers la droite et s'arrête sous le premier mot. Les autres messages sont retirés : la consigne attend toujours leur fin.
   const r=await p.evaluate(()=>{const h=partie.h,t0=T_;let arr=0,vu=0,fin=0;k(1);va(9000,()=>{window.__jeu('ligne').vide();if(!arr&&h.x>g0-22){k(0);arr=T_}if(G.mq?.active&&G.mq.text==='Reste au milieu'){vu=vu||T_;fin=T_}});k(0);return{apresArret:vu&&arr?Math.round(vu-arr):null,duree:Math.round(fin-vu),x:Math.round(h.x-G.x)}});
